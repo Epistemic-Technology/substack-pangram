@@ -42,3 +42,15 @@ def test_detection_fields_capture_disclosure_text():
     f = substack.detection_fields(7, 200, d, 1, "ref")
     assert f["fraction_ai"] == 0.95 and f["disclosure_text"].startswith("I draft") and f["can_disable"] == 0
     assert substack.detection_fields(7, 500, None, 1, None)["type"] is None
+
+
+def test_cookie_check_needs_flag_key():
+    class R:
+        def __init__(self, ok, body): self.ok, self._b = ok, body
+        def json(self): return self._b
+    class C:
+        def __init__(self, body): self.body = body
+        def get(self, url, headers=None): return R(True, self.body)
+    assert substack.cookie_is_live(C({"post": {"id": 1, "is_ai_generated_text": True}}), "c", 1)
+    assert not substack.cookie_is_live(C({"post": {"id": 1}}), "c", 1)
+    assert not substack.cookie_is_live(C({"post": {"id": 1, "is_ai_generated_text": True}}), None, 1)

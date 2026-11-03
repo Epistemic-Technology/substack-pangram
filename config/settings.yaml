@@ -38,6 +38,12 @@ frame:
   frontier_queries: ["the", "today", "and"]
   frontier_pages: 2
 
+checks:
+  # A post known to carry is_ai_generated_text when fetched logged-in. The screen and detect stages fetch
+  # it first and stop if the key is missing: that means the session cookie has expired and the stages
+  # would otherwise run blind (by-id still answers 200 without the flags).
+  flagged_post_id: 220000000
+
 screen:
   # by-id responses: 200 published, 404 draft/deleted/unpublished, 451 geoblocked. Requests that still
   # return 429 after the client's own retries leave the id pending for the next run.

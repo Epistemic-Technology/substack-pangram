@@ -69,3 +69,13 @@ class Ctx:
     @property
     def cookie(self) -> str | None:
         return self.creds.get("COOKIES_STRING")
+
+    def require_live_cookie(self) -> None:
+        """Abort the stage unless the session cookie still yields the AI-flag keys (see settings.checks)."""
+        from . import substack
+
+        pid = int(self.settings.get("checks", "flagged_post_id", default=220000000))
+        if not substack.cookie_is_live(self.client, self.cookie, pid):
+            self.commit()
+            raise RuntimeError("COOKIES_STRING is missing or no longer logged in: the AI-detection fields would be absent. Refresh the cookie and rerun.")
+        self.bump("cookie_check_ok")

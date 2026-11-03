@@ -14,6 +14,7 @@ def detect(ctx: Ctx, limit: int | None = None, refresh: bool = False) -> None:
     cookie = ctx.cookie
     if not cookie:
         raise RuntimeError("COOKIES_STRING is required: the detection endpoint only answers logged-in requests")
+    ctx.require_live_cookie()
     cfg = ctx.settings["detect"]
     interval = float(cfg.get("interval_seconds", 6))
     cooldown = float(cfg.get("cooldown_seconds", 300))

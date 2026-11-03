@@ -73,8 +73,10 @@ def screen(ctx: Ctx, limit: int | None = None, wave_id: int | None = None) -> No
     """by-id for every pending frame id. 200 -> published (post + publication stored), 404 -> missing,
     451 -> blocked, other 4xx/5xx -> error; a 429 that outlived the client's retries stays pending."""
     cookie = ctx.cookie if ctx.settings.get("screen", "use_cookie", default=True) else None
-    if not cookie:
-        log.warning("no COOKIES_STRING: screening anonymously (no stored AI flags on posts)")
+    if cookie:
+        ctx.require_live_cookie()
+    else:
+        log.warning("screening anonymously by configuration: no stored AI flags on posts")
     sql = "SELECT post_id FROM frame WHERE status='pending'" + (" AND wave_id=?" if wave_id else "") + " ORDER BY wave_id, draw_order"
     rows = ctx.conn.execute(sql + (f" LIMIT {int(limit)}" if limit else ""), (wave_id,) if wave_id else ()).fetchall()
     log.info("screening %d ids", len(rows))

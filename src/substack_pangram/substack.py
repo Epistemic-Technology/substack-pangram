@@ -93,6 +93,20 @@ def search_posts(client: Client, query: str, page: int) -> Response:
     )
 
 
+def cookie_is_live(client: Client, cookie: str | None, flagged_post_id: int) -> bool:
+    """True if a logged-in request to a known scanned post returns the AI-flag keys."""
+    if not cookie:
+        return False
+    r = post_by_id(client, flagged_post_id, cookie)
+    if not r.ok:
+        return False
+    try:
+        post = r.json().get("post") or {}
+    except ValueError:
+        return False
+    return "is_ai_generated_text" in post
+
+
 # ------------------------------------------------------------------ field mappers
 
 def pub_fields(pub: dict[str, Any], run_id: int | None, raw_ref: str | None) -> dict[str, Any]:
