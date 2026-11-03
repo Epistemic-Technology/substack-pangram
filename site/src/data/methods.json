@@ -1,0 +1,216 @@
+{
+"settings": {
+"cutoff": "2026-07-21T15:30:00.000Z",
+"paths": {
+"db": "data/census.sqlite",
+"raw": "data/raw",
+"runs": "runs"
+},
+"credentials": {
+"env_file": "~/.config/substack-publish/.env"
+},
+"http": {
+"user_agent": "ai-census/0.1 (academic research on AI-detection labels; mike@epistemic.technology; python requests)",
+"timeout_seconds": 30,
+"default_host_interval": 1.0,
+"global_interval": 1.0,
+"host_intervals": {
+"substack.com": 1.5
+},
+"max_retries": 4
+},
+"frame": {
+"id_min": 185000000,
+"frontier_queries": [
+"the",
+"today",
+"and"
+],
+"frontier_pages": 2
+},
+"screen": {
+"use_cookie": true
+},
+"detect": {
+"interval_seconds": 6,
+"cooldown_seconds": 300,
+"max_cooldowns_per_run": 3
+},
+"profiles": {
+"enabled": true
+},
+"categories": {
+"enabled": true,
+"max_pages": 30
+},
+"archive": {
+"enabled": true,
+"window_days": 105,
+"page_size": 20,
+"max_pages": 200,
+"use_cookie": true
+}
+},
+"config_hash": "f6501f99d1c81bd82a9280d71c209505532d06fffb4d47c821068f02a594a744",
+"runs": [
+{
+"id": 1,
+"stage": "init",
+"started_at": "2026-11-03T18:39:47+00:00",
+"finished_at": "2026-11-03T18:39:47+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 2,
+"stage": "frontier",
+"started_at": "2026-11-03T18:40:40+00:00",
+"finished_at": "2026-11-03T18:40:49+00:00",
+"status": "ok",
+"counts": {
+"frontier_requests": 6
+}
+},
+{
+"id": 3,
+"stage": "draw",
+"started_at": "2026-11-03T18:40:49+00:00",
+"finished_at": "2026-11-03T18:40:57+00:00",
+"status": "ok",
+"counts": {
+"frontier_requests": 6,
+"drawn": 300
+}
+},
+{
+"id": 4,
+"stage": "screen",
+"started_at": "2026-11-03T18:40:57+00:00",
+"finished_at": "2026-11-03T18:48:25+00:00",
+"status": "ok",
+"counts": {
+"screen_requests": 300,
+"screen_published": 155,
+"screen_missing": 139,
+"screen_blocked": 6
+}
+},
+{
+"id": 5,
+"stage": "detect",
+"started_at": "2026-11-03T18:48:25+00:00",
+"finished_at": "2026-11-03T18:52:28+00:00",
+"status": "ok",
+"counts": {
+"detect_requests": 40,
+"detect_error": 11,
+"detect_success": 24,
+"detect_disabled": 5
+}
+},
+{
+"id": 6,
+"stage": "profiles",
+"started_at": "2026-11-03T18:52:28+00:00",
+"finished_at": "2026-11-03T18:53:57+00:00",
+"status": "ok",
+"counts": {
+"profile_requests": 60,
+"profile_ok": 60
+}
+},
+{
+"id": 7,
+"stage": "archive",
+"started_at": "2026-11-03T18:53:57+00:00",
+"finished_at": "2026-11-03T19:00:26+00:00",
+"status": "ok",
+"counts": {
+"archive_requests": 294,
+"archive_publications": 30,
+"archive_posts": 4942
+}
+},
+{
+"id": 8,
+"stage": "categories",
+"started_at": "2026-11-03T19:00:26+00:00",
+"finished_at": "2026-11-03T19:01:21+00:00",
+"status": "ok",
+"counts": {
+"category_requests": 34,
+"category_pages_96": 0,
+"category_pages_4": 0,
+"category_pages_62": 0,
+"category_pages_76739": 0,
+"category_pages_153": 0,
+"category_pages_13645": 0,
+"category_pages_podcast": 0,
+"category_pages_94": 0,
+"category_pages_15417": 0,
+"category_pages_76740": 0,
+"category_pages_76741": 0,
+"category_pages_103": 0,
+"category_pages_49715": 0,
+"category_pages_11": 0,
+"category_pages_223": 0,
+"category_pages_15414": 0,
+"category_pages_134": 0,
+"category_pages_339": 0,
+"category_pages_284": 0,
+"category_pages_355": 0,
+"category_pages_61": 0,
+"category_pages_109": 0,
+"category_pages_1796": 0,
+"category_pages_114": 0,
+"category_pages_387": 0,
+"category_pages_51282": 0,
+"category_pages_118": 0,
+"category_pages_18": 0,
+"category_pages_49692": 0,
+"category_pages_34": 0,
+"category_pages_76782": 0,
+"category_pages_76866": 0,
+"category_pages_76863": 0
+}
+},
+{
+"id": 9,
+"stage": "export",
+"started_at": "2026-11-03T19:01:21+00:00",
+"finished_at": "2026-11-03T19:01:21+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 10,
+"stage": "status",
+"started_at": "2026-11-03T19:01:21+00:00",
+"finished_at": "2026-11-03T19:01:21+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 11,
+"stage": "export",
+"started_at": "2026-11-03T19:02:26+00:00",
+"finished_at": "2026-11-03T19:02:26+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 12,
+"stage": "export",
+"started_at": "2026-11-03T19:33:52+00:00",
+"finished_at": null,
+"status": "running",
+"counts": {}
+}
+],
+"requests": {
+"200": 595,
+"404": 139,
+"451": 6
+},
+"request_total": 740
+}

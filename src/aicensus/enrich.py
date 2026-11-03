@@ -1,0 +1,151 @@
+"""Stage 3: publication context. Author public profiles (followers, bestseller tier, leaderboard category)
+for the sampled publications, and the category leaderboards as a category lookup for the ranked tier."""
+from __future__ import annotations
+
+import json
+import logging
+
+from . import db, substack
+from .context import Ctx
+
+log = logging.getLogger(__name__)
+
+
+def profiles(ctx: Ctx, limit: int | None = None, refresh: bool = False) -> None:
+    sql = """SELECT substack_id, author_handle FROM publications WHERE author_handle IS NOT NULL AND author_handle != ''
+             AND substack_id IN (SELECT DISTINCT publication_id FROM posts)""" + ("" if refresh else " AND profile_fetched_at IS NULL") + " ORDER BY substack_id"
+    rows = ctx.conn.execute(sql + (f" LIMIT {int(limit)}" if limit else "")).fetchall()
+    log.info("profiles for %d publications", len(rows))
+    for row in rows:
+        sid, handle = int(row[0]), row[1]
+        r = substack.public_profile(ctx.client, handle)
+        ctx.bump("profile_requests")
+        if r.status == 429 or r.status == 0:
+            ctx.bump("profile_deferred")
+            continue
+        prof = None
+        if r.ok:
+            try:
+                prof = r.json()
+            except ValueError:
+                prof = None
+        raw_ref = ctx.store_raw(r) if r.ok and r.content else None
+        fields = substack.profile_fields(prof if isinstance(prof, dict) else {}, r.status, raw_ref)
+        sets = ", ".join(f"{k}=?" for k in fields)
+        ctx.conn.execute(f"UPDATE publications SET {sets} WHERE substack_id=?", [*fields.values(), sid])
+        ctx.bump("profile_ok" if prof else f"profile_http_{r.status}")
+        ctx.commit()
+
+
+def categories(ctx: Ctx, max_pages: int | None = None) -> None:
+    max_pages = int(max_pages if max_pages is not None else ctx.settings.get("categories", "max_pages", default=30))
+    r = substack.categories(ctx.client)
+    ctx.bump("category_requests")
+    if not r.ok:
+        raise RuntimeError(f"categories endpoint -> HTTP {r.status}")
+    cats = [c for c in r.json() if isinstance(c, dict) and c.get("id") is not None]
+    for c in cats:
+        ctx.conn.execute("INSERT OR REPLACE INTO categories(id, name, slug, fetched_at) VALUES (?,?,?,?)", (str(c["id"]), c.get("name"), c.get("slug"), db.now()))
+    ctx.commit()
+    log.info("%d categories", len(cats))
+    for c in cats:
+        cid = str(c["id"])
+        done = ctx.conn.execute("SELECT MAX(page) FROM category_rankings WHERE category_id=? AND run_id=?", (cid, ctx.run_id)).fetchone()[0]
+        start = (done + 1) if done is not None else 0
+        seen: set[int] = set()
+        for page in range(start, max_pages):
+            r = substack.category_page(ctx.client, cid, page)
+            ctx.bump("category_requests")
+            if not r.ok:
+                break   # 400 past the last page
+            d = r.json()
+            pubs = [p for p in (d.get("publications") or []) if isinstance(p, dict) and p.get("id") is not None]
+            ids = {p["id"] for p in pubs}
+            if not pubs or ids <= seen:
+                break
+            seen |= ids
+            for i, p in enumerate(pubs):
+                trimmed = {k: p.get(k) for k in ("name", "subdomain", "custom_domain", "freeSubscriberCountOrderOfMagnitude", "tier", "author_name", "language", "type")}
+                ctx.conn.execute(
+                    "INSERT OR REPLACE INTO category_rankings(category_id, publication_id, rank, page, fetched_at, run_id, pub_json) VALUES (?,?,?,?,?,?,?)",
+                    (cid, int(p["id"]), page * 25 + i + 1, page, db.now(), ctx.run_id, json.dumps(trimmed)),
+                )
+            ctx.commit()
+            if not d.get("more"):
+                break
+        ctx.bump("category_pages_" + cid, 0)
+        log.info("category %s (%s): %d publications", c.get("name"), cid, len(seen))
+
+
+def archive(ctx: Ctx, limit: int | None = None, refresh: bool = False) -> None:
+    """Page each sampled publication's archive back to cutoff - window_days, storing every post's metadata
+    (and, with the cookie, its stored AI flags). Pinned posts can appear out of order, so the stop rule is
+    'every post on the page is older than the window start', not 'the last one is'."""
+    from datetime import datetime, timedelta
+    cfg = ctx.settings["archive"]
+    window = timedelta(days=int(cfg.get("window_days", 105)))
+    page_size = int(cfg.get("page_size", 20))
+    max_pages = int(cfg.get("max_pages", 200))
+    cookie = ctx.cookie if cfg.get("use_cookie", True) else None
+    cutoff = datetime.fromisoformat(ctx.cutoff.replace("Z", "+00:00"))
+    st = cutoff - window
+    start = st.strftime("%Y-%m-%dT%H:%M:%S.") + f"{st.microsecond // 1000:03d}Z"
+    sql = """SELECT substack_id, host FROM publications WHERE host IS NOT NULL
+             AND substack_id IN (SELECT DISTINCT publication_id FROM posts)""" + ("" if refresh else " AND archive_fetched_at IS NULL") + " ORDER BY substack_id"
+    rows = ctx.conn.execute(sql + (f" LIMIT {int(limit)}" if limit else "")).fetchall()
+    log.info("archives for %d publications back to %s", len(rows), start)
+    for row in rows:
+        sid, host = int(row[0]), row[1]
+        pages = stored = 0
+        reached = 0
+        error = None
+        offset = 0
+        seen: set[int] = set()
+        while pages < max_pages:
+            r = substack.archive_page(ctx.client, host, offset, page_size, cookie)
+            ctx.bump("archive_requests")
+            if r.status == 429 or r.status == 0:
+                error = f"http_{r.status}"
+                break
+            if not r.ok:
+                error = f"http_{r.status}"
+                break
+            try:
+                posts = r.json()
+            except ValueError:
+                error = "bad_json"
+                break
+            if not isinstance(posts, list):
+                error = "bad_shape"
+                break
+            pages += 1
+            if not posts:
+                reached = 1   # ran off the end of the archive
+                break
+            ids = {p.get("id") for p in posts if isinstance(p, dict)}
+            if ids <= seen:
+                reached = 1
+                break
+            seen |= ids
+            raw_ref = ctx.store_raw(r)
+            for p in posts:
+                if not isinstance(p, dict) or p.get("id") is None or (p.get("post_date") or "") < start:
+                    continue
+                fields = substack.archive_post_fields(p, sid, db.now(), raw_ref)
+                cols = list(fields)
+                ctx.conn.execute(f"INSERT OR REPLACE INTO archive_posts({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))})", [fields[c] for c in cols])
+                stored += 1
+            ctx.commit()
+            if all((p.get("post_date") or "") < start for p in posts if isinstance(p, dict)):
+                reached = 1
+                break
+            offset += len(posts)
+        if error and error.startswith("http_429"):
+            ctx.bump("archive_deferred")
+            ctx.commit()
+            continue   # left unfetched for the next run
+        ctx.conn.execute("UPDATE publications SET archive_fetched_at=?, archive_pages=?, archive_posts=?, archive_reached_start=?, archive_error=? WHERE substack_id=?",
+                         (db.now(), pages, stored, reached, error, sid))
+        ctx.bump("archive_publications")
+        ctx.bump("archive_posts", stored)
+        ctx.commit()

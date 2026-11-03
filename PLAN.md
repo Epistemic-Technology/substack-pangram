@@ -1,0 +1,126 @@
+# AI on Substack: a random-sample census of Pangram results
+
+Status: design agreed 2026-11-03; pipeline implemented and piloted the same day (wave 1: 300 ids, 155 published, 67 in population, 24 scanned); first full-size wave not yet drawn.
+
+## 1. Goal and principles
+
+Estimate what Substack's own AI detector reports across the platform: the share of posts Substack labels
+fully AI, AI-assisted, partially AI-assisted and human; the share of posts whose writers have disabled
+detection; the share that is gated; and how these vary with publication size, category, language, post
+type and time. Secondary question: did publications change their posting frequency around the 21 July
+2026 rollout, and does the change differ for publications where AI was detected.
+
+Prior work (searched 2026-11-03): Pangram's own July 2026 report (about a million posts from opt-in
+Chrome-extension users across five platforms; Substack 21.9% any AI, ~10% fully AI) and Taylor Lorenz's
+April 2026 bestsellers study (575 posts, top 25 per category, two-thirds no AI, Technology 28%). Both are
+non-random, both pre-date the rollout, and neither reports the disabled share. Nothing else exists.
+
+Principles, carried over from mc-lit-review:
+
+- **A real sampling frame.** Post ids are sequential integers; a uniform draw over an id range is a
+  uniform sample of posts (not of writers, not of feeds). Every drawn id is accounted for.
+- **Measure what Substack serves.** The unit of analysis is the stored Pangram result as served to a
+  logged-in reader, which is what the platform labels. We do not run our own detector and do not fetch
+  bodies. The study therefore inherits Pangram's error profile, and says so.
+- **Provenance for everything.** Every request is logged, every raw response stored, every stage records
+  its run and the config hash.
+- **Polite access.** One identified User-Agent with a contact address; at most one request a second
+  across hosts; backoff honouring Retry-After; no paywall circumvention; the rate-limited detection
+  endpoint paced at a quarter of its observed limit.
+- **Config in the repo, credentials outside it.** The only credential is a logged-in session cookie,
+  read from the same env file as mc-lit-review and the publish script.
+- **Publish metadata and results, never bodies.** The site and the released data carry titles, links,
+  metadata, flags and fractions.
+
+## 2. What Substack exposes (verified 2026-10-31 to 2026-11-03)
+
+| Endpoint | Auth | Returns | Notes |
+|---|---|---|---|
+| `substack.com/api/v1/posts/by-id/{id}` | optional | `{post, publication, publicationSettings}` | 404 draft/deleted/unpublished, 451 geoblocked. With cookie, `post.is_ai_generated_text` (true only at fraction_ai == 1) and `post.is_ai_detection_disabled`; both keys absent when unscanned or when the post is gated for this viewer. ~47% of random ids in the 189M–223M range resolve; ~19% are posts dated after the cutoff. No rate-limit trouble at 1/s beyond ~1% transient 429s. |
+| `{host}/api/v1/pangram/detection/p-{id}` | cookie | `type, header, details, fraction_ai, fraction_ai_assisted, fraction_human, can_disable, disclosure{text}` | Served from Substack's store: ~200 ms, identical on repeat, pre-cutoff posts refused ("not eligible... before Jul 21, 2026, 11:30 AM EDT"). Labels: Fully AI-assisted text / AI-assisted text / Partially AI-assisted text / Human-Written / Fully Human-Written. Error headers: "Subscription required", "Video isn't supported yet", "Not enough text" (4 of 40 in the pilot), "AI detection unavailable" (disabled). Rate-limited per account: 429 after ~20 calls in a minute, clearing within minutes. |
+| `substack.com/api/v1/post/search?query=` | none | recency-ranked posts | Used only to find the id frontier. |
+| `substack.com/api/v1/user/{handle}/public_profile` | none | `followerCount, bestseller_tier, leaderboardRanking{category_id, category_name}` | Category only for leaderboard-ranked publications. |
+| `substack.com/api/v1/categories`, `/category/public/{id}/all?page=` | none | 33 categories; 21 pages x 25 publications each, 400 past the end | Category lookup for the ranked tier. |
+| `{host}/api/v1/archive?sort=new&offset=&limit=` | optional | a publication's posts, newest first | With cookie, every post carries the stored flags. Used for posting frequency. |
+
+The post page itself embeds the same post object in `<script id="preloads-json">` (the old
+`window._preloads` form is gone); nothing here parses pages.
+
+The publication object carries no category field. Category therefore comes from leaderboards and
+profiles (ranked tier only); an LLM classification of unranked publications from name, tagline and
+sampled titles is a possible later stage, as in mc-lit-review.
+
+## 3. Pipeline
+
+Stages are `aicensus` subcommands; each is idempotent, resumable and recorded.
+
+1. **frontier**: highest post id among recency-ranked search results for a few common words.
+2. **draw --n N**: a wave of N distinct random ids in [`frame.id_min`, frontier], seeded; ids already in
+   the frame are skipped so waves accumulate without overlap. Lower bound 185,000,000: 0.29% of a
+   15,242-post reference set of post-cutoff posts had lower ids (ids are assigned at draft time).
+3. **screen**: by-id for every pending id, with cookie. Stores the post (metadata, engagement, stored
+   flags), the publication, and the frame outcome (published / missing / blocked / error).
+4. **detect**: the stored Pangram result for every published post dated at or after the cutoff, one
+   request per 6 s, 5-minute cooldown on a surviving 429, stop after three. Podcasts and videos are
+   requested too so their refusal is on record. Gated posts are requested once and recorded as gated.
+5. **profiles**: author public profile per sampled publication.
+6. **categories**: all 33 leaderboards paged to the end (~700 requests, repeatable).
+7. **archive**: each sampled publication's archive paged back 105 days before the cutoff, with cookie,
+   so posting frequency before and after can be compared on matched windows and every archived post's
+   stored flag is known.
+8. **export**: `site/src/data/{summary,posts,publications,methods}.json`.
+
+Sizing for a 5,000-id wave: ~5,000 screen requests (1.5 h at 1/s on substack.com), ~950 in-population
+posts, ~950 detection requests (1.6 h at 6 s), ~500 publications: ~500 profile requests and, at the
+pilot's ten 20-post pages per publication (prolific publications dominate), ~5,000 archive pages (1.5 h).
+About six hours of polite traffic in all, spread across stages that can run on separate days. Precision at that size: a 20% share has a 95% interval of about ±2.7 points among ~850 scanned.
+
+## 4. Analysis population and outcomes
+
+Population: frame ids that resolved to a published post dated at or after `cutoff`
+(2026-07-21T15:30:00.000Z). Each has exactly one outcome: scanned, disabled, gated, unsupported,
+too_short, not_eligible (should be empty), pending, error. Bands among scanned posts are Substack's own labels.
+Headline estimates carry Wilson 95% intervals. Breakdowns: month, post type, audience, language,
+subscriber magnitude, bestseller tier, leaderboard category (ranked tier only).
+
+Posting frequency: posts per week in [cutoff − 105 d, cutoff) and [cutoff, cutoff + 105 d ∧ today), for
+publications whose crawl reached the window start; log rate ratio with a 0.05 floor; compared between
+publications with and without AI detected in their sampled posts, and by size.
+
+Weighting: a random sample of posts weights publications by output. "What share of posts" is the
+primary quantity. Per-writer statements need the publication-level table and should say so.
+
+## 5. Storage
+
+SQLite (`data/census.sqlite`): runs, waves, frame, posts, publications, detections, categories,
+category_rankings, archive_posts, fetch_log. Raw responses content-addressed in `data/raw/`.
+
+## 6. Known limitations
+
+- Measures Pangram-as-deployed-by-Substack, not authorship. Pangram's documented false-positive and
+  false-negative rates, and the many contested cases, apply.
+- Gated posts (about 8% of the population) have no result for a non-subscriber; they are reported as a
+  share, not imputed.
+- The disabled share is itself an outcome of interest but makes the scanned share a conditional one.
+- Ids below the lower bound and ids above the frontier at draw time are outside the frame.
+- Notes are not covered (the detection endpoint handles comments, but the frame is posts).
+- Category is known only for the ranked tier.
+- The stored result reflects the post at scan time; edits after publication are not rescanned as far
+  as we know.
+
+## 7. Project layout
+
+```
+config/settings.yaml      replicable configuration (hashed into every run)
+src/aicensus/             config, http, raw, db, context, substack, scope, sample, detect, enrich, export, cli
+tests/                    scope rules, mappers, upsert semantics, wave drawing
+site/                     Observable Framework companion site (Dockerfile + Caddy for Railway)
+data/, runs/              local only (gitignored)
+```
+
+## 8. Decisions taken
+
+- Separate project from mc-lit-review, same framework and credential file (2026-11-03).
+- Two-stage screen (by-id, then detection) rather than detection on every id.
+- Six-second spacing on the detection endpoint; everything else at one request a second.
+- Posting frequency on matched 105-day windows (2026-11-03, added at Mike's request).

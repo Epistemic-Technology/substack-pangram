@@ -1,0 +1,70 @@
+# Pipeline settings. Everything here is part of the replicable configuration; the sha256 of this file is
+# recorded in every run.
+
+# Substack's Pangram integration scans posts published from this instant (the detection endpoint says
+# "We don't currently support scanning text published before Jul 21, 2026, 11:30 AM EDT"). Posts dated
+# earlier are in the sampling frame but outside the analysis population.
+cutoff: "2026-07-21T15:30:00.000Z"   # same format as Substack post_date strings, so lexical comparison is exact
+
+paths:
+  db: data/census.sqlite
+  raw: data/raw
+  runs: runs
+
+credentials:
+  # Same file mc-lit-review and the writing-workflow publish script read. Key used: COOKIES_STRING
+  # (a logged-in Substack session; the AI-detection fields are only served to logged-in requests).
+  # An environment variable of the same name overrides the file. Never committed.
+  env_file: ~/.config/substack-publish/.env
+
+http:
+  user_agent: "substack-pangram/0.1 (academic research on AI-detection labels; mike@epistemic.technology; python requests)"
+  timeout_seconds: 30
+  default_host_interval: 1.0     # min seconds between requests to the same host
+  global_interval: 1.0           # min seconds between any two requests, whatever the host
+  host_intervals:
+    substack.com: 1.5            # by-id screen, profiles, category pages all go here
+  max_retries: 4                 # 429/5xx: backoff 5 s, 15 s, 45 s, 120 s (honours Retry-After)
+
+# ---------------------------------------------------------------- Stage 1: sampling frame and screen
+frame:
+  # Post ids are sequential integers assigned when a draft is created. Posts published in the window
+  # can therefore carry ids well below the window's first published id. In mc-lit-review's 15,242
+  # post-cutoff posts (2026-11-03), 0.29% had ids below 185,000,000 and 0.05% below 150,000,000; the
+  # lower bound trades that loss for fewer wasted requests on pre-cutoff posts.
+  id_min: 185000000
+  # The upper bound is found at draw time: the highest post id among recency-ranked site-search results
+  # for these common words (see `aicensus frontier`).
+  frontier_queries: ["the", "today", "and"]
+  frontier_pages: 2
+
+screen:
+  # by-id responses: 200 published, 404 draft/deleted/unpublished, 451 geoblocked. Requests that still
+  # return 429 after the client's own retries leave the id pending for the next run.
+  use_cookie: true               # the stored boolean flags are only present on logged-in requests
+
+# ---------------------------------------------------------------- Stage 2: detection results
+detect:
+  # The reader-facing scan endpoint is rate-limited per account at roughly 20 requests a minute (429s
+  # after ~20 calls at 1 s spacing, 2026-11-03, clearing within a few minutes). We stay far below it.
+  interval_seconds: 6
+  cooldown_seconds: 300          # pause after a 429 that survived the client's retries
+  max_cooldowns_per_run: 3       # then stop the run; the posts stay pending
+  # Only posts dated on/after `cutoff` are requested (older ones are refused as "not eligible").
+  # Podcasts and videos are refused as unsupported but are still requested, so the refusal is on record.
+
+# ---------------------------------------------------------------- Stage 3: publication context
+profiles:
+  enabled: true                  # author public profile: follower count, bestseller tier, leaderboard category
+categories:
+  enabled: true                  # all 33 category leaderboards, 21 pages x 25 publications each
+  max_pages: 30
+archive:
+  # Posting frequency before and after the Pangram cutoff: each sampled publication's archive is paged
+  # newest-first back to `cutoff - window_days`. The "after" window is the same length (or to today if
+  # shorter), so rates are comparable. With the cookie, every archived post carries the stored flags.
+  enabled: true
+  window_days: 105
+  page_size: 20
+  max_pages: 200                 # a publication posting 40 times a day would exceed this; recorded as incomplete
+  use_cookie: true

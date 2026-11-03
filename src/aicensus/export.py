@@ -1,0 +1,193 @@
+"""The analysis export: everything the site shows, computed from the SQLite file and written as JSON to
+site/src/data/. Metadata, links and detection results only; no post bodies are ever fetched or stored.
+"""
+from __future__ import annotations
+
+import json
+import logging
+from collections import Counter, defaultdict
+from pathlib import Path
+
+from .config import PROJECT_ROOT
+from .context import Ctx
+from .scope import BAND_KEYS, band, in_population, outcome, wilson, window_stats
+
+log = logging.getLogger(__name__)
+
+OUTCOMES = ["scanned", "disabled", "gated", "unsupported", "too_short", "not_eligible", "pending", "error"]
+BAND_ORDER = ["fully_ai", "ai_assisted", "partially_ai", "human", "fully_human"]
+BAND_LABELS = {v: k for k, v in BAND_KEYS.items()}
+
+
+def _rows(ctx: Ctx):
+    posts = ctx.conn.execute(
+        """SELECT p.*, u.name pub_name, u.host, u.author_name, u.author_handle, u.language pub_language, u.type pub_type,
+                  u.free_subscriber_magnitude, u.ranking_detail, u.tier, u.author_bestseller_tier, u.profile_follower_count,
+                  u.profile_bestseller_tier, u.leaderboard_category_name, u.created_at_substack,
+                  f.wave_id, f.status frame_status
+           FROM posts p JOIN frame f ON f.post_id=p.substack_post_id LEFT JOIN publications u ON u.substack_id=p.publication_id"""
+    ).fetchall()
+    dets = {int(r["substack_post_id"]): r for r in ctx.conn.execute("SELECT * FROM detections")}
+    cats = {}
+    for r in ctx.conn.execute("SELECT r.publication_id, c.name, r.rank FROM category_rankings r JOIN categories c ON c.id=r.category_id ORDER BY r.rank"):
+        cats.setdefault(int(r["publication_id"]), (r["name"], int(r["rank"])))
+    return posts, dets, cats
+
+
+def _share(k: int, n: int) -> dict:
+    lo, hi = wilson(k, n)
+    return {"k": k, "n": n, "p": (k / n) if n else None, "lo": lo, "hi": hi}
+
+
+def _breakdown(items: list[dict], key: str, min_n: int = 1) -> list[dict]:
+    """Per group: scanned count, band counts, and the shares of fully-AI and any-AI among scanned."""
+    groups: dict = defaultdict(list)
+    for it in items:
+        groups[it.get(key) if it.get(key) is not None else "unknown"].append(it)
+    out = []
+    for g, its in groups.items():
+        scanned = [i for i in its if i["outcome"] == "scanned"]
+        if len(its) < min_n:
+            continue
+        bands = Counter(i["band"] for i in scanned)
+        out.append({
+            "group": g, "posts": len(its), "scanned": len(scanned),
+            "outcomes": dict(Counter(i["outcome"] for i in its)),
+            "bands": {b: bands.get(b, 0) for b in BAND_ORDER},
+            "fully_ai": _share(bands.get("fully_ai", 0), len(scanned)),
+            "any_ai": _share(sum(bands.get(b, 0) for b in ("fully_ai", "ai_assisted", "partially_ai")), len(scanned)),
+            "mean_fraction_ai": (sum(i["fraction_ai"] for i in scanned) / len(scanned)) if scanned else None,
+        })
+    return sorted(out, key=lambda o: -o["posts"])
+
+
+def export(ctx: Ctx, out_dir: Path | None = None) -> dict:
+    out_dir = out_dir or PROJECT_ROOT / "site" / "src" / "data"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    cutoff = ctx.cutoff
+    posts, dets, cats = _rows(ctx)
+    frame = Counter(r[0] for r in ctx.conn.execute("SELECT status FROM frame"))
+    waves = [dict(r) for r in ctx.conn.execute("SELECT id, created_at, id_min, id_max, seed, n, note FROM waves ORDER BY id")]
+
+    items = []
+    for p in posts:
+        pop = in_population(p, cutoff)
+        d = dets.get(int(p["substack_post_id"]))
+        oc = outcome(p, d) if pop else "not_eligible"
+        cat = cats.get(int(p["publication_id"])) if p["publication_id"] is not None else None
+        items.append({
+            "id": int(p["substack_post_id"]), "title": p["title"], "url": p["canonical_url"], "date": p["post_date"],
+            "month": (p["post_date"] or "")[:7] or None, "type": p["type"], "audience": p["audience"],
+            "gated": 0 if p["audience"] == "everyone" else 1, "wordcount": p["wordcount"], "language": p["language"] or p["pub_language"],
+            "reactions": p["reaction_count"], "comments": p["comment_count"], "restacks": p["restack_count"],
+            "pub_id": p["publication_id"], "pub": p["pub_name"], "host": p["host"], "author": p["author_name"],
+            "subs_magnitude": p["free_subscriber_magnitude"], "ranking_detail": p["ranking_detail"],
+            "bestseller_tier": p["profile_bestseller_tier"] if p["profile_bestseller_tier"] is not None else p["author_bestseller_tier"],
+            "followers": p["profile_follower_count"],
+            "category": p["leaderboard_category_name"] or (cat[0] if cat else None),
+            "category_rank": cat[1] if cat else None,
+            "pub_created": (p["created_at_substack"] or "")[:10] or None,
+            "in_population": pop, "outcome": oc,
+            "stored_flag": p["is_ai_generated_text"], "stored_disabled": p["is_ai_detection_disabled"],
+            "fraction_ai": d["fraction_ai"] if d else None, "fraction_assisted": d["fraction_ai_assisted"] if d else None,
+            "fraction_human": d["fraction_human"] if d else None, "band": band(d) if oc == "scanned" else None,
+            "label": d["header"] if d else None, "has_disclosure": 1 if (d and d["disclosure_text"]) else 0,
+        })
+    pop = [i for i in items if i["in_population"]]
+    scanned = [i for i in pop if i["outcome"] == "scanned"]
+    bands = Counter(i["band"] for i in scanned)
+    hist = Counter(min(int((i["fraction_ai"] or 0) * 10), 9) for i in scanned)
+    stored = Counter((i["stored_flag"], i["band"]) for i in scanned)
+
+    summary = {
+        "generated_at": __import__("aicensus.db", fromlist=["now"]).now(),
+        "cutoff": cutoff,
+        "waves": waves,
+        "frame": {"drawn": sum(frame.values()), **{k: frame.get(k, 0) for k in ("pending", "published", "missing", "blocked", "error")}},
+        "published": len(items),
+        "population": len(pop),
+        "outcomes": {k: sum(1 for i in pop if i["outcome"] == k) for k in OUTCOMES},
+        "outcome_shares": {k: _share(sum(1 for i in pop if i["outcome"] == k), len(pop)) for k in OUTCOMES},
+        "scanned": len(scanned),
+        "bands": {b: bands.get(b, 0) for b in BAND_ORDER},
+        "band_labels": {b: BAND_LABELS[b] for b in BAND_ORDER},
+        "band_shares": {b: _share(bands.get(b, 0), len(scanned)) for b in BAND_ORDER},
+        "fully_ai": _share(bands.get("fully_ai", 0), len(scanned)),
+        "any_ai": _share(sum(bands.get(b, 0) for b in ("fully_ai", "ai_assisted", "partially_ai")), len(scanned)),
+        "fraction_ai_histogram": [{"bin": f"{k/10:.1f}-{(k+1)/10:.1f}", "lo": k / 10, "count": hist.get(k, 0)} for k in range(10)],
+        "stored_flag_vs_band": [{"stored_flag": sf, "band": b, "count": c} for (sf, b), c in sorted(stored.items(), key=lambda kv: str(kv[0]))],
+        "by_month": _breakdown(pop, "month"),
+        "by_type": _breakdown(pop, "type"),
+        "by_audience": _breakdown(pop, "audience"),
+        "by_language": _breakdown(pop, "language", min_n=5),
+        "by_subs_magnitude": _breakdown(pop, "subs_magnitude"),
+        "by_category": _breakdown(pop, "category", min_n=3),
+        "by_bestseller_tier": _breakdown(pop, "bestseller_tier"),
+        "disclosures": sum(i["has_disclosure"] for i in pop),
+    }
+    pubs: dict = {}
+    for i in items:
+        if i["pub_id"] is None:
+            continue
+        u = pubs.setdefault(i["pub_id"], {"id": i["pub_id"], "name": i["pub"], "host": i["host"], "author": i["author"], "subs_magnitude": i["subs_magnitude"],
+                                          "ranking_detail": i["ranking_detail"], "bestseller_tier": i["bestseller_tier"], "followers": i["followers"],
+                                          "category": i["category"], "created": i["pub_created"], "posts": 0, "scanned": 0, "fully_ai": 0, "any_ai": 0})
+        u["posts"] += 1
+        if i["outcome"] == "scanned":
+            u["scanned"] += 1
+            u["fully_ai"] += i["band"] == "fully_ai"
+            u["any_ai"] += i["band"] in ("fully_ai", "ai_assisted", "partially_ai")
+    # Posting frequency before and after the cutoff, from the archive crawl (stage 3).
+    window_days = int(ctx.settings.get("archive", "window_days", default=105))
+    now = __import__("aicensus.db", fromlist=["now"]).now()
+    arch: dict = defaultdict(list)
+    flagged_after: dict = defaultdict(int)
+    for r in ctx.conn.execute("SELECT publication_id, post_date, is_ai_generated_text, wordcount, reaction_count, comment_count FROM archive_posts WHERE type IN ('newsletter', 'podcast', 'video', 'thread')"):
+        arch[int(r[0])].append({"date": r[1], "wordcount": r[3], "reactions": r[4], "comments": r[5]})
+        if r[1] and r[1] >= cutoff and r[2] == 1:
+            flagged_after[int(r[0])] += 1
+    crawled = {int(r[0]): dict(r) for r in ctx.conn.execute("SELECT substack_id, archive_reached_start, archive_error FROM publications WHERE archive_fetched_at IS NOT NULL")}
+    freq_rows = []
+    for pid, u in pubs.items():
+        if pid not in crawled:
+            u.update({"freq": None})
+            continue
+        f = window_stats(arch.get(pid, []), cutoff, window_days, now)
+        f["complete"] = bool(crawled[pid]["archive_reached_start"]) and not crawled[pid]["archive_error"]
+        f["flagged_after"] = flagged_after.get(pid, 0)
+        u["freq"] = f
+        if f["complete"]:
+            freq_rows.append({"pub_id": pid, "subs_magnitude": u["subs_magnitude"], "scanned": u["scanned"], "any_ai": u["any_ai"], "fully_ai": u["fully_ai"], **f})
+    def _med(xs):
+        xs = sorted(x for x in xs if x is not None)
+        return xs[len(xs) // 2] if xs else None
+    def _freq_summary(rows):
+        return {"publications": len(rows), "median_rate_before": _med([r["rate_before"] for r in rows]), "median_rate_after": _med([r["rate_after"] for r in rows]),
+                "mean_rate_before": (sum(r["rate_before"] for r in rows) / len(rows)) if rows else None,
+                "mean_rate_after": (sum(r["rate_after"] for r in rows) / len(rows)) if rows else None,
+                "median_log_ratio": _med([r["log_ratio"] for r in rows]),
+                "stopped": sum(1 for r in rows if r["before"] > 0 and r["after"] == 0), "started": sum(1 for r in rows if r["before"] == 0 and r["after"] > 0),
+                **{f"median_{k}_{w}": _med([r.get(f"median_{k}_{w}") for r in rows]) for k in ("wordcount", "reactions", "comments") for w in ("before", "after")},
+                "up": sum(1 for r in rows if r["rate_after"] > r["rate_before"]), "down": sum(1 for r in rows if r["rate_after"] < r["rate_before"])}
+    summary["frequency"] = {
+        "window_days": window_days, "all": _freq_summary(freq_rows),
+        "by_any_ai": {"with_ai_detected": _freq_summary([r for r in freq_rows if r["any_ai"] > 0]), "none_detected": _freq_summary([r for r in freq_rows if r["scanned"] > 0 and r["any_ai"] == 0])},
+        "by_subs_magnitude": {str(m): _freq_summary([r for r in freq_rows if r["subs_magnitude"] == m]) for m in sorted({r["subs_magnitude"] for r in freq_rows if r["subs_magnitude"] is not None})},
+        "log_ratio_histogram": [{"lo": lo / 2, "count": sum(1 for r in freq_rows if r["log_ratio"] is not None and lo / 2 <= r["log_ratio"] < (lo + 1) / 2)} for lo in range(-8, 8)],
+    }
+    runs = [dict(r) for r in ctx.conn.execute("SELECT id, stage, started_at, finished_at, status, counts_json FROM runs ORDER BY id")]
+    for r in runs:
+        r["counts"] = json.loads(r.pop("counts_json") or "{}")
+    methods = {
+        "settings": ctx.settings.raw,
+        "config_hash": ctx.settings.config_hash(),
+        "runs": runs,
+        "requests": dict(Counter(r[0] for r in ctx.conn.execute("SELECT status FROM fetch_log"))),
+        "request_total": ctx.conn.execute("SELECT COUNT(*) FROM fetch_log").fetchone()[0],
+    }
+    files = {"summary.json": summary, "posts.json": sorted(pop, key=lambda i: i["date"] or "", reverse=True),
+             "publications.json": sorted(pubs.values(), key=lambda u: -u["posts"]), "methods.json": methods}
+    for name, obj in files.items():
+        (out_dir / name).write_text(json.dumps(obj, ensure_ascii=False, indent=0, default=str))
+        log.info("wrote %s", out_dir / name)
+    return summary

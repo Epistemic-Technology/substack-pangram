@@ -1,0 +1,11 @@
+/data/
+/runs/
+.venv/
+__pycache__/
+*.pyc
+.env
+*.egg-info/
+.playwright-mcp/
+site/node_modules/
+site/dist/
+site/src/.observablehq/cache/
