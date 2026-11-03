@@ -45,7 +45,7 @@ Each sampled publication's public profile supplies the author's follower count, 
 
 ## Replication
 
-The code is a small Python package (`aicensus`) with one subcommand per stage, each idempotent and recorded with the configuration hash. Configuration hash for this export: <code>${m.config_hash}</code>. Runs:
+The code is a small Python package (`substack-pangram`) with one subcommand per stage, each idempotent and recorded with the configuration hash. Configuration hash for this export: <code>${m.config_hash}</code>. Runs:
 
 ```js
 display(Inputs.table(m.runs.map((r) => ({...r, counts: JSON.stringify(r.counts)})), {columns: ["id", "stage", "started_at", "finished_at", "status", "counts"], rows: 30}));

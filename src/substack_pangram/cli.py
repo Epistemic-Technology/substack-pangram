@@ -13,7 +13,7 @@ from .context import Ctx
 app = typer.Typer(help="Random-sample census of Substack's Pangram AI-detection results", no_args_is_help=True)
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 logging.getLogger("urllib3").setLevel(logging.WARNING)
-log = logging.getLogger("aicensus")
+log = logging.getLogger("substack_pangram")
 
 
 def _run(stage: str, fn, **kwargs):

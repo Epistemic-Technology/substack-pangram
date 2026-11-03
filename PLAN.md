@@ -52,7 +52,7 @@ sampled titles is a possible later stage, as in mc-lit-review.
 
 ## 3. Pipeline
 
-Stages are `aicensus` subcommands; each is idempotent, resumable and recorded.
+Stages are `substack-pangram` subcommands; each is idempotent, resumable and recorded.
 
 1. **frontier**: highest post id among recency-ranked search results for a few common words.
 2. **draw --n N**: a wave of N distinct random ids in [`frame.id_min`, frontier], seeded; ids already in
@@ -112,7 +112,7 @@ category_rankings, archive_posts, fetch_log. Raw responses content-addressed in 
 
 ```
 config/settings.yaml      replicable configuration (hashed into every run)
-src/aicensus/             config, http, raw, db, context, substack, scope, sample, detect, enrich, export, cli
+src/substack-pangram/             config, http, raw, db, context, substack, scope, sample, detect, enrich, export, cli
 tests/                    scope rules, mappers, upsert semantics, wave drawing
 site/                     Observable Framework companion site (Dockerfile + Caddy for Railway)
 data/, runs/              local only (gitignored)

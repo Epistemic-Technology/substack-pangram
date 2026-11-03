@@ -1,7 +1,7 @@
 """Wave drawing is deterministic for a seed and never repeats an id across waves."""
 import sqlite3
 
-from aicensus import db, sample
+from substack_pangram import db, sample
 
 
 class FakeCtx:

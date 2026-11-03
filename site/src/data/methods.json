@@ -10,7 +10,7 @@
 "env_file": "~/.config/substack-publish/.env"
 },
 "http": {
-"user_agent": "ai-census/0.1 (academic research on AI-detection labels; mike@epistemic.technology; python requests)",
+"user_agent": "substack-pangram/0.1 (academic research on AI-detection labels; mike@epistemic.technology; python requests)",
 "timeout_seconds": 30,
 "default_host_interval": 1.0,
 "global_interval": 1.0,
@@ -51,7 +51,7 @@
 "use_cookie": true
 }
 },
-"config_hash": "f6501f99d1c81bd82a9280d71c209505532d06fffb4d47c821068f02a594a744",
+"config_hash": "9711f522828a177e697717e5d5f065e23f85332916d1bd2784ff1dab61969d8d",
 "runs": [
 {
 "id": 1,
@@ -202,6 +202,22 @@
 "id": 12,
 "stage": "export",
 "started_at": "2026-11-03T19:33:52+00:00",
+"finished_at": "2026-11-03T19:33:52+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 13,
+"stage": "status",
+"started_at": "2026-11-03T19:38:50+00:00",
+"finished_at": "2026-11-03T19:38:50+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 14,
+"stage": "export",
+"started_at": "2026-11-03T19:38:50+00:00",
 "finished_at": null,
 "status": "running",
 "counts": {}

@@ -1,5 +1,5 @@
 // Observable Framework configuration for the companion site. Data files in src/data/*.json are produced
-// by `uv run aicensus export`.
+// by `uv run substack-pangram export`.
 export default {
   title: "AI on Substack: a census",
   pages: [

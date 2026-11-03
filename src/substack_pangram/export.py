@@ -10,6 +10,7 @@ from pathlib import Path
 
 from .config import PROJECT_ROOT
 from .context import Ctx
+from .db import now
 from .scope import BAND_KEYS, band, in_population, outcome, wilson, window_stats
 
 log = logging.getLogger(__name__)
@@ -100,7 +101,7 @@ def export(ctx: Ctx, out_dir: Path | None = None) -> dict:
     stored = Counter((i["stored_flag"], i["band"]) for i in scanned)
 
     summary = {
-        "generated_at": __import__("aicensus.db", fromlist=["now"]).now(),
+        "generated_at": now(),
         "cutoff": cutoff,
         "waves": waves,
         "frame": {"drawn": sum(frame.values()), **{k: frame.get(k, 0) for k in ("pending", "published", "missing", "blocked", "error")}},
@@ -139,7 +140,7 @@ def export(ctx: Ctx, out_dir: Path | None = None) -> dict:
             u["any_ai"] += i["band"] in ("fully_ai", "ai_assisted", "partially_ai")
     # Posting frequency before and after the cutoff, from the archive crawl (stage 3).
     window_days = int(ctx.settings.get("archive", "window_days", default=105))
-    now = __import__("aicensus.db", fromlist=["now"]).now()
+    now_s = now()
     arch: dict = defaultdict(list)
     flagged_after: dict = defaultdict(int)
     for r in ctx.conn.execute("SELECT publication_id, post_date, is_ai_generated_text, wordcount, reaction_count, comment_count FROM archive_posts WHERE type IN ('newsletter', 'podcast', 'video', 'thread')"):
@@ -152,7 +153,7 @@ def export(ctx: Ctx, out_dir: Path | None = None) -> dict:
         if pid not in crawled:
             u.update({"freq": None})
             continue
-        f = window_stats(arch.get(pid, []), cutoff, window_days, now)
+        f = window_stats(arch.get(pid, []), cutoff, window_days, now_s)
         f["complete"] = bool(crawled[pid]["archive_reached_start"]) and not crawled[pid]["archive_error"]
         f["flagged_after"] = flagged_after.get(pid, 0)
         u["freq"] = f

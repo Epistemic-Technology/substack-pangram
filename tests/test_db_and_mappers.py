@@ -1,6 +1,6 @@
 import sqlite3
 
-from aicensus import db, substack
+from substack_pangram import db, substack
 
 
 def _conn():

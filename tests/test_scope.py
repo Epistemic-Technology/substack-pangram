@@ -1,4 +1,4 @@
-from aicensus.scope import band, frequency, in_population, outcome, wilson, window_stats
+from substack_pangram.scope import band, frequency, in_population, outcome, wilson, window_stats
 
 CUTOFF = "2026-07-21T15:30:00.000Z"
 

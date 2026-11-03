@@ -11,20 +11,20 @@ aggregate picture with a companion site. See `PLAN.md` for the design and the ve
 uv sync
 # credentials (never committed): ~/.config/substack-publish/.env with COOKIES_STRING (a logged-in
 # Substack session cookie string; the detection fields are only served to logged-in requests)
-uv run aicensus init
+uv run substack-pangram init
 ```
 
 ## Pipeline
 
 ```bash
-uv run aicensus frontier                 # current highest post id (upper bound of the frame)
-uv run aicensus draw --n 5000            # a wave: random post ids in [id_min, frontier], seeded
-uv run aicensus screen                   # stage 1: by-id for every pending id -> posts, publications
-uv run aicensus detect                   # stage 2: stored Pangram result for every eligible post (slow by design)
-uv run aicensus profiles                 # stage 3: author profiles -> followers, bestseller tier, category
-uv run aicensus categories               # stage 3: category leaderboards -> category lookup
-uv run aicensus export                   # JSON for the site (site/src/data)
-uv run aicensus status
+uv run substack-pangram frontier                 # current highest post id (upper bound of the frame)
+uv run substack-pangram draw --n 5000            # a wave: random post ids in [id_min, frontier], seeded
+uv run substack-pangram screen                   # stage 1: by-id for every pending id -> posts, publications
+uv run substack-pangram detect                   # stage 2: stored Pangram result for every eligible post (slow by design)
+uv run substack-pangram profiles                 # stage 3: author profiles -> followers, bestseller tier, category
+uv run substack-pangram categories               # stage 3: category leaderboards -> category lookup
+uv run substack-pangram export                   # JSON for the site (site/src/data)
+uv run substack-pangram status
 ```
 
 Every stage is idempotent and records a row in `runs` with the config hash; every HTTP request is in
@@ -39,7 +39,7 @@ and a half) and, at the observed yield, about 1,000 detection requests (an hour 
 
 ## Site
 
-`site/` is an Observable Framework app fed by `aicensus export`. `cd site && npm install && npm run dev`
+`site/` is an Observable Framework app fed by `substack-pangram export`. `cd site && npm install && npm run dev`
 to preview; the Dockerfile builds the static site and serves it with Caddy (Railway).
 
 ## License

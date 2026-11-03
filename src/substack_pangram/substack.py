@@ -10,6 +10,7 @@ import json
 from typing import Any
 from urllib.parse import quote_plus, urlsplit
 
+from .db import now
 from .http import Client, Response
 
 SUBSTACK_SUFFIX = ".substack.com"
@@ -164,7 +165,7 @@ def detection_fields(post_id: int, status: int, d: dict[str, Any] | None, run_id
     disc = d.get("disclosure") if isinstance(d.get("disclosure"), dict) else {}
     return {
         "substack_post_id": post_id,
-        "fetched_at": __import__("aicensus.db", fromlist=["now"]).now(),
+        "fetched_at": now(),
         "run_id": run_id,
         "http_status": status,
         "type": d.get("type"),
@@ -182,7 +183,7 @@ def detection_fields(post_id: int, status: int, d: dict[str, Any] | None, run_id
 def profile_fields(prof: dict[str, Any], status: int, raw_ref: str | None) -> dict[str, Any]:
     lb = prof.get("leaderboardRanking") if isinstance(prof.get("leaderboardRanking"), dict) else None
     return {
-        "profile_fetched_at": __import__("aicensus.db", fromlist=["now"]).now(),
+        "profile_fetched_at": now(),
         "profile_status": status,
         "profile_follower_count": _int(prof.get("followerCount")),
         "profile_bestseller_tier": _int(prof.get("bestseller_tier")),

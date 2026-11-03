@@ -34,7 +34,7 @@ frame:
   # lower bound trades that loss for fewer wasted requests on pre-cutoff posts.
   id_min: 185000000
   # The upper bound is found at draw time: the highest post id among recency-ranked site-search results
-  # for these common words (see `aicensus frontier`).
+  # for these common words (see `substack-pangram frontier`).
   frontier_queries: ["the", "today", "and"]
   frontier_pages: 2
 
