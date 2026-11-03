@@ -12,9 +12,11 @@ log = logging.getLogger(__name__)
 
 
 def profiles(ctx: Ctx, limit: int | None = None, refresh: bool = False) -> None:
+    # Only publications reached through an in-population post: those reached only via a pre-cutoff post
+    # entered through their pre-cutoff output, which is the wrong sample for the before-and-after analysis.
     sql = """SELECT substack_id, author_handle FROM publications WHERE author_handle IS NOT NULL AND author_handle != ''
-             AND substack_id IN (SELECT DISTINCT publication_id FROM posts)""" + ("" if refresh else " AND profile_fetched_at IS NULL") + " ORDER BY substack_id"
-    rows = ctx.conn.execute(sql + (f" LIMIT {int(limit)}" if limit else "")).fetchall()
+             AND substack_id IN (SELECT DISTINCT publication_id FROM posts WHERE post_date >= ?)""" + ("" if refresh else " AND profile_fetched_at IS NULL") + " ORDER BY substack_id"
+    rows = ctx.conn.execute(sql + (f" LIMIT {int(limit)}" if limit else ""), (ctx.cutoff,)).fetchall()
     log.info("profiles for %d publications", len(rows))
     for row in rows:
         sid, handle = int(row[0]), row[1]
@@ -91,8 +93,8 @@ def archive(ctx: Ctx, limit: int | None = None, refresh: bool = False) -> None:
     st = cutoff - window
     start = st.strftime("%Y-%m-%dT%H:%M:%S.") + f"{st.microsecond // 1000:03d}Z"
     sql = """SELECT substack_id, host FROM publications WHERE host IS NOT NULL
-             AND substack_id IN (SELECT DISTINCT publication_id FROM posts)""" + ("" if refresh else " AND archive_fetched_at IS NULL") + " ORDER BY substack_id"
-    rows = ctx.conn.execute(sql + (f" LIMIT {int(limit)}" if limit else "")).fetchall()
+             AND substack_id IN (SELECT DISTINCT publication_id FROM posts WHERE post_date >= ?)""" + ("" if refresh else " AND archive_fetched_at IS NULL") + " ORDER BY substack_id"
+    rows = ctx.conn.execute(sql + (f" LIMIT {int(limit)}" if limit else ""), (ctx.cutoff,)).fetchall()
     log.info("archives for %d publications back to %s", len(rows), start)
     for row in rows:
         sid, host = int(row[0]), row[1]

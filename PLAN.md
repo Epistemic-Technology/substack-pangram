@@ -63,9 +63,9 @@ Stages are `substack-pangram` subcommands; each is idempotent, resumable and rec
 4. **detect**: the stored Pangram result for every published post dated at or after the cutoff, one
    request per 6 s, 5-minute cooldown on a surviving 429, stop after three. Podcasts and videos are
    requested too so their refusal is on record. Gated posts are requested once and recorded as gated.
-5. **profiles**: author public profile per sampled publication.
+5. **profiles**: author public profile per publication with an in-population post.
 6. **categories**: all 33 leaderboards paged to the end (~700 requests, repeatable).
-7. **archive**: each sampled publication's archive paged back 105 days before the cutoff, with cookie,
+7. **archive**: the archive of each publication with an in-population post, paged back 105 days before the cutoff, with cookie,
    so posting frequency before and after can be compared on matched windows and every archived post's
    stored flag is known.
 8. **export**: `site/src/data/{summary,posts,publications,methods}.json`.
