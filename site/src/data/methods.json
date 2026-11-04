@@ -46,6 +46,13 @@
 "enabled": true,
 "max_pages": 30
 },
+"classify": {
+"model": "claude-opus-5-5",
+"effort": "low",
+"max_posts": 20,
+"validate_per_category": 10,
+"seed": 20261104
+},
 "archive": {
 "enabled": true,
 "window_days": 105,
@@ -54,7 +61,7 @@
 "use_cookie": true
 }
 },
-"config_hash": "b117acfa693e267d5694ef40be4a6b7c95e796640ec66dd82b003aa3936f4bfb",
+"config_hash": "e906b34ac44d639ecc2540b5ecb1b23c15acdcd0a4cbeb595110fe0140510843",
 "runs": [
 {
 "id": 1,
@@ -420,17 +427,84 @@
 "id": 31,
 "stage": "export",
 "started_at": "2026-11-04T21:58:09+00:00",
+"finished_at": "2026-11-04T21:58:14+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 32,
+"stage": "probe",
+"started_at": "2026-11-04T21:59:39+00:00",
+"finished_at": null,
+"status": "running",
+"counts": {}
+},
+{
+"id": 33,
+"stage": "probe",
+"started_at": "2026-11-04T21:59:50+00:00",
+"finished_at": "2026-11-04T21:59:58+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 34,
+"stage": "probe",
+"started_at": "2026-11-04T22:00:06+00:00",
+"finished_at": "2026-11-04T22:00:14+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 35,
+"stage": "profiles",
+"started_at": "2026-11-04T22:05:40+00:00",
+"finished_at": "2026-11-04T22:05:43+00:00",
+"status": "ok",
+"counts": {
+"reparsed": 3674
+}
+},
+{
+"id": 36,
+"stage": "probe",
+"started_at": "2026-11-04T22:07:25+00:00",
+"finished_at": "2026-11-04T22:07:28+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 37,
+"stage": "probe",
+"started_at": "2026-11-04T22:07:34+00:00",
+"finished_at": "2026-11-04T22:07:35+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 38,
+"stage": "probe",
+"started_at": "2026-11-04T22:07:41+00:00",
+"finished_at": "2026-11-04T22:07:46+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 39,
+"stage": "export",
+"started_at": "2026-11-04T22:09:15+00:00",
 "finished_at": null,
 "status": "running",
 "counts": {}
 }
 ],
 "requests": {
-"200": 40658,
-"404": 9756,
-"451": 698,
+"200": 40871,
+"404": 9957,
+"451": 713,
 "0": 2,
-"400": 27
+"400": 27,
+"403": 3
 },
-"request_total": 51142
+"request_total": 51573
 }

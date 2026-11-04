@@ -75,3 +75,15 @@ def test_subs_tier():
     assert subs_tier(None, "Millions of subscribers") == "100k+"
     assert subs_tier(None, "Launched a year ago") is None
     assert subs_tier(None, None) is None
+
+
+def test_subs_tier_from_count():
+    from substack_pangram.scope import subs_tier, subs_tier_from_count
+    assert subs_tier_from_count(None) is None
+    assert subs_tier_from_count(0) is None
+    assert subs_tier_from_count(4) == "<10"
+    assert subs_tier_from_count(4300) == "1k-9.9k"
+    assert subs_tier_from_count(1000000) == "100k+"
+    # the profile count wins over the rounded free count and the label
+    assert subs_tier(5, "Launched a year ago", 14000) == "10k-99k"
+    assert subs_tier(5, "Launched a year ago", None) == "<10"

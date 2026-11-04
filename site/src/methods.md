@@ -5,6 +5,8 @@ title: Methods
 # Methods
 
 ```js
+import {statRow, pct} from "./components/charts.js";
+import * as Plot from "npm:@observablehq/plot";
 const m = await FileAttachment("./data/methods.json").json();
 const s = await FileAttachment("./data/summary.json").json();
 ```
@@ -41,7 +43,50 @@ One request a second at most across all hosts, a single identified User-Agent wi
 
 ## Publication context
 
-Each sampled publication's public profile supplies the author's follower count, bestseller tier and, for publications on a category leaderboard, the category. The 33 category leaderboards (525 publications each) are crawled as a second category source. Category is therefore known only for the ranked tier.
+Each sampled publication's public profile supplies the author's follower count, bestseller tier, subscriber count (as Substack displays it, rounded to two figures) and, for publications on a category leaderboard, the category. The 33 category leaderboards (525 publications each) are crawled as a second category source. Substack's own category is therefore known only for the ranked tier.
+
+## Category classifier
+
+Because Substack publishes a category only for ranked publications, every sampled publication is also classified by ${c.model ?? "Claude"} into one of the same 33 categories from its name, tagline, author bio, language and the titles, subtitles and descriptions of its ${m.settings.classify.max_posts} newest posts. No post bodies are sent. The classifier is checked blind against publications whose category Substack does publish: ${c.checks_outside_sample.toLocaleString()} ranked publications drawn outside the sample (${m.settings.classify.validate_per_category} per category, seeded) plus ${c.checks_in_sample.toLocaleString()} sampled publications that happen to be ranked. The leaderboard category is never shown to the model.
+
+```js
+const c = s.classifier;
+display(statRow([
+  ["Publications classified", c.classified.toLocaleString(), `${pct(c.coverage.p)} of sampled posts have a category`],
+  ["Blind checks", c.checks.toLocaleString(), "ranked publications, category withheld"],
+  ["Agreement", pct(c.agreement.p), `${pct(c.agreement.lo)}–${pct(c.agreement.hi)}; ${pct(c.top2_agreement.p)} counting the second choice`],
+  ["At confidence ≥ 0.8", pct(c.agreement_high_confidence.p), `n=${c.agreement_high_confidence.n}`]
+]));
+```
+
+```js
+{
+  const cats = c.per_category.map((d) => d.category);
+  display(Plot.plot({
+    width: Math.min(width, 760), height: 760, marginLeft: 150, marginBottom: 150,
+    x: {domain: cats, label: "Classifier's category", tickRotate: -60},
+    y: {domain: cats, label: "Substack leaderboard category"},
+    color: {scheme: "blues", type: "sqrt", label: "Publications", legend: true},
+    marks: [
+      Plot.cell(c.confusion, {x: "predicted", y: "truth", fill: "count", title: (d) => `${d.truth} → ${d.predicted}: ${d.count}`}),
+      Plot.text(c.confusion.filter((d) => d.count > 0), {x: "predicted", y: "truth", text: "count", fill: (d) => d.count >= 6 ? "white" : "var(--theme-foreground)", fontSize: 10})
+    ]
+  }));
+}
+```
+
+<div class="caption">Rows are what Substack says, columns what the classifier said; the diagonal is agreement. Off-diagonal mass shows which categories blur into each other (for example Finance and Crypto, or Culture and Literature).</div>
+
+```js
+display(Inputs.table(c.per_category, {
+  columns: ["category", "checks", "correct", "recall", "top2_recall", "predicted", "precision", "sampled_publications"],
+  header: {category: "Category", checks: "Checks", correct: "Agree", recall: "Recall", top2_recall: "Top-2 recall", predicted: "Predicted", precision: "Precision", sampled_publications: "Sampled pubs"},
+  format: {recall: (d) => d == null ? "–" : pct(d), top2_recall: (d) => d == null ? "–" : pct(d), precision: (d) => d == null ? "–" : pct(d)},
+  rows: 34
+}));
+```
+
+<div class="caption">Recall: of the publications Substack files under a category, the share the classifier also put there. Precision: of the publications the classifier put in a category, the share Substack agrees with. "Sampled pubs" is how many sampled publications the classifier assigned to the category.</div>
 
 ## Replication
 

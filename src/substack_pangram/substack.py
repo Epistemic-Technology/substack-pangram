@@ -201,6 +201,12 @@ def profile_fields(prof: dict[str, Any], status: int, raw_ref: str | None) -> di
         "profile_status": status,
         "profile_follower_count": _int(prof.get("followerCount")),
         "profile_bestseller_tier": _int(prof.get("bestseller_tier")),
+        # subscriberCountNumber is the publication's total subscriber count rounded to two significant figures
+        # ("4.3K+ subscribers" -> 4300). It is 0 with the string "See subscribers" when hidden: stored as NULL.
+        "profile_subscriber_count": (_int(prof.get("subscriberCountNumber")) or None) if prof.get("subscriberCountNumber") else None,
+        "profile_subscriber_string": prof.get("subscriberCountString"),
+        "profile_free_subscriber_floor": _int(prof.get("rough_num_free_subscribers_int")),
+        "profile_bio": prof.get("bio"),
         "leaderboard_category_id": str(lb["category_id"]) if lb and lb.get("category_id") is not None else None,
         "leaderboard_category_name": lb.get("category_name") if lb else None,
         "leaderboard_json": json.dumps(lb) if lb else None,

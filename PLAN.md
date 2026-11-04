@@ -124,3 +124,11 @@ data/, runs/              local only (gitignored)
 - Two-stage screen (by-id, then detection) rather than detection on every id.
 - Six-second spacing on the detection endpoint; everything else at one request a second.
 - Posting frequency on matched 105-day windows (2026-11-03, added at Mike's request).
+
+## Category classifier (stage 4, added 2026-11-04)
+
+Substack exposes a publication's category only through the leaderboards (about 525 publications per category, roughly 16,000 in all), so only about 5% of sampled publications carry one. `classify` sends each sampled publication's dossier (name, tagline, author bio, language, and the titles/subtitles/descriptions of its 20 newest archive posts; never bodies) to Claude (`settings.classify.model`, effort low, structured output over the 33 leaderboard names) and stores a primary category, an optional secondary, a confidence and a one-sentence rationale in `classifications`. `validate` draws 10 ranked publications per category outside the sample (seeded), builds the same dossier from two live requests (newest archive page, by-id of the newest post) and classifies them blind; the export reports agreement, top-2 agreement, per-category precision/recall and a confusion matrix on the Methods page. Sampled publications that are ranked are included as extra checks. Cost: about 1,050 input and 95 output tokens per publication.
+
+## Anonymisation before going public (requirement, 2026-11-04)
+
+The goal is to describe the platform, not to embarrass writers. Before the site or the data release goes public: no publication names, hosts, author names or handles, post titles or post URLs on the site or in the released files; the Browse posts and By publication pages become aggregate-only or show opaque ids; the released dataset carries hashed publication and post ids with a salt kept private. The classifier dossiers and raw store stay private. Not done yet; the tailnet preview still shows names.

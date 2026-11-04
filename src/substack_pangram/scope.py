@@ -112,8 +112,22 @@ _LABEL_TIERS = {"Thousands of subscribers": "1k-9.9k", "Tens of thousands of sub
                 "Hundreds of subscribers": "100-999"}
 
 
-def subs_tier(magnitude: int | None, label: str | None) -> str | None:
-    """Free-subscriber size tier from the rounded count (when below 1,000) or the ranking label."""
+def subs_tier_from_count(n: int | None) -> str | None:
+    """Size tier from a subscriber count (the profile's two-significant-figure total)."""
+    if n is None or n <= 0:
+        return None
+    for lo, t in ((100_000, "100k+"), (10_000, "10k-99k"), (1_000, "1k-9.9k"), (100, "100-999"), (10, "10-99")):
+        if n >= lo:
+            return t
+    return "<10"
+
+
+def subs_tier(magnitude: int | None, label: str | None, count: int | None = None) -> str | None:
+    """Subscriber size tier: from the profile's subscriber count when it is public, else from the rounded
+    free count (served only below 1,000) or the ranking label."""
+    t = subs_tier_from_count(count)
+    if t:
+        return t
     if magnitude is not None:
         if magnitude < 10:
             return "<10"

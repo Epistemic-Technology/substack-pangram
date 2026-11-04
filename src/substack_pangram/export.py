@@ -11,7 +11,7 @@ from pathlib import Path
 from .config import PROJECT_ROOT
 from .context import Ctx
 from .db import now
-from .scope import ANY_AI_BANDS, BAND_KEYS, BAND_ORDER, SUBS_TIERS, band, in_population, outcome, subs_tier, wilson, window_stats
+from .scope import ANY_AI_BANDS, BAND_KEYS, BAND_ORDER, SUBS_TIERS, band, in_population, outcome, subs_tier, wilson, window_stats  # noqa: F401
 
 log = logging.getLogger(__name__)
 
@@ -22,10 +22,12 @@ BAND_LABELS = {v: k for k, v in BAND_KEYS.items()}
 def _rows(ctx: Ctx):
     posts = ctx.conn.execute(
         """SELECT p.*, u.name pub_name, u.host, u.author_name, u.author_handle, u.language pub_language, u.type pub_type,
-                  u.free_subscriber_magnitude, u.ranking_detail, u.ranking_detail_free, u.tier, u.author_bestseller_tier, u.profile_follower_count,
+                  u.free_subscriber_magnitude, u.ranking_detail, u.ranking_detail_free, u.profile_subscriber_count,
+                  c.category_name category_llm, c.secondary_category_name category_llm_secondary, c.confidence category_llm_confidence, u.tier, u.author_bestseller_tier, u.profile_follower_count,
                   u.profile_bestseller_tier, u.leaderboard_category_name, u.created_at_substack,
                   f.wave_id, f.status frame_status
-           FROM posts p JOIN frame f ON f.post_id=p.substack_post_id LEFT JOIN publications u ON u.substack_id=p.publication_id"""
+           FROM posts p JOIN frame f ON f.post_id=p.substack_post_id LEFT JOIN publications u ON u.substack_id=p.publication_id
+           LEFT JOIN classifications c ON c.publication_id=p.publication_id AND c.kind='sample' AND c.error IS NULL"""
     ).fetchall()
     dets = {int(r["substack_post_id"]): r for r in ctx.conn.execute("SELECT * FROM detections")}
     cats = {}
@@ -78,6 +80,43 @@ def _category_table(ctx: Ctx, pop: list[dict]) -> list[dict]:
     return out
 
 
+def _classifier_report(ctx: Ctx, pop: list[dict]) -> dict:
+    """How the Claude category classifier lines up with Substack's leaderboards. Checks are blind: the
+    leaderboard category is never shown to the model. Two sources: ranked publications drawn outside the
+    sample (`validate`), and sampled publications that happen to be ranked."""
+    rows = [dict(r) for r in ctx.conn.execute(
+        "SELECT kind, truth_category_name truth, category_name pred, secondary_category_name second, confidence, model, input_tokens, output_tokens, error FROM classifications")]
+    sample_rows = [r for r in rows if r["kind"] == "sample"]
+    checks = [r for r in rows if r["truth"] and r["pred"] and not r["error"]]
+    names = [r[0] for r in ctx.conn.execute("SELECT name FROM categories ORDER BY name")]
+    conf = Counter((r["truth"], r["pred"]) for r in checks)
+    per_cat = []
+    for n in names:
+        truth_n = sum(1 for r in checks if r["truth"] == n)
+        pred_n = sum(1 for r in checks if r["pred"] == n)
+        hit = conf.get((n, n), 0)
+        top2 = sum(1 for r in checks if r["truth"] == n and n in (r["pred"], r["second"]))
+        per_cat.append({"category": n, "checks": truth_n, "correct": hit, "recall": (hit / truth_n) if truth_n else None,
+                        "top2_recall": (top2 / truth_n) if truth_n else None,
+                        "predicted": pred_n, "precision": (hit / pred_n) if pred_n else None,
+                        "sampled_publications": sum(1 for r in sample_rows if r["pred"] == n and not r["error"])})
+    k = sum(1 for r in checks if r["truth"] == r["pred"])
+    k2 = sum(1 for r in checks if r["truth"] in (r["pred"], r["second"]))
+    hi = [r for r in checks if (r["confidence"] or 0) >= 0.8]
+    return {
+        "model": next((r["model"] for r in rows if r["model"]), None),
+        "classified": sum(1 for r in sample_rows if not r["error"]), "errors": sum(1 for r in sample_rows if r["error"]),
+        "coverage": _share(sum(1 for i in pop if i["category_llm"]), len(pop)),
+        "checks": len(checks), "checks_outside_sample": sum(1 for r in checks if r["kind"] == "check"),
+        "checks_in_sample": sum(1 for r in checks if r["kind"] == "sample"),
+        "agreement": _share(k, len(checks)), "top2_agreement": _share(k2, len(checks)),
+        "agreement_high_confidence": _share(sum(1 for r in hi if r["truth"] == r["pred"]), len(hi)),
+        "per_category": per_cat,
+        "confusion": [{"truth": t, "predicted": p, "count": c} for (t, p), c in sorted(conf.items())],
+        "tokens": {"input": sum(r["input_tokens"] or 0 for r in rows), "output": sum(r["output_tokens"] or 0 for r in rows)},
+    }
+
+
 def export(ctx: Ctx, out_dir: Path | None = None) -> dict:
     out_dir = out_dir or PROJECT_ROOT / "site" / "src" / "data"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -99,7 +138,9 @@ def export(ctx: Ctx, out_dir: Path | None = None) -> dict:
             "reactions": p["reaction_count"], "comments": p["comment_count"], "restacks": p["restack_count"],
             "pub_id": p["publication_id"], "pub": p["pub_name"], "host": p["host"], "author": p["author_name"],
             "subs_magnitude": p["free_subscriber_magnitude"], "ranking_detail": p["ranking_detail"],
-            "subs_tier": subs_tier(p["free_subscriber_magnitude"], p["ranking_detail_free"]),
+            "subs_tier": subs_tier(p["free_subscriber_magnitude"], p["ranking_detail_free"], p["profile_subscriber_count"]),
+            "subs_count": p["profile_subscriber_count"],
+            "category_llm": p["category_llm"], "category_llm_secondary": p["category_llm_secondary"], "category_llm_confidence": p["category_llm_confidence"],
             "bestseller_tier": p["profile_bestseller_tier"] if p["profile_bestseller_tier"] is not None else p["author_bestseller_tier"],
             "followers": p["profile_follower_count"],
             "category": (p["leaderboard_category_name"] if p["leaderboard_category_name"] and not p["leaderboard_category_name"].startswith("country:") else None) or (cat[0] if cat else None),
@@ -140,7 +181,9 @@ def export(ctx: Ctx, out_dir: Path | None = None) -> dict:
         "by_language": _breakdown(pop, "language", min_n=5),
         "by_subs_tier": sorted(_breakdown(pop, "subs_tier"), key=lambda o: SUBS_TIERS.index(o["group"]) if o["group"] in SUBS_TIERS else 99),
         "by_category": _breakdown(pop, "category", min_n=3),
+        "by_category_llm": _breakdown(pop, "category_llm", min_n=3),
         "categories": _category_table(ctx, pop),
+        "classifier": _classifier_report(ctx, pop),
         "by_bestseller_tier": _breakdown(pop, "bestseller_tier"),
         "disclosures": sum(i["has_disclosure"] for i in pop),
     }
@@ -148,7 +191,8 @@ def export(ctx: Ctx, out_dir: Path | None = None) -> dict:
     for i in items:
         if i["pub_id"] is None:
             continue
-        u = pubs.setdefault(i["pub_id"], {"id": i["pub_id"], "name": i["pub"], "host": i["host"], "author": i["author"], "subs_magnitude": i["subs_magnitude"], "subs_tier": i["subs_tier"],
+        u = pubs.setdefault(i["pub_id"], {"id": i["pub_id"], "name": i["pub"], "host": i["host"], "author": i["author"], "subs_magnitude": i["subs_magnitude"], "subs_tier": i["subs_tier"], "subs_count": i["subs_count"],
+                                          "category_llm": i["category_llm"], "category_llm_confidence": i["category_llm_confidence"],
                                           "ranking_detail": i["ranking_detail"], "bestseller_tier": i["bestseller_tier"], "followers": i["followers"],
                                           "category": i["category"], "created": i["pub_created"], "posts": 0, "scanned": 0, "fully_ai": 0, "any_ai": 0})
         u["posts"] += 1

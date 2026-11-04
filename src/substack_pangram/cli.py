@@ -6,6 +6,7 @@ import logging
 
 import typer
 
+from . import classify as classify_mod
 from . import detect as detect_mod
 from . import enrich, export as export_mod, sample
 from .context import Ctx
@@ -73,9 +74,9 @@ def detect(limit: int | None = None, refresh: bool = typer.Option(False, help="R
 
 
 @app.command()
-def profiles(limit: int | None = None, refresh: bool = False) -> None:
+def profiles(limit: int | None = None, refresh: bool = False, reparse: bool = typer.Option(False, help="Re-map stored profile responses; no requests")) -> None:
     """Stage 3: author public profiles for sampled publications (followers, bestseller tier, leaderboard category)."""
-    _run("profiles", lambda ctx, limit=None, refresh=False: enrich.profiles(ctx, limit, refresh), limit=limit, refresh=refresh)
+    _run("profiles", lambda ctx, limit=None, refresh=False, reparse=False: enrich.profiles(ctx, limit, refresh, reparse), limit=limit, refresh=refresh, reparse=reparse)
 
 
 @app.command()
@@ -88,6 +89,20 @@ def categories(max_pages: int | None = None) -> None:
 def archive(limit: int | None = None, refresh: bool = False) -> None:
     """Stage 3: each sampled publication's archive across the window either side of the cutoff (posting frequency)."""
     _run("archive", lambda ctx, limit=None, refresh=False: enrich.archive(ctx, limit, refresh), limit=limit, refresh=refresh)
+
+
+@app.command()
+def classify(limit: int | None = None, refresh: bool = typer.Option(False, help="Re-classify publications that already have a result")) -> None:
+    """Stage 4: assign each sampled publication a Substack category with Claude (see settings.classify)."""
+    _run("classify", lambda ctx, limit=None, refresh=False: classify_mod.classify(ctx, limit, refresh), limit=limit, refresh=refresh)
+
+
+@app.command()
+def validate(per_category: int | None = typer.Option(None, help="Ranked publications per category (default settings.classify.validate_per_category)"),
+             refresh: bool = False, seed: int | None = None) -> None:
+    """Blind check of the classifier against leaderboard publications outside the sample."""
+    _run("validate", lambda ctx, per_category=None, refresh=False, seed=None: classify_mod.validate(ctx, per_category, refresh, seed),
+         per_category=per_category, refresh=refresh, seed=seed)
 
 
 @app.command()

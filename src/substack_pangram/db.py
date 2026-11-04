@@ -184,6 +184,29 @@ CREATE TABLE IF NOT EXISTS category_rankings (
   PRIMARY KEY (category_id, publication_id)
 );
 
+CREATE TABLE IF NOT EXISTS classifications (
+  publication_id INTEGER PRIMARY KEY,
+  kind TEXT NOT NULL,                 -- 'sample' (a sampled publication) | 'check' (a leaderboard publication used to validate)
+  truth_category_name TEXT,           -- the leaderboard category, when Substack ranks the publication
+  category_name TEXT,                 -- the classifier's primary category (one of the 33 leaderboard names)
+  secondary_category_name TEXT,
+  confidence REAL,
+  rationale TEXT,
+  model TEXT,
+  effort TEXT,
+  prompt_hash TEXT,
+  input_hash TEXT,
+  input_posts INTEGER,
+  request_id TEXT,
+  input_tokens INTEGER,
+  output_tokens INTEGER,
+  stop_reason TEXT,
+  error TEXT,
+  dossier_raw_ref TEXT,               -- the dossier text sent to the model
+  created_at TEXT NOT NULL,
+  run_id INTEGER REFERENCES runs(id)
+);
+
 CREATE TABLE IF NOT EXISTS fetch_log (
   id INTEGER PRIMARY KEY,
   run_id INTEGER REFERENCES runs(id),
@@ -197,6 +220,23 @@ CREATE TABLE IF NOT EXISTS fetch_log (
 """
 
 
+# Columns added after the first release; applied with ALTER TABLE so existing databases keep working.
+MIGRATIONS = [
+    ("publications", "profile_subscriber_count", "INTEGER"),    # subscriberCountNumber: total subscribers, rounded to two figures
+    ("publications", "profile_subscriber_string", "TEXT"),      # subscriberCountString, e.g. "4.3K+ subscribers"
+    ("publications", "profile_free_subscriber_floor", "INTEGER"),  # rough_num_free_subscribers_int: 10, 100, 1000, ... (a floor)
+    ("publications", "profile_bio", "TEXT"),
+]
+
+
+def migrate(conn: sqlite3.Connection) -> None:
+    for table, col, typ in MIGRATIONS:
+        have = {r[1] for r in conn.execute(f"PRAGMA table_info({table})")}
+        if col not in have:
+            conn.execute(f"ALTER TABLE {table} ADD COLUMN {col} {typ}")
+    conn.commit()
+
+
 def now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -206,6 +246,7 @@ def connect(path: Path) -> sqlite3.Connection:
     conn = sqlite3.connect(path, timeout=60)
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
+    migrate(conn)
     return conn
 
 

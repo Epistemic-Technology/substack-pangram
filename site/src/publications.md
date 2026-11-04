@@ -20,8 +20,8 @@ const rows = pubs.filter((u) => !q || `${u.name} ${u.author}`.toLowerCase().incl
   words_before: u.freq?.median_wordcount_before ?? null, words_after: u.freq?.median_wordcount_after ?? null, likes_before: u.freq?.median_reactions_before ?? null, likes_after: u.freq?.median_reactions_after ?? null}));
 display(html`<p class="caption">${rows.length.toLocaleString()} publications; ${pubs.filter((u) => u.posts > 1).length} with more than one sampled post.</p>`);
 display(Inputs.table(rows, {
-  columns: ["name", "subs_tier", "posts", "scanned", "any_ai", "fully_ai", "rate_before", "rate_after", "words_before", "words_after", "likes_before", "likes_after", "flagged_after"],
-  header: {name: "Publication", subs_tier: "Free subs", posts: "Sampled", scanned: "Scanned", any_ai: "Any AI", fully_ai: "Fully AI", rate_before: "Posts/wk before", rate_after: "Posts/wk after", words_before: "Words before", words_after: "Words after", likes_before: "Likes before", likes_after: "Likes after", flagged_after: "Flagged after"},
+  columns: ["name", "subs_count", "category_llm", "posts", "scanned", "any_ai", "fully_ai", "rate_before", "rate_after", "words_before", "words_after", "likes_before", "likes_after", "flagged_after"],
+  header: {name: "Publication", subs_count: "Subscribers", category_llm: "Category (classifier)", posts: "Sampled", scanned: "Scanned", any_ai: "Any AI", fully_ai: "Fully AI", rate_before: "Posts/wk before", rate_after: "Posts/wk after", words_before: "Words before", words_after: "Words after", likes_before: "Likes before", likes_after: "Likes after", flagged_after: "Flagged after"},
   format: {name: (d, i) => html`<a href=${"https://" + rows[i].host} target="_blank" rel="noopener">${d}</a>`, rate_before: (d) => d == null ? "" : d.toFixed(2), rate_after: (d) => d == null ? "" : d.toFixed(2)},
   width: {name: 300}, rows: 25, sort: "posts", reverse: true
 }));

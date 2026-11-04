@@ -11,7 +11,31 @@ from .context import Ctx
 log = logging.getLogger(__name__)
 
 
-def profiles(ctx: Ctx, limit: int | None = None, refresh: bool = False) -> None:
+def reparse_profiles(ctx: Ctx) -> None:
+    """Re-map every stored profile response with the current profile_fields, without any request. Used
+    when a new field is added to the mapper."""
+    import json
+
+    rows = ctx.conn.execute("SELECT substack_id, profile_raw_ref, profile_status FROM publications WHERE profile_raw_ref IS NOT NULL").fetchall()
+    log.info("reparsing %d stored profiles", len(rows))
+    for row in rows:
+        try:
+            prof = json.loads(ctx.raw.get(row[1]))
+        except Exception:
+            ctx.bump("reparse_unreadable")
+            continue
+        fields = substack.profile_fields(prof if isinstance(prof, dict) else {}, row[2], row[1])
+        fields.pop("profile_fetched_at", None)
+        sets = ", ".join(f"{k}=?" for k in fields)
+        ctx.conn.execute(f"UPDATE publications SET {sets} WHERE substack_id=?", [*fields.values(), int(row[0])])
+        ctx.bump("reparsed")
+    ctx.commit()
+
+
+def profiles(ctx: Ctx, limit: int | None = None, refresh: bool = False, reparse: bool = False) -> None:
+    if reparse:
+        reparse_profiles(ctx)
+        return
     # Only publications reached through an in-population post: those reached only via a pre-cutoff post
     # entered through their pre-cutoff output, which is the wrong sample for the before-and-after analysis.
     sql = """SELECT substack_id, author_handle FROM publications WHERE author_handle IS NOT NULL AND author_handle != ''

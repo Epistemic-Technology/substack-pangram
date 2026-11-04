@@ -53,10 +53,10 @@ display(bandBars(s.by_subs_tier.map((g) => ({...g, group: g.group === "unknown" 
 ```
 
 ```js
-display(bandBars(s.by_category, {width: Math.min(width, 720), minScanned: 3}));
+display(bandBars(s.by_category_llm.filter((g) => g.group !== "unknown"), {width: Math.min(width, 720), minScanned: 10}));
 ```
 
-<div class="caption">Category is known only for publications that appear on a Substack category leaderboard (about 525 per category), so this chart describes the ranked tier, not the platform. Categories with fewer than three scanned posts are left off the chart; the full list is below. Subscriber size is Substack's own rounded free-subscriber count (served only below 1,000) or its size label ("Thousands of subscribers" and so on).</div>
+<div class="caption">Category here is assigned by a classifier (${s.classifier.model ?? "Claude"}) from each publication's name, tagline, author bio and recent post titles, using Substack's own 33 leaderboard categories. Checked blind against ${s.classifier.checks.toLocaleString()} publications Substack ranks, it agrees with the leaderboard ${pct(s.classifier.agreement.p)} of the time and ${pct(s.classifier.top2_agreement.p)} counting its second choice; the confusion matrix is on the <a href="./methods">Methods</a> page. Categories with fewer than ten scanned posts are left off. Substack's own leaderboard categories cover only ${s.categories.reduce((a, c) => a + c.publications, 0)} sampled publications; that breakdown is below. Subscriber size is the publication's subscriber count as Substack shows it on the author's profile (rounded to two figures); where that is hidden, Substack's rounded free count or size label is used instead.</div>
 
 ```js
 display(Inputs.table(s.categories, {
@@ -67,7 +67,7 @@ display(Inputs.table(s.categories, {
 }));
 ```
 
-<div class="caption">All ${s.categories.length} of Substack's category leaderboards, linked. "Ranked pubs" is the leaderboard length we crawled; the other columns count the sample. Country leaderboards ("country: IT") are not treated as categories.</div>
+<div class="caption">Substack's own labels: all ${s.categories.length} category leaderboards, linked. "Ranked pubs" is the leaderboard length we crawled; the other columns count the sample. Country leaderboards ("country: IT") are not treated as categories.</div>
 
 ## Posting frequency before and after
 
