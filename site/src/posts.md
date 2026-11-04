@@ -21,7 +21,7 @@ const q = view(Inputs.text({label: "Search", placeholder: "title, publication, a
 const rows = posts.filter((p) => (outcome === "all" || p.outcome === outcome) && (band === "all" || p.band === band)
   && (!q || `${p.title} ${p.pub} ${p.author}`.toLowerCase().includes(q.toLowerCase())));
 display(html`<p class="caption">${rows.length.toLocaleString()} posts. ${Inputs.button("Download CSV", {reduce: () => {
-  const cols = ["id", "date", "title", "url", "pub", "author", "type", "audience", "wordcount", "reactions", "comments", "restacks", "subs_magnitude", "category", "outcome", "label", "fraction_ai", "fraction_assisted", "fraction_human", "stored_flag"];
+  const cols = ["id", "date", "title", "url", "pub", "author", "type", "audience", "wordcount", "reactions", "comments", "restacks", "subs_tier", "category", "outcome", "label", "fraction_ai", "fraction_assisted", "fraction_human", "stored_flag"];
   const esc = (v) => v == null ? "" : `"${String(v).replaceAll('"', '""')}"`;
   const csv = [cols.join(","), ...rows.map((r) => cols.map((c) => esc(r[c])).join(","))].join("\n");
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"})); a.download = "ai-census-posts.csv"; a.click();

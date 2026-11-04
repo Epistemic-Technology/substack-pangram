@@ -95,6 +95,26 @@ def frequency(dates: list[str], cutoff: str, window_days: int, now: str) -> dict
             "log_ratio": (__import__("math").log((ra + 0.05) / (rb + 0.05)) if rb is not None and ra is not None else None)}
 
 
+# Substack's `freeSubscriberCountOrderOfMagnitude` is a rounded count, served only below 1,000; above that the
+# publication carries a label ("Thousands of subscribers", ...). Both are folded into one ordered tier.
+SUBS_TIERS = ["<10", "10-99", "100-999", "1k-9.9k", "10k-99k", "100k+"]
+_LABEL_TIERS = {"Thousands of subscribers": "1k-9.9k", "Tens of thousands of subscribers": "10k-99k",
+                "Hundreds of thousands of subscribers": "100k+", "Millions of subscribers": "100k+",
+                "Hundreds of subscribers": "100-999"}
+
+
+def subs_tier(magnitude: int | None, label: str | None) -> str | None:
+    """Free-subscriber size tier from the rounded count (when below 1,000) or the ranking label."""
+    if magnitude is not None:
+        if magnitude < 10:
+            return "<10"
+        if magnitude < 100:
+            return "10-99"
+        if magnitude < 1000:
+            return "100-999"
+    return _LABEL_TIERS.get(label or "")
+
+
 def _median(xs):
     xs = sorted(x for x in xs if x is not None)
     return xs[len(xs) // 2] if xs else None

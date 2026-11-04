@@ -28,6 +28,9 @@
 ],
 "frontier_pages": 2
 },
+"checks": {
+"flagged_post_id": 220000000
+},
 "screen": {
 "use_cookie": true
 },
@@ -51,7 +54,7 @@
 "use_cookie": true
 }
 },
-"config_hash": "9711f522828a177e697717e5d5f065e23f85332916d1bd2784ff1dab61969d8d",
+"config_hash": "b117acfa693e267d5694ef40be4a6b7c95e796640ec66dd82b003aa3936f4bfb",
 "runs": [
 {
 "id": 1,
@@ -218,15 +221,182 @@
 "id": 14,
 "stage": "export",
 "started_at": "2026-11-03T19:38:50+00:00",
+"finished_at": "2026-11-03T19:38:50+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 15,
+"stage": "status",
+"started_at": "2026-11-03T19:39:23+00:00",
+"finished_at": "2026-11-03T19:39:23+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 16,
+"stage": "screen",
+"started_at": "2026-11-03T19:41:58+00:00",
+"finished_at": "2026-11-03T19:41:58+00:00",
+"status": "ok",
+"counts": {
+"cookie_check_ok": 1
+}
+},
+{
+"id": 17,
+"stage": "draw",
+"started_at": "2026-11-03T19:51:18+00:00",
+"finished_at": "2026-11-03T19:51:27+00:00",
+"status": "ok",
+"counts": {
+"frontier_requests": 6,
+"drawn": 20000
+}
+},
+{
+"id": 18,
+"stage": "screen",
+"started_at": "2026-11-03T19:51:27+00:00",
+"finished_at": "2026-11-04T04:20:57+00:00",
+"status": "ok",
+"counts": {
+"cookie_check_ok": 1,
+"screen_requests": 20000,
+"screen_missing": 9563,
+"screen_published": 9747,
+"screen_blocked": 690
+}
+},
+{
+"id": 19,
+"stage": "detect",
+"started_at": "2026-11-04T04:20:57+00:00",
+"finished_at": "2026-11-04T10:44:03+00:00",
+"status": "ok",
+"counts": {
+"cookie_check_ok": 1,
+"detect_requests": 3671,
+"detect_success": 2587,
+"detect_disabled": 339,
+"detect_error": 741,
+"detect_http_0": 1,
+"detect_http_404": 3
+}
+},
+{
+"id": 20,
+"stage": "profiles",
+"started_at": "2026-11-04T10:44:03+00:00",
+"finished_at": "2026-11-04T12:16:49+00:00",
+"status": "ok",
+"counts": {
+"profile_requests": 3614,
+"profile_ok": 3614
+}
+},
+{
+"id": 21,
+"stage": "archive",
+"started_at": "2026-11-04T12:16:49+00:00",
+"finished_at": "2026-11-04T21:06:40+00:00",
+"status": "ok",
+"counts": {
+"archive_requests": 22316,
+"archive_publications": 3627,
+"archive_posts": 337668
+}
+},
+{
+"id": 22,
+"stage": "status",
+"started_at": "2026-11-04T15:36:04+00:00",
+"finished_at": "2026-11-04T15:36:04+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 23,
+"stage": "categories",
+"started_at": "2026-11-04T21:06:40+00:00",
+"finished_at": "2026-11-04T21:23:25+00:00",
+"status": "ok",
+"counts": {
+"category_requests": 670,
+"category_pages_96": 0,
+"category_pages_4": 0,
+"category_pages_62": 0,
+"category_pages_76739": 0,
+"category_pages_153": 0,
+"category_pages_13645": 0,
+"category_pages_podcast": 0,
+"category_pages_94": 0,
+"category_pages_15417": 0,
+"category_pages_76740": 0,
+"category_pages_76741": 0,
+"category_pages_103": 0,
+"category_pages_49715": 0,
+"category_pages_11": 0,
+"category_pages_223": 0,
+"category_pages_15414": 0,
+"category_pages_134": 0,
+"category_pages_339": 0,
+"category_pages_284": 0,
+"category_pages_355": 0,
+"category_pages_61": 0,
+"category_pages_109": 0,
+"category_pages_1796": 0,
+"category_pages_114": 0,
+"category_pages_387": 0,
+"category_pages_51282": 0,
+"category_pages_118": 0,
+"category_pages_18": 0,
+"category_pages_49692": 0,
+"category_pages_34": 0,
+"category_pages_76782": 0,
+"category_pages_76866": 0,
+"category_pages_76863": 0
+}
+},
+{
+"id": 24,
+"stage": "export",
+"started_at": "2026-11-04T21:23:25+00:00",
+"finished_at": "2026-11-04T21:23:29+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 25,
+"stage": "status",
+"started_at": "2026-11-04T21:23:29+00:00",
+"finished_at": "2026-11-04T21:23:29+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 26,
+"stage": "export",
+"started_at": "2026-11-04T21:34:16+00:00",
+"finished_at": "2026-11-04T21:34:20+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 27,
+"stage": "export",
+"started_at": "2026-11-04T21:34:48+00:00",
 "finished_at": null,
 "status": "running",
 "counts": {}
 }
 ],
 "requests": {
-"200": 595,
-"404": 139,
-"451": 6
+"200": 40590,
+"404": 9705,
+"451": 696,
+"0": 2,
+"400": 27
 },
-"request_total": 740
+"request_total": 51020
 }

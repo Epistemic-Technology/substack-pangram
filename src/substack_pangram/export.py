@@ -11,7 +11,7 @@ from pathlib import Path
 from .config import PROJECT_ROOT
 from .context import Ctx
 from .db import now
-from .scope import BAND_KEYS, band, in_population, outcome, wilson, window_stats
+from .scope import BAND_KEYS, SUBS_TIERS, band, in_population, outcome, subs_tier, wilson, window_stats
 
 log = logging.getLogger(__name__)
 
@@ -23,7 +23,7 @@ BAND_LABELS = {v: k for k, v in BAND_KEYS.items()}
 def _rows(ctx: Ctx):
     posts = ctx.conn.execute(
         """SELECT p.*, u.name pub_name, u.host, u.author_name, u.author_handle, u.language pub_language, u.type pub_type,
-                  u.free_subscriber_magnitude, u.ranking_detail, u.tier, u.author_bestseller_tier, u.profile_follower_count,
+                  u.free_subscriber_magnitude, u.ranking_detail, u.ranking_detail_free, u.tier, u.author_bestseller_tier, u.profile_follower_count,
                   u.profile_bestseller_tier, u.leaderboard_category_name, u.created_at_substack,
                   f.wave_id, f.status frame_status
            FROM posts p JOIN frame f ON f.post_id=p.substack_post_id LEFT JOIN publications u ON u.substack_id=p.publication_id"""
@@ -83,6 +83,7 @@ def export(ctx: Ctx, out_dir: Path | None = None) -> dict:
             "reactions": p["reaction_count"], "comments": p["comment_count"], "restacks": p["restack_count"],
             "pub_id": p["publication_id"], "pub": p["pub_name"], "host": p["host"], "author": p["author_name"],
             "subs_magnitude": p["free_subscriber_magnitude"], "ranking_detail": p["ranking_detail"],
+            "subs_tier": subs_tier(p["free_subscriber_magnitude"], p["ranking_detail_free"]),
             "bestseller_tier": p["profile_bestseller_tier"] if p["profile_bestseller_tier"] is not None else p["author_bestseller_tier"],
             "followers": p["profile_follower_count"],
             "category": p["leaderboard_category_name"] or (cat[0] if cat else None),
@@ -121,7 +122,7 @@ def export(ctx: Ctx, out_dir: Path | None = None) -> dict:
         "by_type": _breakdown(pop, "type"),
         "by_audience": _breakdown(pop, "audience"),
         "by_language": _breakdown(pop, "language", min_n=5),
-        "by_subs_magnitude": _breakdown(pop, "subs_magnitude"),
+        "by_subs_tier": sorted(_breakdown(pop, "subs_tier"), key=lambda o: SUBS_TIERS.index(o["group"]) if o["group"] in SUBS_TIERS else 99),
         "by_category": _breakdown(pop, "category", min_n=3),
         "by_bestseller_tier": _breakdown(pop, "bestseller_tier"),
         "disclosures": sum(i["has_disclosure"] for i in pop),
@@ -130,7 +131,7 @@ def export(ctx: Ctx, out_dir: Path | None = None) -> dict:
     for i in items:
         if i["pub_id"] is None:
             continue
-        u = pubs.setdefault(i["pub_id"], {"id": i["pub_id"], "name": i["pub"], "host": i["host"], "author": i["author"], "subs_magnitude": i["subs_magnitude"],
+        u = pubs.setdefault(i["pub_id"], {"id": i["pub_id"], "name": i["pub"], "host": i["host"], "author": i["author"], "subs_magnitude": i["subs_magnitude"], "subs_tier": i["subs_tier"],
                                           "ranking_detail": i["ranking_detail"], "bestseller_tier": i["bestseller_tier"], "followers": i["followers"],
                                           "category": i["category"], "created": i["pub_created"], "posts": 0, "scanned": 0, "fully_ai": 0, "any_ai": 0})
         u["posts"] += 1
@@ -158,22 +159,50 @@ def export(ctx: Ctx, out_dir: Path | None = None) -> dict:
         f["flagged_after"] = flagged_after.get(pid, 0)
         u["freq"] = f
         if f["complete"]:
-            freq_rows.append({"pub_id": pid, "subs_magnitude": u["subs_magnitude"], "scanned": u["scanned"], "any_ai": u["any_ai"], "fully_ai": u["fully_ai"], **f})
+            # Publications enter the sample through a post drawn at random from the after-window, so a publication
+            # with k posts after the cutoff is k times as likely to appear as one with a single post. Weighting each
+            # publication by 1/k (its count of eligible archive posts after the cutoff) undoes that length bias and gives
+            # estimates for "publications that posted at least once after the cutoff". The raw medians are kept too.
+            freq_rows.append({"pub_id": pid, "subs_tier": u["subs_tier"], "scanned": u["scanned"], "any_ai": u["any_ai"], "fully_ai": u["fully_ai"],
+                              "weight": 1 / max(f["after"], 1), **f})
     def _med(xs):
         xs = sorted(x for x in xs if x is not None)
         return xs[len(xs) // 2] if xs else None
+    def _wmed(pairs):
+        pairs = sorted((x, w) for x, w in pairs if x is not None)
+        total = sum(w for _, w in pairs)
+        acc = 0.0
+        for x, w in pairs:
+            acc += w
+            if acc >= total / 2:
+                return x
+        return None
+    def _wmean(pairs):
+        pairs = [(x, w) for x, w in pairs if x is not None]
+        total = sum(w for _, w in pairs)
+        return (sum(x * w for x, w in pairs) / total) if total else None
     def _freq_summary(rows):
         return {"publications": len(rows), "median_rate_before": _med([r["rate_before"] for r in rows]), "median_rate_after": _med([r["rate_after"] for r in rows]),
                 "mean_rate_before": (sum(r["rate_before"] for r in rows) / len(rows)) if rows else None,
                 "mean_rate_after": (sum(r["rate_after"] for r in rows) / len(rows)) if rows else None,
                 "median_log_ratio": _med([r["log_ratio"] for r in rows]),
+                "weighted_mean_rate_before": _wmean([(r["rate_before"], r["weight"]) for r in rows]),
+                "weighted_mean_rate_after": _wmean([(r["rate_after"], r["weight"]) for r in rows]),
+                "weighted_median_log_ratio": _wmed([(r["log_ratio"], r["weight"]) for r in rows]),
+                "weighted_share_started": _wmean([(1.0 if (r["before"] == 0 and r["after"] > 0) else 0.0, r["weight"]) for r in rows]),
+                "weighted_share_up": _wmean([(1.0 if r["rate_after"] > r["rate_before"] else 0.0, r["weight"]) for r in rows]),
                 "stopped": sum(1 for r in rows if r["before"] > 0 and r["after"] == 0), "started": sum(1 for r in rows if r["before"] == 0 and r["after"] > 0),
                 **{f"median_{k}_{w}": _med([r.get(f"median_{k}_{w}") for r in rows]) for k in ("wordcount", "reactions", "comments") for w in ("before", "after")},
                 "up": sum(1 for r in rows if r["rate_after"] > r["rate_before"]), "down": sum(1 for r in rows if r["rate_after"] < r["rate_before"])}
     summary["frequency"] = {
         "window_days": window_days, "all": _freq_summary(freq_rows),
         "by_any_ai": {"with_ai_detected": _freq_summary([r for r in freq_rows if r["any_ai"] > 0]), "none_detected": _freq_summary([r for r in freq_rows if r["scanned"] > 0 and r["any_ai"] == 0])},
-        "by_subs_magnitude": {str(m): _freq_summary([r for r in freq_rows if r["subs_magnitude"] == m]) for m in sorted({r["subs_magnitude"] for r in freq_rows if r["subs_magnitude"] is not None})},
+        "by_subs_tier": {t: _freq_summary([r for r in freq_rows if r["subs_tier"] == t]) for t in SUBS_TIERS},
+        # Publications that already posted in the before-window: the only ones for which "faster or slower" is a question.
+        "existing": {"all": _freq_summary([r for r in freq_rows if r["before"] > 0]),
+                     "with_ai_detected": _freq_summary([r for r in freq_rows if r["before"] > 0 and r["any_ai"] > 0]),
+                     "none_detected": _freq_summary([r for r in freq_rows if r["before"] > 0 and r["scanned"] > 0 and r["any_ai"] == 0])},
+        "selection_note": "Publications are reached through a random post from the after-window, so inclusion is proportional to posts after the cutoff; weighted_* figures use 1/(posts after) weights and describe publications that posted at least once after the cutoff. Publications that stopped posting before the cutoff cannot appear.",
         "log_ratio_histogram": [{"lo": lo / 2, "count": sum(1 for r in freq_rows if r["log_ratio"] is not None and lo / 2 <= r["log_ratio"] < (lo + 1) / 2)} for lo in range(-8, 8)],
     }
     runs = [dict(r) for r in ctx.conn.execute("SELECT id, stage, started_at, finished_at, status, counts_json FROM runs ORDER BY id")]

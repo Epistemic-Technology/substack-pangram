@@ -48,14 +48,14 @@ display(bandBars(s.by_month.slice().sort((a, b) => a.group.localeCompare(b.group
 ```
 
 ```js
-display(bandBars(s.by_subs_magnitude.slice().sort((a, b) => a.group - b.group).map((g) => ({...g, group: g.group === "unknown" ? "unknown" : `10^${g.group} free subscribers`})), {width: Math.min(width, 720), minScanned: 5}));
+display(bandBars(s.by_subs_tier.map((g) => ({...g, group: g.group === "unknown" ? "size unknown" : `${g.group} free subscribers`})), {width: Math.min(width, 720), minScanned: 5}));
 ```
 
 ```js
 display(bandBars(s.by_category, {width: Math.min(width, 720), minScanned: 3}));
 ```
 
-<div class="caption">Category is known only for publications that appear on a Substack category leaderboard (about 525 per category), so this chart describes the ranked tier, not the platform. Subscriber size is Substack's order-of-magnitude figure.</div>
+<div class="caption">Category is known only for publications that appear on a Substack category leaderboard (about 525 per category), so this chart describes the ranked tier, not the platform. Subscriber size is Substack's own rounded free-subscriber count (served only below 1,000) or its size label ("Thousands of subscribers" and so on).</div>
 
 ## Posting frequency before and after
 
@@ -63,11 +63,13 @@ display(bandBars(s.by_category, {width: Math.min(width, 720), minScanned: 3}));
 const f = s.frequency;
 display(statRow([
   ["Publications with a complete archive window", f.all.publications.toLocaleString(), `${f.window_days} days either side of the cutoff`],
-  ["Median posts per week, before", f.all.median_rate_before == null ? "–" : f.all.median_rate_before.toFixed(2), "newsletters, podcasts, videos, threads"],
-  ["Median posts per week, after", f.all.median_rate_after == null ? "–" : f.all.median_rate_after.toFixed(2), `${f.all.up} up, ${f.all.down} down, ${f.all.stopped} stopped`],
-  ["Where AI was detected", f.by_any_ai.with_ai_detected.median_log_ratio == null ? "–" : `${f.by_any_ai.with_ai_detected.median_log_ratio > 0 ? "+" : ""}${f.by_any_ai.with_ai_detected.median_log_ratio.toFixed(2)}`, `median log rate ratio; ${f.by_any_ai.none_detected.median_log_ratio == null ? "–" : f.by_any_ai.none_detected.median_log_ratio.toFixed(2)} where none was`]
+  ["Mean posts per week, before", f.all.weighted_mean_rate_before == null ? "–" : f.all.weighted_mean_rate_before.toFixed(2), "weighted; newsletters, podcasts, videos, threads"],
+  ["Mean posts per week, after", f.all.weighted_mean_rate_after == null ? "–" : f.all.weighted_mean_rate_after.toFixed(2), `weighted; ${(100 * f.all.weighted_share_started).toFixed(0)}% had no posts in the before-window`],
+  ["Publications already active before", `${f.existing.all.weighted_mean_rate_before.toFixed(2)} to ${f.existing.all.weighted_mean_rate_after.toFixed(2)}`, `weighted mean posts per week, before to after (${f.existing.all.publications.toLocaleString()} publications); ${(100 * f.existing.all.weighted_share_up).toFixed(0)}% sped up`]
 ]));
 ```
+
+<div class="caption">Publications are reached through a random post from the after-window, so a publication with ten posts since the cutoff is ten times as likely to appear as one with a single post. The figures above weight each publication by one over its count of posts after the cutoff, which undoes that and describes publications that posted at least once after the cutoff. Publications that went quiet before the cutoff cannot appear at all, so this is not evidence about whether Substack as a whole sped up. Unweighted medians: ${f.all.median_rate_before.toFixed(2)} posts per week before, ${f.all.median_rate_after.toFixed(2)} after, over ${f.all.publications.toLocaleString()} publications.</div>
 
 ```js
 display(Plot.plot({

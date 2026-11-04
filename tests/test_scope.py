@@ -61,3 +61,15 @@ def test_window_stats_medians_per_side():
     assert (s["before"], s["after"]) == (2, 1)
     assert s["median_wordcount_before"] == 700 and s["median_wordcount_after"] == 1200
     assert s["median_reactions_before"] == 30 and s["median_comments_after"] is None
+
+
+def test_subs_tier():
+    from substack_pangram.scope import subs_tier
+    assert subs_tier(1, "Launched a year ago") == "<10"
+    assert subs_tier(42, None) == "10-99"
+    assert subs_tier(998, "Hundreds of subscribers") == "100-999"
+    assert subs_tier(None, "Thousands of subscribers") == "1k-9.9k"
+    assert subs_tier(None, "Tens of thousands of subscribers") == "10k-99k"
+    assert subs_tier(None, "Millions of subscribers") == "100k+"
+    assert subs_tier(None, "Launched a year ago") is None
+    assert subs_tier(None, None) is None
