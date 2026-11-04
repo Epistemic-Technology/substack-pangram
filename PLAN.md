@@ -1,6 +1,6 @@
 # AI on Substack: a random-sample census of Pangram results
 
-Status: design agreed 2026-11-03; pipeline implemented and piloted the same day (wave 1: 300 ids, 155 published, 67 in population, 24 scanned); first full-size wave not yet drawn.
+Status: design agreed 2026-11-03; pipeline implemented and piloted the same day (wave 1: 300 ids). Wave 2 (20,000 ids, drawn 2026-11-03, all stages done 2026-11-04 16:23 EST, 25.7 h): 9,747 published, 3,644 in population; detection 2,587 scanned / 339 disabled / 331 gated / 220 too short / 200 video; 3,614 profiles; archives for 3,627 publications (22,316 pages, 337,668 archive posts); export: 25.9% fully AI, 41.4% any AI among 2,611 scanned. Site not yet deployed.
 
 ## 1. Goal and principles
 
