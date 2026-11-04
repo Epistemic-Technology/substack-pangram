@@ -386,6 +386,14 @@
 "id": 27,
 "stage": "export",
 "started_at": "2026-11-04T21:34:48+00:00",
+"finished_at": "2026-11-04T21:34:51+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 28,
+"stage": "export",
+"started_at": "2026-11-04T21:52:27+00:00",
 "finished_at": null,
 "status": "running",
 "counts": {}

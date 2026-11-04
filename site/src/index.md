@@ -9,6 +9,7 @@ What Substack's own AI detector reports across the platform. Since 21 July 2026 
 ```js
 import {statRow, pct, ci, bandBars, fractionHistogram, outcomeBars, BAND_LABELS} from "./components/charts.js";
 import * as Plot from "npm:@observablehq/plot";
+import {html} from "npm:htl";
 const s = await FileAttachment("./data/summary.json").json();
 ```
 
@@ -16,12 +17,12 @@ const s = await FileAttachment("./data/summary.json").json();
 display(statRow([
   ["Posts in the sample", s.population.toLocaleString(), `published since ${s.cutoff.slice(0, 10)}; ${s.frame.drawn.toLocaleString()} ids drawn`],
   ["Scanned", s.scanned.toLocaleString(), `${pct(s.outcome_shares.scanned.p)} of the sample has a result`],
-  ["Fully AI", ci(s.fully_ai, 1), "of scanned posts, Substack's own label"],
-  ["Any AI", ci(s.any_ai, 1), "fully, AI-assisted or partially AI-assisted"]
+  ["Fully AI", pct(s.fully_ai.p, 1), "of scanned posts, Substack's own label"],
+  ["Any AI", pct(s.any_ai.p, 1), "fully, AI-assisted or partially AI-assisted"]
 ]));
 ```
 
-## What happens when a reader asks
+## Scanning success
 
 ```js
 display(outcomeBars(s, {width: Math.min(width, 720)}));
@@ -39,7 +40,7 @@ display(bandBars([{group: "All scanned posts", scanned: s.scanned, bands: s.band
 display(fractionHistogram(s.fraction_ai_histogram, {width: Math.min(width, 720)}));
 ```
 
-<div class="caption">Bands are Substack's own labels on the result ("Fully AI-assisted text", "AI-assisted text", "Partially AI-assisted text", "Human-Written", "Fully Human-Written"). The histogram is the underlying fraction. The badge Substack shows readers fires only at 100%: the stored flag is true for ${s.stored_flag_vs_band.filter((d) => d.stored_flag === 1).reduce((a, d) => a + d.count, 0)} posts here, against ${s.bands.fully_ai + s.bands.ai_assisted + s.bands.partially_ai} with any AI detected.</div>
+<div class="caption">Intervals are 95% Wilson: fully AI ${pct(s.fully_ai.lo, 1)}–${pct(s.fully_ai.hi, 1)}, any AI ${pct(s.any_ai.lo, 1)}–${pct(s.any_ai.hi, 1)}, n=${s.scanned.toLocaleString()}. Bands are Substack's own labels on the result ("Fully AI-assisted text", "AI-assisted text", "Partially AI-assisted text", "Human-Written", "Fully Human-Written"). The histogram is the underlying fraction. The badge Substack shows readers fires only at 100%: the stored flag is true for ${s.stored_flag_vs_band.filter((d) => d.stored_flag === 1).reduce((a, d) => a + d.count, 0)} posts here, against ${s.bands.fully_ai + s.bands.ai_assisted + s.bands.partially_ai} with any AI detected.</div>
 
 ## By month, by audience, by size
 
@@ -55,7 +56,18 @@ display(bandBars(s.by_subs_tier.map((g) => ({...g, group: g.group === "unknown" 
 display(bandBars(s.by_category, {width: Math.min(width, 720), minScanned: 3}));
 ```
 
-<div class="caption">Category is known only for publications that appear on a Substack category leaderboard (about 525 per category), so this chart describes the ranked tier, not the platform. Subscriber size is Substack's own rounded free-subscriber count (served only below 1,000) or its size label ("Thousands of subscribers" and so on).</div>
+<div class="caption">Category is known only for publications that appear on a Substack category leaderboard (about 525 per category), so this chart describes the ranked tier, not the platform. Categories with fewer than three scanned posts are left off the chart; the full list is below. Subscriber size is Substack's own rounded free-subscriber count (served only below 1,000) or its size label ("Thousands of subscribers" and so on).</div>
+
+```js
+display(Inputs.table(s.categories, {
+  columns: ["name", "ranked", "publications", "posts", "scanned", "any_ai", "fully_ai"],
+  header: {name: "Leaderboard", ranked: "Ranked pubs", publications: "Sampled pubs", posts: "Sampled posts", scanned: "Scanned", any_ai: "Any AI", fully_ai: "Fully AI"},
+  format: {name: (d, i) => html`<a href="${s.categories[i].url}" target="_blank">${d}</a>`},
+  sort: "posts", reverse: true, rows: 34
+}));
+```
+
+<div class="caption">All ${s.categories.length} of Substack's category leaderboards, linked. "Ranked pubs" is the leaderboard length we crawled; the other columns count the sample. Country leaderboards ("country: IT") are not treated as categories.</div>
 
 ## Posting frequency before and after
 

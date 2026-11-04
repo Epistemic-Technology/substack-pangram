@@ -62,6 +62,23 @@ def _breakdown(items: list[dict], key: str, min_n: int = 1) -> list[dict]:
     return sorted(out, key=lambda o: -o["posts"])
 
 
+def _category_table(ctx: Ctx, pop: list[dict]) -> list[dict]:
+    """Every Substack category leaderboard, with how many sampled posts and publications fall in it."""
+    by_cat = defaultdict(list)
+    for i in pop:
+        if i["category"]:
+            by_cat[i["category"]].append(i)
+    out = []
+    for r in ctx.conn.execute("SELECT c.id, c.name, c.slug, COUNT(r.publication_id) ranked FROM categories c LEFT JOIN category_rankings r ON r.category_id=c.id GROUP BY c.id ORDER BY c.name"):
+        its = by_cat.get(r["name"], [])
+        scanned = [i for i in its if i["outcome"] == "scanned"]
+        out.append({"name": r["name"], "slug": r["slug"], "url": f"https://substack.com/leaderboard/{r['slug']}", "ranked": int(r["ranked"]),
+                    "publications": len({i["pub_id"] for i in its}), "posts": len(its), "scanned": len(scanned),
+                    "any_ai": sum(1 for i in scanned if i["band"] in ("fully_ai", "ai_assisted", "partially_ai")),
+                    "fully_ai": sum(1 for i in scanned if i["band"] == "fully_ai")})
+    return out
+
+
 def export(ctx: Ctx, out_dir: Path | None = None) -> dict:
     out_dir = out_dir or PROJECT_ROOT / "site" / "src" / "data"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -86,7 +103,7 @@ def export(ctx: Ctx, out_dir: Path | None = None) -> dict:
             "subs_tier": subs_tier(p["free_subscriber_magnitude"], p["ranking_detail_free"]),
             "bestseller_tier": p["profile_bestseller_tier"] if p["profile_bestseller_tier"] is not None else p["author_bestseller_tier"],
             "followers": p["profile_follower_count"],
-            "category": p["leaderboard_category_name"] or (cat[0] if cat else None),
+            "category": (p["leaderboard_category_name"] if p["leaderboard_category_name"] and not p["leaderboard_category_name"].startswith("country:") else None) or (cat[0] if cat else None),
             "category_rank": cat[1] if cat else None,
             "pub_created": (p["created_at_substack"] or "")[:10] or None,
             "in_population": pop, "outcome": oc,
@@ -98,7 +115,7 @@ def export(ctx: Ctx, out_dir: Path | None = None) -> dict:
     pop = [i for i in items if i["in_population"]]
     scanned = [i for i in pop if i["outcome"] == "scanned"]
     bands = Counter(i["band"] for i in scanned)
-    hist = Counter(min(int((i["fraction_ai"] or 0) * 10), 9) for i in scanned)
+    hist = Counter((min(int((i["fraction_ai"] or 0) * 10), 9), i["band"]) for i in scanned)
     stored = Counter((i["stored_flag"], i["band"]) for i in scanned)
 
     summary = {
@@ -116,7 +133,7 @@ def export(ctx: Ctx, out_dir: Path | None = None) -> dict:
         "band_shares": {b: _share(bands.get(b, 0), len(scanned)) for b in BAND_ORDER},
         "fully_ai": _share(bands.get("fully_ai", 0), len(scanned)),
         "any_ai": _share(sum(bands.get(b, 0) for b in ("fully_ai", "ai_assisted", "partially_ai")), len(scanned)),
-        "fraction_ai_histogram": [{"bin": f"{k/10:.1f}-{(k+1)/10:.1f}", "lo": k / 10, "count": hist.get(k, 0)} for k in range(10)],
+        "fraction_ai_histogram": [{"bin": f"{k/10:.1f}-{(k+1)/10:.1f}", "lo": k / 10, "band": b, "count": hist.get((k, b), 0)} for k in range(10) for b in BAND_ORDER],
         "stored_flag_vs_band": [{"stored_flag": sf, "band": b, "count": c} for (sf, b), c in sorted(stored.items(), key=lambda kv: str(kv[0]))],
         "by_month": _breakdown(pop, "month"),
         "by_type": _breakdown(pop, "type"),
@@ -124,6 +141,7 @@ def export(ctx: Ctx, out_dir: Path | None = None) -> dict:
         "by_language": _breakdown(pop, "language", min_n=5),
         "by_subs_tier": sorted(_breakdown(pop, "subs_tier"), key=lambda o: SUBS_TIERS.index(o["group"]) if o["group"] in SUBS_TIERS else 99),
         "by_category": _breakdown(pop, "category", min_n=3),
+        "categories": _category_table(ctx, pop),
         "by_bestseller_tier": _breakdown(pop, "bestseller_tier"),
         "disclosures": sum(i["has_disclosure"] for i in pop),
     }

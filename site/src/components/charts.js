@@ -23,7 +23,7 @@ export function bandBars(groups, {width, label = "group", minScanned = 1} = {}) 
   const order = groups.filter((g) => g.scanned >= minScanned).map((g) => String(g.group));
   if (order.length === 0) return html`<p class="caption">No group has ${minScanned} or more scanned posts yet.</p>`;
   return Plot.plot({
-    width, marginLeft: 160, height: Math.max(120, 26 * order.length + 60),
+    width, marginLeft: 160, marginRight: 70, height: Math.max(120, 26 * order.length + 60),
     x: {label: "Share of scanned posts", percent: true, domain: [0, 100]},
     y: {domain: order, label: null},
     color: {domain: BAND_ORDER, range: BAND_COLORS, legend: true, tickFormat: (d) => BAND_LABELS[d]},
@@ -39,7 +39,8 @@ export function fractionHistogram(bins, {width} = {}) {
     width, height: 240, marginLeft: 50,
     x: {label: "Fraction of text Pangram calls AI", domain: [0, 1]},
     y: {label: "Posts", grid: true},
-    marks: [Plot.rectY(bins, {x1: "lo", x2: (d) => d.lo + 0.1, y: "count", fill: "var(--series-2)", title: (d) => `${d.bin}: ${d.count}`}), Plot.ruleY([0])]
+    color: {domain: BAND_ORDER, range: BAND_COLORS, legend: true, tickFormat: (d) => BAND_LABELS[d]},
+    marks: [Plot.rectY(bins, Plot.stackY({x1: "lo", x2: (d) => d.lo + 0.1, y: "count", fill: "band", order: BAND_ORDER, title: (d) => `${d.bin}, ${BAND_LABELS[d.band]}: ${d.count}`})), Plot.ruleY([0])]
   });
 }
 
