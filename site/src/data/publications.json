@@ -11,7 +11,7 @@
 "followers": 3,
 "category": null,
 "created": "2026-06-12",
-"posts": 15,
+"posts": 17,
 "scanned": 3,
 "fully_ai": 0,
 "any_ai": 0,
@@ -206,6 +206,24 @@
 "freq": null
 },
 {
+"id": 8104048,
+"name": "Christian Heritage News",
+"host": "angelawittman.substack.com",
+"author": "Christian Heritage News",
+"subs_magnitude": null,
+"subs_tier": null,
+"ranking_detail": null,
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-02-22",
+"posts": 7,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 644323,
 "name": "Quant Signals",
 "host": "henryzhang.substack.com",
@@ -235,24 +253,6 @@
 "followers": null,
 "category": null,
 "created": "2021-08-26",
-"posts": 6,
-"scanned": 0,
-"fully_ai": 0,
-"any_ai": 0,
-"freq": null
-},
-{
-"id": 8104048,
-"name": "Christian Heritage News",
-"host": "angelawittman.substack.com",
-"author": "Christian Heritage News",
-"subs_magnitude": null,
-"subs_tier": null,
-"ranking_detail": null,
-"bestseller_tier": 0,
-"followers": null,
-"category": null,
-"created": "2026-02-22",
 "posts": 6,
 "scanned": 0,
 "fully_ai": 0,
@@ -1148,6 +1148,24 @@
 }
 },
 {
+"id": 1563907,
+"name": "The Hockey Writers - NHL News, Rumors & Opinion",
+"host": "thehockeywriters.substack.com",
+"author": "The Hockey Writers - NHL Stuff",
+"subs_magnitude": null,
+"subs_tier": "10k-99k",
+"ranking_detail": "Hundreds of paid subscribers",
+"bestseller_tier": 100,
+"followers": null,
+"category": "Sports",
+"created": "2023-04-08",
+"posts": 3,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 8465767,
 "name": " AI-Indignatie - Dutch and English Critical News and Opinion",
 "host": "indignatienewsletter.substack.com",
@@ -1250,7 +1268,7 @@
 "posts": 3,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 106,
 "after": 103,
@@ -1460,7 +1478,7 @@
 "posts": 3,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 1248,
 "after": 1407,
@@ -2089,6 +2107,24 @@
 "followers": null,
 "category": "Culture",
 "created": "2024-05-04",
+"posts": 2,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
+"id": 5884816,
+"name": "Zak Roedde",
+"host": "zakroedde.substack.com",
+"author": "Zak Roedde",
+"subs_magnitude": 1,
+"subs_tier": "<10",
+"ranking_detail": "Launched a year ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2025-08-04",
 "posts": 2,
 "scanned": 0,
 "fully_ai": 0,
@@ -3458,6 +3494,24 @@
 "freq": null
 },
 {
+"id": 248216,
+"name": "Friedman of the Plains",
+"host": "barrysfriedman.substack.com",
+"author": "Barry Friedman",
+"subs_magnitude": 823,
+"subs_tier": "100-999",
+"ranking_detail": "Hundreds of paid subscribers",
+"bestseller_tier": 100,
+"followers": null,
+"category": null,
+"created": "2020-12-28",
+"posts": 2,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 7409958,
 "name": "Health Longevity Secrets",
 "host": "robertlufkinmd.substack.com",
@@ -3704,6 +3758,24 @@
 "freq": null
 },
 {
+"id": 8189546,
+"name": "Climax Books",
+"host": "climaxbooks.substack.com",
+"author": "Climax Books",
+"subs_magnitude": null,
+"subs_tier": "1k-9.9k",
+"ranking_detail": "Hundreds of paid subscribers",
+"bestseller_tier": 100,
+"followers": null,
+"category": null,
+"created": "2026-03-02",
+"posts": 2,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 5026374,
 "name": "Vanessa Baldwin",
 "host": "brightlightwellness.substack.com",
@@ -3736,7 +3808,7 @@
 "posts": 2,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 3,
 "after": 5,
@@ -3826,17 +3898,17 @@
 }
 },
 {
-"id": 1563907,
-"name": "The Hockey Writers - NHL News, Rumors & Opinion",
-"host": "thehockeywriters.substack.com",
-"author": "The Hockey Writers - NHL Stuff",
+"id": 2099482,
+"name": "Marat Khairullin Substack",
+"host": "maratkhairullin.substack.com",
+"author": "Marat Khairullin",
 "subs_magnitude": null,
-"subs_tier": "10k-99k",
-"ranking_detail": "Hundreds of paid subscribers",
-"bestseller_tier": 100,
+"subs_tier": "1k-9.9k",
+"ranking_detail": "Launched 3 years ago",
+"bestseller_tier": 0,
 "followers": null,
-"category": "Sports",
-"created": "2023-04-08",
+"category": null,
+"created": "2023-11-12",
 "posts": 2,
 "scanned": 0,
 "fully_ai": 0,
@@ -5084,6 +5156,24 @@
 "freq": null
 },
 {
+"id": 8936643,
+"name": "ゆか | AI×主婦ブログ",
+"host": "yuka0012018.substack.com",
+"author": "ゆか | AI×主婦ブログ",
+"subs_magnitude": 58,
+"subs_tier": "10-99",
+"ranking_detail": "Launched 6 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-05-06",
+"posts": 2,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 8222532,
 "name": "Called to Build",
 "host": "rachelngom.substack.com",
@@ -5150,7 +5240,7 @@
 "posts": 2,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 1459,
 "after": 1352,
@@ -5238,7 +5328,7 @@
 "posts": 2,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 17,
 "after": 14,
@@ -6278,7 +6368,7 @@
 "posts": 2,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 152,
 "after": 504,
@@ -6672,7 +6762,7 @@
 "posts": 2,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 1900,
 "after": 1738,
@@ -6911,6 +7001,24 @@
 "followers": null,
 "category": null,
 "created": "2025-05-12",
+"posts": 2,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
+"id": 5835138,
+"name": "How we made it in Africa",
+"host": "www.howwemadeitinafrica.com",
+"author": "How we made it in Africa",
+"subs_magnitude": null,
+"subs_tier": "10k-99k",
+"ranking_detail": "Launched a year ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": "Business",
+"created": "2025-07-30",
 "posts": 2,
 "scanned": 0,
 "fully_ai": 0,
@@ -7498,7 +7606,7 @@
 "posts": 2,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 28,
 "after": 30,
@@ -8596,7 +8704,7 @@
 "posts": 2,
 "scanned": 2,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 2,
 "freq": {
 "before": 0,
 "after": 20,
@@ -8697,6 +8805,24 @@
 "followers": null,
 "category": null,
 "created": "2026-10-15",
+"posts": 2,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
+"id": 4267125,
+"name": "Jackson van Uden",
+"host": "historywithjackson.substack.com",
+"author": "Jackson van Uden",
+"subs_magnitude": 47,
+"subs_tier": "10-99",
+"ranking_detail": "Launched 2 years ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2025-03-02",
 "posts": 2,
 "scanned": 0,
 "fully_ai": 0,
@@ -10658,6 +10784,24 @@
 "freq": null
 },
 {
+"id": 5107236,
+"name": "Songs from the Hidden World",
+"host": "songsfromthehiddenworld.substack.com",
+"author": "Joce Herbert",
+"subs_magnitude": 6,
+"subs_tier": "<10",
+"ranking_detail": "Launched a year ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2025-05-23",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 6136626,
 "name": "Onde O Mar Encontra as Palavras",
 "host": "nelsonpradinhos.substack.com",
@@ -11461,6 +11605,24 @@
 "followers": null,
 "category": null,
 "created": "2024-04-23",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
+"id": 6851313,
+"name": "Bonnie Kabuti",
+"host": "bonniekabuti.substack.com",
+"author": "Bonnie Kabuti",
+"subs_magnitude": 15,
+"subs_tier": "10-99",
+"ranking_detail": "Launched a year ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2025-11-09",
 "posts": 1,
 "scanned": 0,
 "fully_ai": 0,
@@ -14125,24 +14287,6 @@
 "followers": null,
 "category": null,
 "created": "2026-01-27",
-"posts": 1,
-"scanned": 0,
-"fully_ai": 0,
-"any_ai": 0,
-"freq": null
-},
-{
-"id": 5884816,
-"name": "Zak Roedde",
-"host": "zakroedde.substack.com",
-"author": "Zak Roedde",
-"subs_magnitude": 1,
-"subs_tier": "<10",
-"ranking_detail": "Launched a year ago",
-"bestseller_tier": 0,
-"followers": null,
-"category": null,
-"created": "2025-08-04",
 "posts": 1,
 "scanned": 0,
 "fully_ai": 0,
@@ -19782,6 +19926,24 @@
 "freq": null
 },
 {
+"id": 7757324,
+"name": "Naveera's Substack",
+"host": "naveerakhan.substack.com",
+"author": "Naveera Khan",
+"subs_magnitude": 2,
+"subs_tier": "<10",
+"ranking_detail": "Launched 9 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-01-24",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 7054328,
 "name": "Americana Podcast",
 "host": "americanapodcast.substack.com",
@@ -22239,6 +22401,24 @@
 "followers": null,
 "category": null,
 "created": "2025-02-24",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
+"id": 7993443,
+"name": "Trellis's Substack",
+"host": "branchesandvines.substack.com",
+"author": "Trellis",
+"subs_magnitude": 8,
+"subs_tier": "<10",
+"ranking_detail": "Launched 9 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-02-12",
 "posts": 1,
 "scanned": 0,
 "fully_ai": 0,
@@ -24805,6 +24985,24 @@
 "followers": null,
 "category": null,
 "created": "2026-02-17",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
+"id": 1059975,
+"name": "Schwestern Sisters Saga",
+"host": "shadowthecarrotman.substack.com",
+"author": "Shadow M Genesis",
+"subs_magnitude": 441,
+"subs_tier": "100-999",
+"ranking_detail": "Launched a year ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2022-08-25",
 "posts": 1,
 "scanned": 0,
 "fully_ai": 0,
@@ -28709,6 +28907,24 @@
 "followers": null,
 "category": null,
 "created": "2025-06-09",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
+"id": 8002589,
+"name": "Casa de Genios",
+"host": "casadegenios.substack.com",
+"author": "Casa de Genios",
+"subs_magnitude": 1,
+"subs_tier": "<10",
+"ranking_detail": "Launched 9 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-02-13",
 "posts": 1,
 "scanned": 0,
 "fully_ai": 0,
@@ -34054,6 +34270,24 @@
 "freq": null
 },
 {
+"id": 1115944,
+"name": "Notícia Coletiva",
+"host": "othiagoalvarenga.substack.com",
+"author": "Thi Alvarenga",
+"subs_magnitude": null,
+"subs_tier": null,
+"ranking_detail": null,
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2022-10-03",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 7874320,
 "name": "Jennie",
 "host": "jbarxon.substack.com",
@@ -34623,6 +34857,24 @@
 "followers": null,
 "category": null,
 "created": "2024-11-23",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
+"id": 8000061,
+"name": "Philomena Grey",
+"host": "pyschotarotpy.substack.com",
+"author": "Philomena Grey",
+"subs_magnitude": 16,
+"subs_tier": "10-99",
+"ranking_detail": "Launched 8 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-02-12",
 "posts": 1,
 "scanned": 0,
 "fully_ai": 0,
@@ -36637,6 +36889,24 @@
 "followers": null,
 "category": null,
 "created": "2025-04-10",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
+"id": 8054936,
+"name": "Thomas Reynolds",
+"host": "thepromotiontrifecta.substack.com",
+"author": "Thomas Reynolds",
+"subs_magnitude": 3,
+"subs_tier": "<10",
+"ranking_detail": "Launched 9 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-02-17",
 "posts": 1,
 "scanned": 0,
 "fully_ai": 0,
@@ -41088,6 +41358,24 @@
 "freq": null
 },
 {
+"id": 7294359,
+"name": "khadi",
+"host": "mymindismybiggestenemy.substack.com",
+"author": "tayo",
+"subs_magnitude": 6,
+"subs_tier": "<10",
+"ranking_detail": "Launched 9 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2025-12-17",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 8142945,
 "name": "PersoniFit",
 "host": "personifit.substack.com",
@@ -44040,6 +44328,24 @@
 "freq": null
 },
 {
+"id": 8392619,
+"name": "The Cityzen Chronicle",
+"host": "muricanstonkempire.substack.com",
+"author": "MuricanStonkEmpire",
+"subs_magnitude": 38,
+"subs_tier": "10-99",
+"ranking_detail": "Launched 7 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-03-21",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 6222179,
 "name": "diaryofdani’s Substack",
 "host": "diaryofdani.substack.com",
@@ -44933,6 +45239,24 @@
 "followers": null,
 "category": null,
 "created": "2026-01-27",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
+"id": 8311331,
+"name": "The Pirate Republic",
+"host": "thepiraterepublic1.substack.com",
+"author": "The Pirate Republic",
+"subs_magnitude": 2,
+"subs_tier": "<10",
+"ranking_detail": "Launched 8 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-03-13",
 "posts": 1,
 "scanned": 0,
 "fully_ai": 0,
@@ -45939,24 +46263,6 @@
 "followers": null,
 "category": null,
 "created": "2026-03-27",
-"posts": 1,
-"scanned": 0,
-"fully_ai": 0,
-"any_ai": 0,
-"freq": null
-},
-{
-"id": 2099482,
-"name": "Marat Khairullin Substack",
-"host": "maratkhairullin.substack.com",
-"author": "Marat Khairullin",
-"subs_magnitude": null,
-"subs_tier": "1k-9.9k",
-"ranking_detail": "Launched 3 years ago",
-"bestseller_tier": 0,
-"followers": null,
-"category": null,
-"created": "2023-11-12",
 "posts": 1,
 "scanned": 0,
 "fully_ai": 0,
@@ -47501,6 +47807,24 @@
 "followers": null,
 "category": null,
 "created": "2026-01-09",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
+"id": 5945061,
+"name": "Ja",
+"host": "jana570786.substack.com",
+"author": "Ja",
+"subs_magnitude": 3,
+"subs_tier": "<10",
+"ranking_detail": "Launched a year ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2025-08-10",
 "posts": 1,
 "scanned": 0,
 "fully_ai": 0,
@@ -54884,6 +55208,24 @@
 "freq": null
 },
 {
+"id": 5423301,
+"name": "daylight🌀",
+"host": "shinyebrar.substack.com",
+"author": "daylight🌀",
+"subs_magnitude": 378,
+"subs_tier": "100-999",
+"ranking_detail": "Launched a year ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2025-06-23",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 2439229,
 "name": "Cherish Lively's Substack",
 "host": "cherishlively.substack.com",
@@ -59740,6 +60082,24 @@
 "freq": null
 },
 {
+"id": 3485716,
+"name": "The 0-60 Newsletter (Leadership+Encouragement+Faith)",
+"host": "driventolead.substack.com",
+"author": "The 0-60 Podcast",
+"subs_magnitude": 57,
+"subs_tier": "10-99",
+"ranking_detail": "Launched 2 years ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2024-12-08",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 1291044,
 "name": "Morgan Motsinger",
 "host": "morganmotsinger.substack.com",
@@ -62598,24 +62958,6 @@
 "freq": null
 },
 {
-"id": 8189546,
-"name": "Climax Books",
-"host": "climaxbooks.substack.com",
-"author": "Climax Books",
-"subs_magnitude": null,
-"subs_tier": "1k-9.9k",
-"ranking_detail": "Hundreds of paid subscribers",
-"bestseller_tier": 100,
-"followers": null,
-"category": null,
-"created": "2026-03-02",
-"posts": 1,
-"scanned": 0,
-"fully_ai": 0,
-"any_ai": 0,
-"freq": null
-},
-{
 "id": 6282895,
 "name": "Carver Agents Team",
 "host": "carveragents.substack.com",
@@ -62684,7 +63026,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 6,
 "after": 4,
@@ -63667,6 +64009,24 @@
 "followers": null,
 "category": null,
 "created": "2024-03-14",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
+"id": 2665159,
+"name": "Baudžiakas",
+"host": "lawtte.substack.com",
+"author": "Jonė Ostrauskaitė",
+"subs_magnitude": 11,
+"subs_tier": "10-99",
+"ranking_detail": "Launched 6 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2024-05-30",
 "posts": 1,
 "scanned": 0,
 "fully_ai": 0,
@@ -66100,24 +66460,6 @@
 "freq": null
 },
 {
-"id": 248216,
-"name": "Friedman of the Plains",
-"host": "barrysfriedman.substack.com",
-"author": "Barry Friedman",
-"subs_magnitude": 823,
-"subs_tier": "100-999",
-"ranking_detail": "Hundreds of paid subscribers",
-"bestseller_tier": 100,
-"followers": null,
-"category": null,
-"created": "2020-12-28",
-"posts": 1,
-"scanned": 0,
-"fully_ai": 0,
-"any_ai": 0,
-"freq": null
-},
-{
 "id": 7964625,
 "name": "The Existential Reader",
 "host": "yamoreads.substack.com",
@@ -66888,24 +67230,6 @@
 "freq": null
 },
 {
-"id": 8936643,
-"name": "ゆか | AI×主婦ブログ",
-"host": "yuka0012018.substack.com",
-"author": "ゆか | AI×主婦ブログ",
-"subs_magnitude": 58,
-"subs_tier": "10-99",
-"ranking_detail": "Launched 6 months ago",
-"bestseller_tier": 0,
-"followers": null,
-"category": null,
-"created": "2026-05-06",
-"posts": 1,
-"scanned": 0,
-"fully_ai": 0,
-"any_ai": 0,
-"freq": null
-},
-{
 "id": 8959679,
 "name": "Travel With Liz",
 "host": "travelwithliz.substack.com",
@@ -67043,6 +67367,24 @@
 "followers": null,
 "category": null,
 "created": "2025-04-07",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
+"id": 8897167,
+"name": "佐々木佳範|愛媛の建築士",
+"host": "yoshinorisasaki.substack.com",
+"author": "佐々木佳範|愛媛の建築士",
+"subs_magnitude": 14,
+"subs_tier": "10-99",
+"ranking_detail": "Launched 6 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-05-03",
 "posts": 1,
 "scanned": 0,
 "fully_ai": 0,
@@ -69910,6 +70252,24 @@
 "freq": null
 },
 {
+"id": 5898437,
+"name": "Tom’s Substack",
+"host": "tomcw99.substack.com",
+"author": "Tom Williams",
+"subs_magnitude": null,
+"subs_tier": null,
+"ranking_detail": null,
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2025-08-05",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 8882430,
 "name": "الدُبرانُ أثرُها",
 "host": "ruq12.substack.com",
@@ -71915,6 +72275,24 @@
 "followers": null,
 "category": null,
 "created": "2026-04-19",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
+"id": 5988867,
+"name": "Romain Muhammad",
+"host": "romainmuhammad.substack.com",
+"author": "My Thoughts | Romain Muhammad",
+"subs_magnitude": 16,
+"subs_tier": "10-99",
+"ranking_detail": "Launched a year ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2025-08-14",
 "posts": 1,
 "scanned": 0,
 "fully_ai": 0,
@@ -76540,6 +76918,24 @@
 "freq": null
 },
 {
+"id": 8847098,
+"name": "Gen X Guide to Your Next Move",
+"host": "genxguidetoyournextmove.substack.com",
+"author": "VJ Niles",
+"subs_magnitude": 1,
+"subs_tier": "<10",
+"ranking_detail": "Launched 6 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-04-29",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 6788834,
 "name": "A Writer, Anew",
 "host": "awriteranew.substack.com",
@@ -80681,6 +81077,24 @@
 "followers": null,
 "category": null,
 "created": "2025-10-01",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
+"id": 9315507,
+"name": "Wemby's Substack",
+"host": "draincleaningtexas.substack.com",
+"author": "Wemby Junior",
+"subs_magnitude": 1,
+"subs_tier": "<10",
+"ranking_detail": "Launched 5 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-06-01",
 "posts": 1,
 "scanned": 0,
 "fully_ai": 0,
@@ -87442,6 +87856,24 @@
 "freq": null
 },
 {
+"id": 9545615,
+"name": "missbam",
+"host": "missbam.substack.com",
+"author": "missbam",
+"subs_magnitude": 1,
+"subs_tier": "<10",
+"ranking_detail": "Launched 5 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-06-16",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 8923166,
 "name": "Big Tech Brief",
 "host": "bigtechbrief.substack.com",
@@ -87561,6 +87993,24 @@
 "followers": null,
 "category": null,
 "created": "2026-05-30",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
+"id": 8826127,
+"name": "drroshanrayen",
+"host": "drroshanrayen.substack.com",
+"author": "drroshanrayen",
+"subs_magnitude": 1,
+"subs_tier": "<10",
+"ranking_detail": "Launched 6 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-04-27",
 "posts": 1,
 "scanned": 0,
 "fully_ai": 0,
@@ -88493,6 +88943,24 @@
 "followers": null,
 "category": null,
 "created": "2025-07-23",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
+"id": 8162851,
+"name": "Enlighten Hearts Ministry",
+"host": "enlightenhearts.substack.com",
+"author": "Enlighten Hearts Ministry",
+"subs_magnitude": 3,
+"subs_tier": "<10",
+"ranking_detail": "Launched 8 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-02-27",
 "posts": 1,
 "scanned": 0,
 "fully_ai": 0,
@@ -89704,6 +90172,24 @@
 "freq": null
 },
 {
+"id": 9016288,
+"name": "Notes From My Twienties",
+"host": "ptrluv.substack.com",
+"author": "Notes From My Twienties",
+"subs_magnitude": 1,
+"subs_tier": "<10",
+"ranking_detail": "Launched 4 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-05-12",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 9619293,
 "name": "Emma",
 "host": "emmabearseven.substack.com",
@@ -90379,6 +90865,24 @@
 "followers": null,
 "category": null,
 "created": "2025-11-05",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
+"id": 9488384,
+"name": "Holy Ghost Ruminations",
+"host": "holyghostruminations.substack.com",
+"author": "Ryan W.",
+"subs_magnitude": 11,
+"subs_tier": "10-99",
+"ranking_detail": "Launched 5 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-06-12",
 "posts": 1,
 "scanned": 0,
 "fully_ai": 0,
@@ -92702,6 +93206,24 @@
 "freq": null
 },
 {
+"id": 7987081,
+"name": "El Substack de César",
+"host": "csarsurezgonzlez.substack.com",
+"author": "César Suárez González",
+"subs_magnitude": 1,
+"subs_tier": "<10",
+"ranking_detail": "Launched 9 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-02-11",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 7570481,
 "name": "Roy Mediative",
 "host": "roymediative.substack.com",
@@ -94604,6 +95126,24 @@
 "freq": null
 },
 {
+"id": 8586251,
+"name": "The Lattice",
+"host": "liminaljermo.substack.com",
+"author": "liminaljermo(Jeremy)",
+"subs_magnitude": 12,
+"subs_tier": "10-99",
+"ranking_detail": "Launched 7 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-04-07",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 8672735,
 "name": "Andrius Guzaitis",
 "host": "rubrika.substack.com",
@@ -94690,7 +95230,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 5,
 "after": 18,
@@ -97327,6 +97867,24 @@
 "followers": null,
 "category": "Health Politics",
 "created": "2024-05-29",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
+"id": 2707520,
+"name": "La Langosta",
+"host": "peteryanowsky.substack.com",
+"author": "La Langosta",
+"subs_magnitude": 8,
+"subs_tier": "<10",
+"ranking_detail": "Launched 9 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2024-06-14",
 "posts": 1,
 "scanned": 0,
 "fully_ai": 0,
@@ -102816,24 +103374,6 @@
 "freq": null
 },
 {
-"id": 5835138,
-"name": "How we made it in Africa",
-"host": "www.howwemadeitinafrica.com",
-"author": "How we made it in Africa",
-"subs_magnitude": null,
-"subs_tier": "10k-99k",
-"ranking_detail": "Launched a year ago",
-"bestseller_tier": 0,
-"followers": null,
-"category": "Business",
-"created": "2025-07-30",
-"posts": 1,
-"scanned": 0,
-"fully_ai": 0,
-"any_ai": 0,
-"freq": null
-},
-{
 "id": 9770212,
 "name": "ravichandran",
 "host": "ravichandran513463.substack.com",
@@ -105850,6 +106390,24 @@
 "freq": null
 },
 {
+"id": 7778343,
+"name": "Muzna",
+"host": "emilliewills.substack.com",
+"author": "Emilie Wills",
+"subs_magnitude": 1,
+"subs_tier": "<10",
+"ranking_detail": "Launched 9 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-01-26",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 1017164,
 "name": "Ethan teaches you music",
 "host": "ethanhein.substack.com",
@@ -106795,6 +107353,24 @@
 "followers": null,
 "category": null,
 "created": "2026-07-19",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
+"id": 10085393,
+"name": "وَلـــيِد",
+"host": "waaled101x.substack.com",
+"author": "وَلـــيِد",
+"subs_magnitude": 2,
+"subs_tier": "<10",
+"ranking_detail": "Launched 4 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-07-18",
 "posts": 1,
 "scanned": 0,
 "fully_ai": 0,
@@ -108232,7 +108808,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 2,
 "after": 6,
@@ -108870,7 +109446,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 42,
 "after": 44,
@@ -111222,7 +111798,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 4,
 "after": 6,
@@ -112162,6 +112738,24 @@
 "freq": null
 },
 {
+"id": 10183157,
+"name": "Selena",
+"host": "owenonewo.substack.com",
+"author": "Selena",
+"subs_magnitude": 1,
+"subs_tier": "<10",
+"ranking_detail": "Launched 3 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-07-24",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 5672538,
 "name": "fabro_club",
 "host": "fabroclub.substack.com",
@@ -112228,6 +112822,24 @@
 "complete": true,
 "flagged_after": 0
 }
+},
+{
+"id": 7578180,
+"name": "I am AUTHENTIC",
+"host": "siamarr20.substack.com",
+"author": "I am AUTHENTIC",
+"subs_magnitude": 25,
+"subs_tier": "10-99",
+"ranking_detail": "Launched 10 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-01-11",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
 },
 {
 "id": 1888639,
@@ -114102,6 +114714,24 @@
 }
 },
 {
+"id": 10211724,
+"name": "Further. More.",
+"host": "debbyintemann.substack.com",
+"author": "Debby Intemann",
+"subs_magnitude": 1,
+"subs_tier": "<10",
+"ranking_detail": "Launched 3 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-07-26",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 9448092,
 "name": "The Audacity ",
 "host": "theaudacityletter.substack.com",
@@ -115548,7 +116178,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 20,
@@ -116078,6 +116708,24 @@
 }
 },
 {
+"id": 8827392,
+"name": "Quattro Gatti nel bookclub",
+"host": "quattrogattinelbookclub.substack.com",
+"author": "Quattro Gatti nel bookclub",
+"subs_magnitude": 6,
+"subs_tier": "<10",
+"ranking_detail": "Launched 6 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-04-27",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 1943027,
 "name": "Listening to the Land",
 "host": "listeningtotheland1.substack.com",
@@ -116450,7 +117098,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 22,
 "after": 42,
@@ -116586,7 +117234,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 4,
@@ -118000,7 +118648,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 3,
 "after": 49,
@@ -119516,7 +120164,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 1,
@@ -120646,6 +121294,24 @@
 "freq": null
 },
 {
+"id": 4564824,
+"name": "PartlyArt",
+"host": "partlyart.substack.com",
+"author": "TR Lingo",
+"subs_magnitude": 17,
+"subs_tier": "10-99",
+"ranking_detail": "Launched 2 years ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2025-03-31",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 3513825,
 "name": "The Uncivilized",
 "host": "theuncivilized.substack.com",
@@ -121442,7 +122108,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 2,
@@ -123760,7 +124426,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 14,
 "after": 5,
@@ -124070,6 +124736,24 @@
 }
 },
 {
+"id": 10082387,
+"name": "路徑筆記 Pathfinder Note",
+"host": "pathfindernote.substack.com",
+"author": "Ryan L.",
+"subs_magnitude": 310,
+"subs_tier": "100-999",
+"ranking_detail": "Launched 4 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-07-18",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 1749324,
 "name": "Growing Sustainable Together",
 "host": "welleatyouupweloveyouso.substack.com",
@@ -124322,7 +125006,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 3,
 "after": 4,
@@ -124800,7 +125484,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 6,
 "after": 17,
@@ -124902,7 +125586,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 3,
 "after": 3,
@@ -125774,7 +126458,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 16,
@@ -125842,7 +126526,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 2,
 "after": 6,
@@ -126114,7 +126798,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 40,
 "after": 41,
@@ -126608,7 +127292,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 23,
 "after": 17,
@@ -126812,7 +127496,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 8,
 "after": 15,
@@ -128020,7 +128704,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 2,
 "after": 1,
@@ -128208,7 +128892,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 2,
 "after": 2,
@@ -128412,7 +129096,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 2,
 "after": 2,
@@ -129094,7 +129778,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 11,
@@ -129384,7 +130068,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 55,
 "after": 44,
@@ -129896,7 +130580,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 3,
@@ -130510,7 +131194,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 3,
@@ -132606,7 +133290,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 4,
 "after": 3,
@@ -132692,7 +133376,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 3,
 "after": 3,
@@ -132998,7 +133682,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 101,
 "after": 103,
@@ -133612,7 +134296,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 24,
 "after": 37,
@@ -134856,7 +135540,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 104,
 "after": 104,
@@ -135112,7 +135796,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 252,
 "after": 393,
@@ -135454,7 +136138,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 7,
@@ -135964,7 +136648,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 3,
@@ -135998,7 +136682,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 20,
@@ -136032,7 +136716,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 6,
@@ -136678,7 +137362,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 1,
 "after": 4,
@@ -137086,7 +137770,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 216,
 "after": 211,
@@ -137188,7 +137872,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 101,
 "after": 84,
@@ -137904,7 +138588,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 2,
@@ -138432,7 +139116,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 10,
 "after": 10,
@@ -138636,7 +139320,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 14,
 "after": 23,
@@ -139860,7 +140544,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 16,
 "after": 11,
@@ -140061,6 +140745,24 @@
 "followers": null,
 "category": null,
 "created": "2026-08-20",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
+"id": 5158538,
+"name": "Arden Tomas",
+"host": "ardentomas.substack.com",
+"author": "Arden Tomas™ 🏳️‍🌈",
+"subs_magnitude": null,
+"subs_tier": "1k-9.9k",
+"ranking_detail": "Launched a year ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": "Fiction",
+"created": "2025-05-28",
 "posts": 1,
 "scanned": 0,
 "fully_ai": 0,
@@ -140678,7 +141380,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 4,
 "after": 8,
@@ -141190,7 +141892,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 20,
@@ -141428,7 +142130,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 18,
 "after": 15,
@@ -142264,7 +142966,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 14,
@@ -142316,7 +143018,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 28,
 "after": 31,
@@ -142384,7 +143086,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 20,
@@ -142520,7 +143222,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 7,
 "after": 7,
@@ -142758,7 +143460,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 12,
 "after": 7,
@@ -143150,7 +143852,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 7,
 "after": 4,
@@ -143354,7 +144056,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 14,
 "after": 16,
@@ -143626,7 +144328,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 24,
 "after": 20,
@@ -143694,7 +144396,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 6,
@@ -144290,7 +144992,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 2,
@@ -145978,7 +146680,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 16,
 "after": 16,
@@ -146114,7 +146816,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 9,
 "after": 25,
@@ -146422,7 +147124,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 2,
 "after": 18,
@@ -146626,7 +147328,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 20,
@@ -147106,6 +147808,24 @@
 }
 },
 {
+"id": 7464149,
+"name": "The Slopagandist",
+"host": "slopagandist.substack.com",
+"author": "Benjamin Gibert",
+"subs_magnitude": null,
+"subs_tier": "1k-9.9k",
+"ranking_detail": "Launched 10 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-01-02",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 4029487,
 "name": "A kind of elvish craft",
 "host": "dimitrafimi.substack.com",
@@ -147188,7 +147908,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 5,
@@ -147818,7 +148538,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 29,
 "after": 38,
@@ -147852,7 +148572,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 15,
 "after": 14,
@@ -148056,7 +148776,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 5,
 "after": 5,
@@ -148772,7 +149492,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 15,
 "after": 15,
@@ -148976,7 +149696,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 19,
@@ -149078,7 +149798,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 14,
 "after": 19,
@@ -149676,7 +150396,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 11,
@@ -151394,7 +152114,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 24,
 "after": 23,
@@ -152094,6 +152814,24 @@
 }
 },
 {
+"id": 1034391,
+"name": "Up@dawn@Substack",
+"host": "philoliver.substack.com",
+"author": "Phil Oliver",
+"subs_magnitude": 51,
+"subs_tier": "10-99",
+"ranking_detail": "Launched 4 years ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2022-08-08",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 1686758,
 "name": "Inside Sports With Dino ",
 "host": "dinoesposito.substack.com",
@@ -152536,7 +153274,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 322,
 "after": 276,
@@ -152638,7 +153376,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 52,
 "after": 66,
@@ -153132,7 +153870,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 17,
 "after": 20,
@@ -153406,6 +154144,24 @@
 "complete": true,
 "flagged_after": 0
 }
+},
+{
+"id": 2152339,
+"name": "VIPs Only",
+"host": "theisharaya.substack.com",
+"author": "Isha Raya",
+"subs_magnitude": 124,
+"subs_tier": "100-999",
+"ranking_detail": "Launched 2 years ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2023-12-04",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
 },
 {
 "id": 9215870,
@@ -154054,7 +154810,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 3,
@@ -154768,7 +155524,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 12,
 "after": 12,
@@ -155720,7 +156476,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 63,
 "after": 105,
@@ -156520,7 +157276,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 6,
@@ -158580,6 +159336,24 @@
 }
 },
 {
+"id": 10183840,
+"name": "The In Between",
+"host": "thethrivecontinuum.substack.com",
+"author": "Heather Michelle",
+"subs_magnitude": 9,
+"subs_tier": "<10",
+"ranking_detail": "Launched 2 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-07-24",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 5639091,
 "name": "Shaza Abu Dayeh",
 "host": "shazafromgaza.substack.com",
@@ -159990,7 +160764,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 322,
 "after": 357,
@@ -160824,7 +161598,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 16,
 "after": 18,
@@ -160944,7 +161718,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 20,
@@ -161168,7 +161942,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 3,
@@ -161236,7 +162010,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 16,
 "after": 20,
@@ -161576,7 +162350,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 19,
 "after": 31,
@@ -162378,7 +163152,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 10,
 "after": 15,
@@ -163180,7 +163954,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 49,
 "after": 107,
@@ -163454,7 +164228,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 8,
@@ -163728,7 +164502,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 10,
 "after": 20,
@@ -164240,7 +165014,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 4,
 "after": 3,
@@ -164872,7 +165646,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 42,
 "after": 40,
@@ -165316,7 +166090,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 1,
@@ -166460,7 +167234,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 15,
 "after": 15,
@@ -166528,7 +167302,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 11,
 "after": 8,
@@ -167552,7 +168326,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 15,
 "after": 10,
@@ -167570,6 +168344,24 @@
 "complete": true,
 "flagged_after": 0
 }
+},
+{
+"id": 9861056,
+"name": "The Fashionable Mom Diary",
+"host": "thefashionablemomdiary.substack.com",
+"author": "The Fashionable Mom Diary",
+"subs_magnitude": 65,
+"subs_tier": "10-99",
+"ranking_detail": "Launched 3 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-07-05",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
 },
 {
 "id": 4272163,
@@ -168422,7 +169214,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 4,
@@ -168626,7 +169418,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 12,
@@ -168968,7 +169760,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 8,
 "after": 17,
@@ -169308,7 +170100,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 27,
 "after": 26,
@@ -169462,6 +170254,24 @@
 "complete": true,
 "flagged_after": 0
 }
+},
+{
+"id": 3976032,
+"name": "Martha Creek",
+"host": "marthacreek.substack.com",
+"author": "Martha Creek",
+"subs_magnitude": 39,
+"subs_tier": "10-99",
+"ranking_detail": "Launched 9 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2025-01-31",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
 },
 {
 "id": 2996697,
@@ -169836,7 +170646,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 3,
 "after": 4,
@@ -170552,7 +171362,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 25,
 "after": 15,
@@ -171150,7 +171960,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 7,
 "after": 3,
@@ -171490,7 +172300,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 271,
 "after": 240,
@@ -172308,7 +173118,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 19,
@@ -173110,7 +173920,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 1,
@@ -173502,7 +174312,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 3,
@@ -174064,7 +174874,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 5,
 "after": 2,
@@ -175220,7 +176030,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 15,
 "after": 15,
@@ -175594,7 +176404,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 4,
 "after": 11,
@@ -175628,7 +176438,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 2,
@@ -177194,7 +178004,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 1,
 "after": 2,
@@ -177824,7 +178634,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 42,
 "after": 19,
@@ -178164,7 +178974,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 27,
 "after": 91,
@@ -179206,7 +180016,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 2,
@@ -179410,7 +180220,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 1,
@@ -179666,7 +180476,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 15,
 "after": 24,
@@ -179922,7 +180732,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 13,
@@ -180092,7 +180902,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 3,
@@ -180776,6 +181586,24 @@
 }
 },
 {
+"id": 10592562,
+"name": "Mindset Paradigm By P",
+"host": "mindsetparadigmbyp.substack.com",
+"author": "Payal",
+"subs_magnitude": 12,
+"subs_tier": "10-99",
+"ranking_detail": "Launched 3 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-08-19",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 11262810,
 "name": "Thoughts and Reflections ",
 "host": "kielya.substack.com",
@@ -180824,7 +181652,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 13,
 "after": 8,
@@ -180960,7 +181788,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 13,
 "after": 6,
@@ -182152,7 +182980,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 16,
 "after": 22,
@@ -182968,7 +183796,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 80,
 "after": 165,
@@ -183274,7 +184102,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 0,
@@ -183632,7 +184460,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 1,
@@ -183804,7 +184632,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 12,
@@ -185408,6 +186236,24 @@
 "freq": null
 },
 {
+"id": 4161962,
+"name": "ms.ojjj🤎!",
+"host": "0kikijesu.substack.com",
+"author": "ms.ojjj🤎!",
+"subs_magnitude": 129,
+"subs_tier": "100-999",
+"ranking_detail": "Launched 2 years ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2025-02-19",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 3373422,
 "name": "Sam Myovich",
 "host": "sammyovich535700.substack.com",
@@ -185524,7 +186370,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 15,
 "after": 96,
@@ -186036,7 +186882,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 27,
 "after": 31,
@@ -187840,7 +188686,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 5,
 "after": 5,
@@ -188130,6 +188976,24 @@
 "complete": true,
 "flagged_after": 16
 }
+},
+{
+"id": 9944130,
+"name": "Wrestling Reaction",
+"host": "wrestlingreaction.substack.com",
+"author": "Blake On Wrestling",
+"subs_magnitude": 8,
+"subs_tier": "<10",
+"ranking_detail": "Launched 2 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-07-09",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
 },
 {
 "id": 2327889,
@@ -188878,7 +189742,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 6,
@@ -190242,7 +191106,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 4,
 "after": 11,
@@ -190480,7 +191344,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 110,
 "after": 109,
@@ -190956,7 +191820,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 1,
@@ -191246,7 +192110,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 37,
 "after": 52,
@@ -191808,7 +192672,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 27,
 "after": 25,
@@ -192474,6 +193338,24 @@
 }
 },
 {
+"id": 7231946,
+"name": "Varsha Uyirmei",
+"host": "uyirmei.substack.com",
+"author": "Varsha Uyirmei",
+"subs_magnitude": 39,
+"subs_tier": "10-99",
+"ranking_detail": "Launched 7 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2025-12-12",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 11489590,
 "name": "Quill Corner Newsletter",
 "host": "erinquill.substack.com",
@@ -192658,7 +193540,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 1,
@@ -193374,7 +194256,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 1,
@@ -193952,7 +194834,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 60,
 "after": 30,
@@ -194292,7 +195174,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 14,
 "after": 11,
@@ -195894,6 +196776,24 @@
 }
 },
 {
+"id": 10505214,
+"name": "E.T",
+"host": "et12676409.substack.com",
+"author": "E.T",
+"subs_magnitude": 1,
+"subs_tier": "<10",
+"ranking_detail": "Launched 3 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-08-14",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 4727443,
 "name": "Punto Cina",
 "host": "puntocina.substack.com",
@@ -196420,7 +197320,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 20,
@@ -196488,7 +197388,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 3,
@@ -196828,7 +197728,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 4,
 "after": 13,
@@ -197338,7 +198238,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 58,
 "after": 52,
@@ -197508,7 +198408,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 1,
 "after": 6,
@@ -198120,7 +199020,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 25,
 "after": 24,
@@ -198800,7 +199700,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 5,
@@ -198870,6 +199770,24 @@
 "complete": true,
 "flagged_after": 0
 }
+},
+{
+"id": 11469975,
+"name": "Cormac Rowe",
+"host": "luxurycrumz.substack.com",
+"author": "Cormac Rowe",
+"subs_magnitude": 8,
+"subs_tier": "<10",
+"ranking_detail": "Launched a month ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-10-03",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
 },
 {
 "id": 4115963,
@@ -199192,7 +200110,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 20,
@@ -199924,7 +200842,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 2,
 "after": 35,
@@ -200044,7 +200962,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 4,
 "after": 2,
@@ -200146,7 +201064,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 80,
 "after": 44,
@@ -200214,7 +201132,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 32,
 "after": 37,
@@ -201336,7 +202254,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 2,
 "after": 2,
@@ -201438,7 +202356,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 4,
@@ -201710,7 +202628,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 20,
@@ -201744,7 +202662,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 4,
 "after": 16,
@@ -201812,7 +202730,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 3,
 "after": 1,
@@ -202068,7 +202986,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 11,
 "after": 13,
@@ -203532,7 +204450,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 28,
 "after": 30,
@@ -204350,7 +205268,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 10,
 "after": 6,
@@ -204418,7 +205336,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 27,
 "after": 31,
@@ -204520,7 +205438,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 111,
 "after": 113,
@@ -204588,7 +205506,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 5,
 "after": 12,
@@ -205152,7 +206070,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 13,
@@ -205764,7 +206682,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 1,
@@ -205816,7 +206734,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 5,
 "after": 5,
@@ -206310,7 +207228,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 2,
@@ -206480,7 +207398,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 72,
 "after": 58,
@@ -206820,7 +207738,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 22,
 "after": 22,
@@ -208168,7 +209086,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 8,
@@ -209276,7 +210194,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 10,
 "after": 11,
@@ -209448,7 +210366,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 7,
 "after": 3,
@@ -209516,7 +210434,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 4,
@@ -209618,7 +210536,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 11,
@@ -210064,24 +210982,6 @@
 }
 },
 {
-"id": 4267125,
-"name": "Jackson van Uden",
-"host": "historywithjackson.substack.com",
-"author": "Jackson van Uden",
-"subs_magnitude": 47,
-"subs_tier": "10-99",
-"ranking_detail": "Launched 2 years ago",
-"bestseller_tier": 0,
-"followers": null,
-"category": null,
-"created": "2025-03-02",
-"posts": 1,
-"scanned": 0,
-"fully_ai": 0,
-"any_ai": 0,
-"freq": null
-},
-{
 "id": 8375033,
 "name": "Becoming Bill",
 "host": "bill789874.substack.com",
@@ -210164,7 +211064,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 5,
@@ -210420,7 +211320,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 25,
 "after": 78,
@@ -210692,7 +211592,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 1,
@@ -211188,7 +212088,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 5,
 "after": 19,
@@ -211596,7 +212496,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 11,
@@ -212038,7 +212938,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 4,
@@ -212260,7 +213160,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 1,
@@ -212328,7 +213228,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 1,
 "after": 3,
@@ -212702,7 +213602,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 4,
@@ -212838,7 +213738,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 40,
 "after": 34,
@@ -212940,7 +213840,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 19,
@@ -213146,7 +214046,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 12,
 "after": 16,
@@ -213214,7 +214114,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 16,
 "after": 20,
@@ -213538,6 +214438,24 @@
 "complete": true,
 "flagged_after": 2
 }
+},
+{
+"id": 11823391,
+"name": "_kermit?",
+"host": "kermitthefr09.substack.com",
+"author": "_kermit?",
+"subs_magnitude": 1,
+"subs_tier": "<10",
+"ranking_detail": "Launched 14 days ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-10-20",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
 },
 {
 "id": 5380948,
@@ -213946,7 +214864,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 1,
@@ -214184,7 +215102,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 6,
@@ -214456,7 +215374,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 356,
 "after": 373,
@@ -214558,7 +215476,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 0,
@@ -215034,7 +215952,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 20,
@@ -215272,7 +216190,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 1,
 "after": 4,
@@ -215460,7 +216378,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 8,
@@ -215630,7 +216548,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 6,
@@ -215818,7 +216736,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 13,
 "after": 16,
@@ -216432,7 +217350,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 14,
 "after": 9,
@@ -216808,6 +217726,24 @@
 "complete": true,
 "flagged_after": 0
 }
+},
+{
+"id": 7556604,
+"name": "itsmiabooks",
+"host": "miroligar.substack.com",
+"author": "Mireia Oliver García",
+"subs_magnitude": 1,
+"subs_tier": "<10",
+"ranking_detail": "Launched 10 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-01-09",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
 },
 {
 "id": 1820161,
@@ -218890,6 +219826,24 @@
 "freq": null
 },
 {
+"id": 1996973,
+"name": "Dancing with the Wild",
+"host": "tonjareichley.substack.com",
+"author": "Tonja Reichley",
+"subs_magnitude": null,
+"subs_tier": "1k-9.9k",
+"ranking_detail": "Launched 3 years ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2023-10-02",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 11952371,
 "name": "MidoriGaming | Marco Sarullo",
 "host": "midorigaming.substack.com",
@@ -219006,7 +219960,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 123,
 "after": 122,
@@ -219416,6 +220370,24 @@
 "complete": true,
 "flagged_after": 1
 }
+},
+{
+"id": 11938238,
+"name": "jekii",
+"host": "caesrth.substack.com",
+"author": "caesr",
+"subs_magnitude": 19,
+"subs_tier": "10-99",
+"ranking_detail": "Launched 8 days ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-10-26",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
 },
 {
 "id": 11956276,
@@ -219840,7 +220812,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 4,
 "after": 5,
@@ -220146,7 +221118,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 7,
 "after": 7,
@@ -220624,7 +221596,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 2,
@@ -221428,6 +222400,24 @@
 }
 },
 {
+"id": 7753689,
+"name": "Anna-Carina Hausegger",
+"host": "anncarinahausegger.substack.com",
+"author": "Anna-Carina Hausegger",
+"subs_magnitude": 21,
+"subs_tier": "10-99",
+"ranking_detail": "Launched 9 months ago",
+"bestseller_tier": 0,
+"followers": null,
+"category": null,
+"created": "2026-01-24",
+"posts": 1,
+"scanned": 0,
+"fully_ai": 0,
+"any_ai": 0,
+"freq": null
+},
+{
 "id": 5351092,
 "name": "Xntrova Technologies",
 "host": "xntrovatech.substack.com",
@@ -221680,7 +222670,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 7,
 "after": 24,
@@ -221748,7 +222738,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 69,
 "after": 95,
@@ -223144,7 +224134,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 17,
@@ -224216,7 +225206,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 8,
 "after": 7,
@@ -224284,7 +225274,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 4,
@@ -226190,7 +227180,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 2,
@@ -226224,7 +227214,7 @@
 "posts": 1,
 "scanned": 1,
 "fully_ai": 0,
-"any_ai": 0,
+"any_ai": 1,
 "freq": {
 "before": 0,
 "after": 3,

@@ -11,12 +11,11 @@ from pathlib import Path
 from .config import PROJECT_ROOT
 from .context import Ctx
 from .db import now
-from .scope import BAND_KEYS, SUBS_TIERS, band, in_population, outcome, subs_tier, wilson, window_stats
+from .scope import ANY_AI_BANDS, BAND_KEYS, BAND_ORDER, SUBS_TIERS, band, in_population, outcome, subs_tier, wilson, window_stats
 
 log = logging.getLogger(__name__)
 
 OUTCOMES = ["scanned", "disabled", "gated", "unsupported", "too_short", "not_eligible", "pending", "error"]
-BAND_ORDER = ["fully_ai", "ai_assisted", "partially_ai", "human", "fully_human"]
 BAND_LABELS = {v: k for k, v in BAND_KEYS.items()}
 
 
@@ -56,7 +55,7 @@ def _breakdown(items: list[dict], key: str, min_n: int = 1) -> list[dict]:
             "outcomes": dict(Counter(i["outcome"] for i in its)),
             "bands": {b: bands.get(b, 0) for b in BAND_ORDER},
             "fully_ai": _share(bands.get("fully_ai", 0), len(scanned)),
-            "any_ai": _share(sum(bands.get(b, 0) for b in ("fully_ai", "ai_assisted", "partially_ai")), len(scanned)),
+            "any_ai": _share(sum(bands.get(b, 0) for b in ANY_AI_BANDS), len(scanned)),
             "mean_fraction_ai": (sum(i["fraction_ai"] for i in scanned) / len(scanned)) if scanned else None,
         })
     return sorted(out, key=lambda o: -o["posts"])
@@ -74,7 +73,7 @@ def _category_table(ctx: Ctx, pop: list[dict]) -> list[dict]:
         scanned = [i for i in its if i["outcome"] == "scanned"]
         out.append({"name": r["name"], "slug": r["slug"], "url": f"https://substack.com/leaderboard/{r['slug']}", "ranked": int(r["ranked"]),
                     "publications": len({i["pub_id"] for i in its}), "posts": len(its), "scanned": len(scanned),
-                    "any_ai": sum(1 for i in scanned if i["band"] in ("fully_ai", "ai_assisted", "partially_ai")),
+                    "any_ai": sum(1 for i in scanned if i["band"] in ANY_AI_BANDS),
                     "fully_ai": sum(1 for i in scanned if i["band"] == "fully_ai")})
     return out
 
@@ -132,7 +131,7 @@ def export(ctx: Ctx, out_dir: Path | None = None) -> dict:
         "band_labels": {b: BAND_LABELS[b] for b in BAND_ORDER},
         "band_shares": {b: _share(bands.get(b, 0), len(scanned)) for b in BAND_ORDER},
         "fully_ai": _share(bands.get("fully_ai", 0), len(scanned)),
-        "any_ai": _share(sum(bands.get(b, 0) for b in ("fully_ai", "ai_assisted", "partially_ai")), len(scanned)),
+        "any_ai": _share(sum(bands.get(b, 0) for b in ANY_AI_BANDS), len(scanned)),
         "fraction_ai_histogram": [{"bin": f"{k/10:.1f}-{(k+1)/10:.1f}", "lo": k / 10, "band": b, "count": hist.get((k, b), 0)} for k in range(10) for b in BAND_ORDER],
         "stored_flag_vs_band": [{"stored_flag": sf, "band": b, "count": c} for (sf, b), c in sorted(stored.items(), key=lambda kv: str(kv[0]))],
         "by_month": _breakdown(pop, "month"),
@@ -156,7 +155,7 @@ def export(ctx: Ctx, out_dir: Path | None = None) -> dict:
         if i["outcome"] == "scanned":
             u["scanned"] += 1
             u["fully_ai"] += i["band"] == "fully_ai"
-            u["any_ai"] += i["band"] in ("fully_ai", "ai_assisted", "partially_ai")
+            u["any_ai"] += i["band"] in ANY_AI_BANDS
     # Posting frequency before and after the cutoff, from the archive crawl (stage 3).
     window_days = int(ctx.settings.get("archive", "window_days", default=105))
     now_s = now()

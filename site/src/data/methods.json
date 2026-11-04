@@ -394,17 +394,43 @@
 "id": 28,
 "stage": "export",
 "started_at": "2026-11-04T21:52:27+00:00",
+"finished_at": "2026-11-04T21:52:31+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 29,
+"stage": "draw",
+"started_at": "2026-11-04T21:55:11+00:00",
+"finished_at": "2026-11-04T21:55:11+00:00",
+"status": "ok",
+"counts": {
+"drawn": 20000
+}
+},
+{
+"id": 30,
+"stage": "screen",
+"started_at": "2026-11-04T21:55:12+00:00",
+"finished_at": null,
+"status": "running",
+"counts": {}
+},
+{
+"id": 31,
+"stage": "export",
+"started_at": "2026-11-04T21:58:09+00:00",
 "finished_at": null,
 "status": "running",
 "counts": {}
 }
 ],
 "requests": {
-"200": 40590,
-"404": 9705,
-"451": 696,
+"200": 40658,
+"404": 9756,
+"451": 698,
 "0": 2,
 "400": 27
 },
-"request_total": 51020
+"request_total": 51142
 }

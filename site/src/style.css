@@ -4,11 +4,11 @@
 
 :root {
   --series-1: #2a78d6; --series-2: #eb6834; --series-3: #1baf7a; --series-4: #eda100; --series-5: #e87ba4;
-  --band-fully-ai: #e34948; --band-ai-assisted: #eb6834; --band-partially-ai: #eda100; --band-human: #8fc9a8; --band-fully-human: #1baf7a;
+  --band-fully-ai: #e34948; --band-ai-assisted: #eb6834; --band-partially-ai: #eda100; --band-mostly-human: #c9d86a; --band-human: #8fc9a8; --band-fully-human: #1baf7a;
   --muted: #898781;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --band-fully-ai: #e66767; --band-ai-assisted: #d95926; --band-partially-ai: #c98500; --band-human: #4f8f6a; --band-fully-human: #199e70; }
+  :root:not([data-theme="light"]) { --band-fully-ai: #e66767; --band-ai-assisted: #d95926; --band-partially-ai: #c98500; --band-mostly-human: #8fa03a; --band-human: #4f8f6a; --band-fully-human: #199e70; }
 }
 .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0 24px; }
 .stat { padding: 12px 14px; border: 1px solid var(--theme-foreground-faintest); border-radius: 8px; }

@@ -32,7 +32,9 @@ def test_bands_follow_substack_labels_then_fractions():
     assert band(det(type="success", header="Fully AI-assisted text", fraction_ai=1)) == "fully_ai"
     assert band(det(type="success", header="AI-assisted text", fraction_ai=0.95)) == "ai_assisted"
     assert band(det(type="success", header="Fully Human-Written", fraction_ai=0)) == "fully_human"
-    assert band(det(type="success", header="Some new label", fraction_ai=0.7)) == "partially_ai"
+    assert band(det(type="success", header="Mostly Human-Written", fraction_ai=0.2)) == "mostly_human"
+    assert band(det(type="success", header="Some new label", fraction_ai=0.7, fraction_human=0.3)) == "partially_ai"
+    assert band(det(type="success", header="Some new label", fraction_ai=0.0, fraction_ai_assisted=0.3, fraction_human=0.7)) == "mostly_human"
     assert band(det(type="disabled")) is None
 
 

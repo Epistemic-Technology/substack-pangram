@@ -16,9 +16,15 @@ from typing import Any
 
 # Substack's own labels on a success response, from most to least AI. Bands are derived from the header
 # text, not from thresholds we choose; the fraction is kept alongside.
-BANDS = ["Fully AI-assisted text", "AI-assisted text", "Partially AI-assisted text", "Human-Written", "Fully Human-Written"]
+# The labels step on fraction_human: <=0.01 fully AI, <=0.1 AI-assisted, <=0.5 partially, <0.9 mostly human,
+# <0.99 human, else fully human (observed on 2,611 scanned posts, 2026-11-04).
+BANDS = ["Fully AI-assisted text", "AI-assisted text", "Partially AI-assisted text", "Mostly Human-Written", "Human-Written", "Fully Human-Written"]
 BAND_KEYS = {"Fully AI-assisted text": "fully_ai", "AI-assisted text": "ai_assisted", "Partially AI-assisted text": "partially_ai",
-             "Human-Written": "human", "Fully Human-Written": "fully_human"}
+             "Mostly Human-Written": "mostly_human", "Human-Written": "human", "Fully Human-Written": "fully_human"}
+BAND_ORDER = ["fully_ai", "ai_assisted", "partially_ai", "mostly_human", "human", "fully_human"]
+# "Any AI": Substack's label is anything but "Fully Human-Written", i.e. at least 1% of the text was scored as AI
+# or AI-assisted.
+ANY_AI_BANDS = ("fully_ai", "ai_assisted", "partially_ai", "mostly_human", "human")
 
 
 def in_population(post: dict[str, Any] | Any, cutoff: str) -> bool:
@@ -57,11 +63,14 @@ def band(det: dict[str, Any] | Any | None) -> str | None:
     key = BAND_KEYS.get(det["header"] or "")
     if key:
         return key
-    # Unknown label text: fall back on the fraction so nothing is dropped, and flag it in the export.
-    f = det["fraction_ai"]
-    if f is None:
-        return None
-    return "fully_ai" if f >= 0.999 else "ai_assisted" if f >= 0.9 else "partially_ai" if f >= 0.5 else "human" if f > 0 else "fully_human"
+    # Unknown label text: fall back on the human fraction, which is what the labels step on, so nothing is dropped.
+    h = det["fraction_human"]
+    if h is None:
+        if det["fraction_ai"] is None:
+            return None
+        h = 1 - det["fraction_ai"] - (det["fraction_ai_assisted"] or 0)
+    return ("fully_ai" if h <= 0.01 else "ai_assisted" if h <= 0.1 else "partially_ai" if h <= 0.5
+            else "mostly_human" if h < 0.9 else "human" if h < 0.99 else "fully_human")
 
 
 def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
