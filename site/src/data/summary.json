@@ -1,5 +1,5 @@
 {
-"generated_at": "2026-11-04T22:09:15+00:00",
+"generated_at": "2026-11-05T20:40:47+00:00",
 "cutoff": "2026-07-21T15:30:00.000Z",
 "waves": [
 {
@@ -32,90 +32,90 @@
 ],
 "frame": {
 "drawn": 40300,
-"pending": 19462,
-"published": 10175,
-"missing": 9950,
-"blocked": 713,
+"pending": 0,
+"published": 19540,
+"missing": 19399,
+"blocked": 1361,
 "error": 0
 },
-"published": 10175,
-"population": 3809,
+"published": 19540,
+"population": 7305,
 "outcomes": {
-"scanned": 2611,
-"disabled": 344,
-"gated": 331,
-"unsupported": 200,
-"too_short": 220,
+"scanned": 5172,
+"disabled": 675,
+"gated": 637,
+"unsupported": 395,
+"too_short": 417,
 "not_eligible": 0,
-"pending": 98,
-"error": 5
+"pending": 0,
+"error": 9
 },
 "outcome_shares": {
 "scanned": {
-"k": 2611,
-"n": 3809,
-"p": 0.6854817537411394,
-"lo": 0.6705552127971586,
-"hi": 0.7000345331812738
+"k": 5172,
+"n": 7305,
+"p": 0.7080082135523614,
+"lo": 0.6974742643972454,
+"hi": 0.7183235003265107
 },
 "disabled": {
-"k": 344,
-"n": 3809,
-"p": 0.09031241795746915,
-"lo": 0.08161771881086859,
-"hi": 0.09983267241440551
+"k": 675,
+"n": 7305,
+"p": 0.09240246406570841,
+"lo": 0.08597397735035162,
+"hi": 0.09925942543676036
 },
 "gated": {
-"k": 331,
-"n": 3809,
-"p": 0.0868994486741927,
-"lo": 0.07836470681111919,
-"hi": 0.0962666232708858
+"k": 637,
+"n": 7305,
+"p": 0.08720054757015742,
+"lo": 0.0809457457989004,
+"hi": 0.09388929235543586
 },
 "unsupported": {
-"k": 200,
-"n": 3809,
-"p": 0.05250721974271463,
-"lo": 0.045863812931310324,
-"hi": 0.06005236255313677
+"k": 395,
+"n": 7305,
+"p": 0.054072553045859,
+"lo": 0.04911663747367431,
+"hi": 0.05949723644035332
 },
 "too_short": {
-"k": 220,
-"n": 3809,
-"p": 0.05775794171698609,
-"lo": 0.050785232553663406,
-"hi": 0.06562180622812078
+"k": 417,
+"n": 7305,
+"p": 0.05708418891170431,
+"lo": 0.0519929444294021,
+"hi": 0.06264103532465358
 },
 "not_eligible": {
 "k": 0,
-"n": 3809,
+"n": 7305,
 "p": 0.0,
 "lo": 0.0,
-"hi": 0.0010075425110762535
+"hi": 0.0005256099680693586
 },
 "pending": {
-"k": 98,
-"n": 3809,
-"p": 0.025728537673930164,
-"lo": 0.021158219902278275,
-"hi": 0.031254552765749684
+"k": 0,
+"n": 7305,
+"p": 0.0,
+"lo": 0.0,
+"hi": 0.0005256099680693586
 },
 "error": {
-"k": 5,
-"n": 3809,
-"p": 0.0013126804935678655,
-"lo": 0.0005608166292736651,
-"hi": 0.003069441706136859
+"k": 9,
+"n": 7305,
+"p": 0.0012320328542094457,
+"lo": 0.0006483194557318425,
+"hi": 0.0023400610832580845
 }
 },
-"scanned": 2611,
+"scanned": 5172,
 "bands": {
-"fully_ai": 677,
-"ai_assisted": 150,
-"partially_ai": 254,
-"mostly_human": 158,
-"human": 57,
-"fully_human": 1315
+"fully_ai": 1370,
+"ai_assisted": 314,
+"partially_ai": 469,
+"mostly_human": 308,
+"human": 111,
+"fully_human": 2600
 },
 "band_labels": {
 "fully_ai": "Fully AI-assisted text",
@@ -127,61 +127,61 @@
 },
 "band_shares": {
 "fully_ai": {
-"k": 677,
-"n": 2611,
-"p": 0.2592876292608196,
-"lo": 0.24283987891859482,
-"hi": 0.2764426657678596
+"k": 1370,
+"n": 5172,
+"p": 0.2648878576952823,
+"lo": 0.25303918740902026,
+"hi": 0.27708553665517827
 },
 "ai_assisted": {
-"k": 150,
-"n": 2611,
-"p": 0.057449253159708925,
-"lo": 0.04915651954578916,
-"hi": 0.0670423354823701
+"k": 314,
+"n": 5172,
+"p": 0.06071152358855375,
+"lo": 0.05452360704598434,
+"hi": 0.0675515352844919
 },
 "partially_ai": {
-"k": 254,
-"n": 2611,
-"p": 0.09728073535044045,
-"lo": 0.08649843540064459,
-"hi": 0.10924634699841163
+"k": 469,
+"n": 5172,
+"p": 0.09068058778035576,
+"lo": 0.08315535729728456,
+"hi": 0.09881342629145586
 },
 "mostly_human": {
-"k": 158,
-"n": 2611,
-"p": 0.060513213328226734,
-"lo": 0.05199699812192181,
-"hi": 0.07032077439630643
+"k": 308,
+"n": 5172,
+"p": 0.05955143078112916,
+"lo": 0.0534227371044873,
+"hi": 0.06633394169341097
 },
 "human": {
-"k": 57,
-"n": 2611,
-"p": 0.021830716200689392,
-"lo": 0.01688822318173856,
-"hi": 0.028178216024368614
+"k": 111,
+"n": 5172,
+"p": 0.021461716937354988,
+"lo": 0.017852865102588197,
+"hi": 0.02578092770900016
 },
 "fully_human": {
-"k": 1315,
-"n": 2611,
-"p": 0.5036384527001149,
-"lo": 0.4844688540318273,
-"hi": 0.5227973604876295
+"k": 2600,
+"n": 5172,
+"p": 0.502706883217324,
+"lo": 0.48908323947742766,
+"hi": 0.5163265087652542
 }
 },
 "fully_ai": {
-"k": 677,
-"n": 2611,
-"p": 0.2592876292608196,
-"lo": 0.24283987891859482,
-"hi": 0.2764426657678596
+"k": 1370,
+"n": 5172,
+"p": 0.2648878576952823,
+"lo": 0.25303918740902026,
+"hi": 0.27708553665517827
 },
 "any_ai": {
-"k": 1296,
-"n": 2611,
-"p": 0.4963615472998851,
-"lo": 0.4772026395123704,
-"hi": 0.5155311459681726
+"k": 2572,
+"n": 5172,
+"p": 0.49729311678267596,
+"lo": 0.48367349123474573,
+"hi": 0.5109167605225723
 },
 "fraction_ai_histogram": [
 {
@@ -200,157 +200,157 @@
 "bin": "0.0-0.1",
 "lo": 0.0,
 "band": "partially_ai",
+"count": 4
+},
+{
+"bin": "0.0-0.1",
+"lo": 0.0,
+"band": "mostly_human",
+"count": 17
+},
+{
+"bin": "0.0-0.1",
+"lo": 0.0,
+"band": "human",
+"count": 105
+},
+{
+"bin": "0.0-0.1",
+"lo": 0.0,
+"band": "fully_human",
+"count": 2600
+},
+{
+"bin": "0.1-0.2",
+"lo": 0.1,
+"band": "fully_ai",
+"count": 0
+},
+{
+"bin": "0.1-0.2",
+"lo": 0.1,
+"band": "ai_assisted",
+"count": 0
+},
+{
+"bin": "0.1-0.2",
+"lo": 0.1,
+"band": "partially_ai",
 "count": 1
 },
 {
-"bin": "0.0-0.1",
-"lo": 0.0,
+"bin": "0.1-0.2",
+"lo": 0.1,
 "band": "mostly_human",
+"count": 81
+},
+{
+"bin": "0.1-0.2",
+"lo": 0.1,
+"band": "human",
+"count": 6
+},
+{
+"bin": "0.1-0.2",
+"lo": 0.1,
+"band": "fully_human",
+"count": 0
+},
+{
+"bin": "0.2-0.3",
+"lo": 0.2,
+"band": "fully_ai",
+"count": 0
+},
+{
+"bin": "0.2-0.3",
+"lo": 0.2,
+"band": "ai_assisted",
+"count": 2
+},
+{
+"bin": "0.2-0.3",
+"lo": 0.2,
+"band": "partially_ai",
+"count": 0
+},
+{
+"bin": "0.2-0.3",
+"lo": 0.2,
+"band": "mostly_human",
+"count": 78
+},
+{
+"bin": "0.2-0.3",
+"lo": 0.2,
+"band": "human",
+"count": 0
+},
+{
+"bin": "0.2-0.3",
+"lo": 0.2,
+"band": "fully_human",
+"count": 0
+},
+{
+"bin": "0.3-0.4",
+"lo": 0.3,
+"band": "fully_ai",
+"count": 0
+},
+{
+"bin": "0.3-0.4",
+"lo": 0.3,
+"band": "ai_assisted",
+"count": 0
+},
+{
+"bin": "0.3-0.4",
+"lo": 0.3,
+"band": "partially_ai",
 "count": 9
 },
 {
-"bin": "0.0-0.1",
-"lo": 0.0,
-"band": "human",
-"count": 55
-},
-{
-"bin": "0.0-0.1",
-"lo": 0.0,
-"band": "fully_human",
-"count": 1315
-},
-{
-"bin": "0.1-0.2",
-"lo": 0.1,
-"band": "fully_ai",
-"count": 0
-},
-{
-"bin": "0.1-0.2",
-"lo": 0.1,
-"band": "ai_assisted",
-"count": 0
-},
-{
-"bin": "0.1-0.2",
-"lo": 0.1,
-"band": "partially_ai",
-"count": 0
-},
-{
-"bin": "0.1-0.2",
-"lo": 0.1,
+"bin": "0.3-0.4",
+"lo": 0.3,
 "band": "mostly_human",
-"count": 49
+"count": 57
 },
 {
-"bin": "0.1-0.2",
-"lo": 0.1,
-"band": "human",
-"count": 2
-},
-{
-"bin": "0.1-0.2",
-"lo": 0.1,
-"band": "fully_human",
-"count": 0
-},
-{
-"bin": "0.2-0.3",
-"lo": 0.2,
-"band": "fully_ai",
-"count": 0
-},
-{
-"bin": "0.2-0.3",
-"lo": 0.2,
-"band": "ai_assisted",
-"count": 2
-},
-{
-"bin": "0.2-0.3",
-"lo": 0.2,
-"band": "partially_ai",
-"count": 0
-},
-{
-"bin": "0.2-0.3",
-"lo": 0.2,
-"band": "mostly_human",
-"count": 40
-},
-{
-"bin": "0.2-0.3",
-"lo": 0.2,
+"bin": "0.3-0.4",
+"lo": 0.3,
 "band": "human",
 "count": 0
 },
 {
-"bin": "0.2-0.3",
-"lo": 0.2,
+"bin": "0.3-0.4",
+"lo": 0.3,
 "band": "fully_human",
 "count": 0
 },
 {
-"bin": "0.3-0.4",
-"lo": 0.3,
+"bin": "0.4-0.5",
+"lo": 0.4,
 "band": "fully_ai",
 "count": 0
 },
 {
-"bin": "0.3-0.4",
-"lo": 0.3,
+"bin": "0.4-0.5",
+"lo": 0.4,
 "band": "ai_assisted",
 "count": 0
 },
 {
-"bin": "0.3-0.4",
-"lo": 0.3,
+"bin": "0.4-0.5",
+"lo": 0.4,
 "band": "partially_ai",
 "count": 7
 },
 {
-"bin": "0.3-0.4",
-"lo": 0.3,
-"band": "mostly_human",
-"count": 25
-},
-{
-"bin": "0.3-0.4",
-"lo": 0.3,
-"band": "human",
-"count": 0
-},
-{
-"bin": "0.3-0.4",
-"lo": 0.3,
-"band": "fully_human",
-"count": 0
-},
-{
-"bin": "0.4-0.5",
-"lo": 0.4,
-"band": "fully_ai",
-"count": 0
-},
-{
-"bin": "0.4-0.5",
-"lo": 0.4,
-"band": "ai_assisted",
-"count": 0
-},
-{
-"bin": "0.4-0.5",
-"lo": 0.4,
-"band": "partially_ai",
-"count": 4
-},
-{
 "bin": "0.4-0.5",
 "lo": 0.4,
 "band": "mostly_human",
-"count": 34
+"count": 72
 },
 {
 "bin": "0.4-0.5",
@@ -374,23 +374,23 @@
 "bin": "0.5-0.6",
 "lo": 0.5,
 "band": "ai_assisted",
-"count": 0
-},
-{
-"bin": "0.5-0.6",
-"lo": 0.5,
-"band": "partially_ai",
-"count": 32
-},
-{
-"bin": "0.5-0.6",
-"lo": 0.5,
-"band": "mostly_human",
 "count": 1
 },
 {
 "bin": "0.5-0.6",
 "lo": 0.5,
+"band": "partially_ai",
+"count": 74
+},
+{
+"bin": "0.5-0.6",
+"lo": 0.5,
+"band": "mostly_human",
+"count": 3
+},
+{
+"bin": "0.5-0.6",
+"lo": 0.5,
 "band": "human",
 "count": 0
 },
@@ -409,50 +409,50 @@
 {
 "bin": "0.6-0.7",
 "lo": 0.6,
-"band": "ai_assisted",
-"count": 1
-},
-{
-"bin": "0.6-0.7",
-"lo": 0.6,
-"band": "partially_ai",
-"count": 49
-},
-{
-"bin": "0.6-0.7",
-"lo": 0.6,
-"band": "mostly_human",
-"count": 0
-},
-{
-"bin": "0.6-0.7",
-"lo": 0.6,
-"band": "human",
-"count": 0
-},
-{
-"bin": "0.6-0.7",
-"lo": 0.6,
-"band": "fully_human",
-"count": 0
-},
-{
-"bin": "0.7-0.8",
-"lo": 0.7,
-"band": "fully_ai",
-"count": 0
-},
-{
-"bin": "0.7-0.8",
-"lo": 0.7,
 "band": "ai_assisted",
 "count": 2
 },
 {
+"bin": "0.6-0.7",
+"lo": 0.6,
+"band": "partially_ai",
+"count": 87
+},
+{
+"bin": "0.6-0.7",
+"lo": 0.6,
+"band": "mostly_human",
+"count": 0
+},
+{
+"bin": "0.6-0.7",
+"lo": 0.6,
+"band": "human",
+"count": 0
+},
+{
+"bin": "0.6-0.7",
+"lo": 0.6,
+"band": "fully_human",
+"count": 0
+},
+{
+"bin": "0.7-0.8",
+"lo": 0.7,
+"band": "fully_ai",
+"count": 0
+},
+{
+"bin": "0.7-0.8",
+"lo": 0.7,
+"band": "ai_assisted",
+"count": 4
+},
+{
 "bin": "0.7-0.8",
 "lo": 0.7,
 "band": "partially_ai",
-"count": 49
+"count": 96
 },
 {
 "bin": "0.7-0.8",
@@ -482,13 +482,13 @@
 "bin": "0.8-0.9",
 "lo": 0.8,
 "band": "ai_assisted",
-"count": 9
+"count": 17
 },
 {
 "bin": "0.8-0.9",
 "lo": 0.8,
 "band": "partially_ai",
-"count": 104
+"count": 179
 },
 {
 "bin": "0.8-0.9",
@@ -512,19 +512,19 @@
 "bin": "0.9-1.0",
 "lo": 0.9,
 "band": "fully_ai",
-"count": 677
+"count": 1370
 },
 {
 "bin": "0.9-1.0",
 "lo": 0.9,
 "band": "ai_assisted",
-"count": 131
+"count": 283
 },
 {
 "bin": "0.9-1.0",
 "lo": 0.9,
 "band": "partially_ai",
-"count": 8
+"count": 12
 },
 {
 "bin": "0.9-1.0",
@@ -549,7 +549,7 @@
 {
 "stored_flag": 0,
 "band": "ai_assisted",
-"count": 150
+"count": 314
 },
 {
 "stored_flag": 0,
@@ -559,292 +559,253 @@
 {
 "stored_flag": 0,
 "band": "fully_human",
-"count": 1315
+"count": 2600
 },
 {
 "stored_flag": 0,
 "band": "human",
-"count": 57
+"count": 111
 },
 {
 "stored_flag": 0,
 "band": "mostly_human",
-"count": 158
+"count": 308
 },
 {
 "stored_flag": 0,
 "band": "partially_ai",
-"count": 254
+"count": 469
 },
 {
 "stored_flag": 1,
 "band": "fully_ai",
-"count": 674
+"count": 1367
 }
 ],
 "by_month": [
 {
 "group": "2026-10",
-"posts": 1150,
-"scanned": 807,
+"posts": 2311,
+"scanned": 1628,
 "outcomes": {
-"disabled": 102,
-"scanned": 807,
-"gated": 81,
-"too_short": 69,
-"pending": 27,
-"unsupported": 62,
+"disabled": 211,
+"scanned": 1628,
+"gated": 190,
+"too_short": 143,
+"unsupported": 137,
 "error": 2
 },
 "bands": {
-"fully_ai": 197,
-"ai_assisted": 64,
-"partially_ai": 97,
-"mostly_human": 59,
-"human": 24,
-"fully_human": 366
+"fully_ai": 410,
+"ai_assisted": 127,
+"partially_ai": 177,
+"mostly_human": 112,
+"human": 45,
+"fully_human": 757
 },
 "fully_ai": {
-"k": 197,
-"n": 807,
-"p": 0.24411400247831475,
-"lo": 0.2157341330587978,
-"hi": 0.2749185418902921
+"k": 410,
+"n": 1628,
+"p": 0.25184275184275184,
+"lo": 0.23135788652181535,
+"hi": 0.2734960159647986
 },
 "any_ai": {
-"k": 441,
-"n": 807,
-"p": 0.5464684014869888,
-"lo": 0.5119806724022733,
-"hi": 0.580515815197771
+"k": 871,
+"n": 1628,
+"p": 0.535012285012285,
+"lo": 0.5107294796435072,
+"hi": 0.5591302420353615
 },
-"mean_fraction_ai": 0.4285006195786865
+"mean_fraction_ai": 0.4258415233415233
 },
 {
 "group": "2026-09",
-"posts": 1129,
-"scanned": 771,
+"posts": 2132,
+"scanned": 1512,
 "outcomes": {
-"disabled": 108,
-"scanned": 771,
-"gated": 101,
-"too_short": 66,
-"unsupported": 58,
-"pending": 24,
+"disabled": 206,
+"scanned": 1512,
+"gated": 185,
+"too_short": 122,
+"unsupported": 106,
 "error": 1
 },
 "bands": {
-"fully_ai": 195,
-"ai_assisted": 40,
-"partially_ai": 73,
-"mostly_human": 38,
-"human": 20,
-"fully_human": 405
+"fully_ai": 395,
+"ai_assisted": 80,
+"partially_ai": 131,
+"mostly_human": 81,
+"human": 35,
+"fully_human": 790
 },
 "fully_ai": {
-"k": 195,
-"n": 771,
-"p": 0.2529182879377432,
-"lo": 0.22351158128958298,
-"hi": 0.2847750156097058
+"k": 395,
+"n": 1512,
+"p": 0.2612433862433862,
+"lo": 0.23972439931136685,
+"hi": 0.2839725357773653
 },
 "any_ai": {
-"k": 366,
-"n": 771,
-"p": 0.47470817120622566,
-"lo": 0.43967217521677043,
-"hi": 0.5099949567492985
+"k": 722,
+"n": 1512,
+"p": 0.4775132275132275,
+"lo": 0.4524246953090566,
+"hi": 0.502715736250547
 },
-"mean_fraction_ai": 0.38538261997405965
+"mean_fraction_ai": 0.3895767195767196
 },
 {
 "group": "2026-08",
-"posts": 1053,
-"scanned": 714,
+"posts": 1948,
+"scanned": 1384,
 "outcomes": {
-"scanned": 714,
-"gated": 99,
-"disabled": 92,
-"pending": 38,
-"too_short": 55,
-"unsupported": 54,
-"error": 1
+"scanned": 1384,
+"gated": 178,
+"disabled": 182,
+"unsupported": 108,
+"too_short": 92,
+"error": 4
 },
 "bands": {
-"fully_ai": 183,
-"ai_assisted": 35,
-"partially_ai": 64,
-"mostly_human": 51,
-"human": 12,
-"fully_human": 369
+"fully_ai": 358,
+"ai_assisted": 81,
+"partially_ai": 115,
+"mostly_human": 89,
+"human": 28,
+"fully_human": 713
 },
 "fully_ai": {
-"k": 183,
-"n": 714,
-"p": 0.25630252100840334,
-"lo": 0.2256414409440458,
-"hi": 0.2895719431785795
+"k": 358,
+"n": 1384,
+"p": 0.2586705202312139,
+"lo": 0.2362897625359645,
+"hi": 0.28238729686332137
 },
 "any_ai": {
-"k": 345,
-"n": 714,
-"p": 0.4831932773109244,
-"lo": 0.44672646891734535,
-"hi": 0.5198399713669737
+"k": 671,
+"n": 1384,
+"p": 0.4848265895953757,
+"lo": 0.4585745931496957,
+"hi": 0.5111625872316964
 },
-"mean_fraction_ai": 0.38096638655462184
+"mean_fraction_ai": 0.3874205202312139
 },
 {
 "group": "2026-07",
-"posts": 357,
-"scanned": 234,
+"posts": 676,
+"scanned": 479,
 "outcomes": {
-"scanned": 234,
-"gated": 42,
-"disabled": 27,
-"unsupported": 23,
-"too_short": 23,
-"pending": 8
+"scanned": 479,
+"unsupported": 35,
+"gated": 67,
+"disabled": 48,
+"too_short": 47
 },
 "bands": {
-"fully_ai": 82,
-"ai_assisted": 8,
-"partially_ai": 11,
-"mostly_human": 6,
+"fully_ai": 175,
+"ai_assisted": 13,
+"partially_ai": 24,
+"mostly_human": 19,
 "human": 1,
-"fully_human": 126
+"fully_human": 247
 },
 "fully_ai": {
-"k": 82,
-"n": 234,
-"p": 0.3504273504273504,
-"lo": 0.2921598984720352,
-"hi": 0.4135265752146537
+"k": 175,
+"n": 479,
+"p": 0.3653444676409186,
+"lo": 0.3234513842163164,
+"hi": 0.40938025249435656
 },
 "any_ai": {
-"k": 108,
-"n": 234,
-"p": 0.46153846153846156,
-"lo": 0.398799811609298,
-"hi": 0.5255195673387077
+"k": 232,
+"n": 479,
+"p": 0.48434237995824636,
+"lo": 0.43988979700979136,
+"hi": 0.5290441142356358
 },
-"mean_fraction_ai": 0.4091025641025641
+"mean_fraction_ai": 0.42751565762004173
 },
 {
 "group": "2026-11",
-"posts": 120,
-"scanned": 85,
+"posts": 238,
+"scanned": 169,
 "outcomes": {
-"scanned": 85,
-"disabled": 15,
-"pending": 1,
-"gated": 8,
-"unsupported": 3,
-"too_short": 7,
-"error": 1
+"scanned": 169,
+"disabled": 28,
+"gated": 17,
+"unsupported": 9,
+"too_short": 13,
+"error": 2
 },
 "bands": {
-"fully_ai": 20,
-"ai_assisted": 3,
-"partially_ai": 9,
-"mostly_human": 4,
-"human": 0,
-"fully_human": 49
+"fully_ai": 32,
+"ai_assisted": 13,
+"partially_ai": 22,
+"mostly_human": 7,
+"human": 2,
+"fully_human": 93
 },
 "fully_ai": {
-"k": 20,
-"n": 85,
-"p": 0.23529411764705882,
-"lo": 0.1577942000874349,
-"hi": 0.3356863315553992
+"k": 32,
+"n": 169,
+"p": 0.1893491124260355,
+"lo": 0.13743790123537633,
+"hi": 0.2550694581040419
 },
 "any_ai": {
-"k": 36,
-"n": 85,
-"p": 0.4235294117647059,
-"lo": 0.32403373018846293,
-"hi": 0.5296384233972448
+"k": 76,
+"n": 169,
+"p": 0.44970414201183434,
+"lo": 0.37664953955548025,
+"hi": 0.5249945090994732
 },
-"mean_fraction_ai": 0.35717647058823526
+"mean_fraction_ai": 0.3727810650887574
 }
 ],
 "by_type": [
 {
 "group": "newsletter",
-"posts": 3556,
-"scanned": 2606,
+"posts": 6824,
+"scanned": 5162,
 "outcomes": {
-"scanned": 2606,
-"disabled": 344,
-"gated": 304,
-"too_short": 206,
-"pending": 91,
-"error": 5
+"disabled": 675,
+"scanned": 5162,
+"gated": 582,
+"too_short": 396,
+"error": 9
 },
 "bands": {
-"fully_ai": 676,
-"ai_assisted": 150,
-"partially_ai": 252,
-"mostly_human": 158,
-"human": 56,
-"fully_human": 1314
+"fully_ai": 1365,
+"ai_assisted": 314,
+"partially_ai": 467,
+"mostly_human": 308,
+"human": 110,
+"fully_human": 2598
 },
 "fully_ai": {
-"k": 676,
-"n": 2606,
-"p": 0.25940138142747504,
-"lo": 0.2429356551290526,
-"hi": 0.2765754140484791
+"k": 1365,
+"n": 5162,
+"p": 0.2644323905462999,
+"lo": 0.252579383106481,
+"hi": 0.2766357596884511
 },
 "any_ai": {
-"k": 1292,
-"n": 2606,
-"p": 0.4957789716039908,
-"lo": 0.47660275810951597,
-"hi": 0.5149676115251777
+"k": 2564,
+"n": 5162,
+"p": 0.4967067028283611,
+"lo": 0.48307443518284987,
+"hi": 0.5103438686226713
 },
-"mean_fraction_ai": 0.39853415195702224
+"mean_fraction_ai": 0.40291166214645485
 },
 {
 "group": "podcast",
-"posts": 231,
+"posts": 445,
 "scanned": 0,
 "outcomes": {
-"gated": 25,
-"unsupported": 200,
-"pending": 6
-},
-"bands": {
-"fully_ai": 0,
-"ai_assisted": 0,
-"partially_ai": 0,
-"mostly_human": 0,
-"human": 0,
-"fully_human": 0
-},
-"fully_ai": {
-"k": 0,
-"n": 0,
-"p": null,
-"lo": 0.0,
-"hi": 0.0
-},
-"any_ai": {
-"k": 0,
-"n": 0,
-"p": null,
-"lo": 0.0,
-"hi": 0.0
-},
-"mean_fraction_ai": null
-},
-{
-"group": "restack",
-"posts": 13,
-"scanned": 0,
-"outcomes": {
-"too_short": 12,
-"pending": 1
+"unsupported": 394,
+"gated": 51
 },
 "bands": {
 "fully_ai": 0,
@@ -872,83 +833,144 @@
 },
 {
 "group": "page",
-"posts": 9,
-"scanned": 5,
+"posts": 19,
+"scanned": 10,
 "outcomes": {
-"gated": 2,
-"too_short": 2,
-"scanned": 5
+"gated": 3,
+"scanned": 10,
+"too_short": 6
 },
 "bands": {
-"fully_ai": 1,
+"fully_ai": 5,
 "ai_assisted": 0,
 "partially_ai": 2,
 "mostly_human": 0,
 "human": 1,
-"fully_human": 1
+"fully_human": 2
 },
 "fully_ai": {
-"k": 1,
-"n": 5,
-"p": 0.2,
-"lo": 0.03622316096978745,
-"hi": 0.6244717358814613
+"k": 5,
+"n": 10,
+"p": 0.5,
+"lo": 0.23658959361548731,
+"hi": 0.7634104063845126
 },
 "any_ai": {
-"k": 4,
-"n": 5,
+"k": 8,
+"n": 10,
 "p": 0.8,
-"lo": 0.3755282641185388,
-"hi": 0.9637768390302125
+"lo": 0.49015684672072335,
+"hi": 0.9433190520193067
 },
-"mean_fraction_ai": 0.49000000000000005
+"mean_fraction_ai": 0.645
+},
+{
+"group": "restack",
+"posts": 16,
+"scanned": 0,
+"outcomes": {
+"too_short": 15,
+"gated": 1
+},
+"bands": {
+"fully_ai": 0,
+"ai_assisted": 0,
+"partially_ai": 0,
+"mostly_human": 0,
+"human": 0,
+"fully_human": 0
+},
+"fully_ai": {
+"k": 0,
+"n": 0,
+"p": null,
+"lo": 0.0,
+"hi": 0.0
+},
+"any_ai": {
+"k": 0,
+"n": 0,
+"p": null,
+"lo": 0.0,
+"hi": 0.0
+},
+"mean_fraction_ai": null
+},
+{
+"group": "video",
+"posts": 1,
+"scanned": 0,
+"outcomes": {
+"unsupported": 1
+},
+"bands": {
+"fully_ai": 0,
+"ai_assisted": 0,
+"partially_ai": 0,
+"mostly_human": 0,
+"human": 0,
+"fully_human": 0
+},
+"fully_ai": {
+"k": 0,
+"n": 0,
+"p": null,
+"lo": 0.0,
+"hi": 0.0
+},
+"any_ai": {
+"k": 0,
+"n": 0,
+"p": null,
+"lo": 0.0,
+"hi": 0.0
+},
+"mean_fraction_ai": null
 }
 ],
 "by_audience": [
 {
 "group": "everyone",
-"posts": 3454,
-"scanned": 2601,
+"posts": 6641,
+"scanned": 5151,
 "outcomes": {
-"scanned": 2601,
-"disabled": 342,
-"too_short": 219,
-"pending": 87,
-"unsupported": 200,
-"error": 4,
-"gated": 1
+"disabled": 672,
+"scanned": 5151,
+"unsupported": 395,
+"too_short": 412,
+"error": 8,
+"gated": 3
 },
 "bands": {
-"fully_ai": 676,
-"ai_assisted": 150,
-"partially_ai": 254,
-"mostly_human": 157,
-"human": 57,
-"fully_human": 1307
+"fully_ai": 1364,
+"ai_assisted": 314,
+"partially_ai": 469,
+"mostly_human": 305,
+"human": 111,
+"fully_human": 2588
 },
 "fully_ai": {
-"k": 676,
-"n": 2601,
-"p": 0.25990003844675125,
-"lo": 0.243407634236487,
-"hi": 0.27710063774442734
+"k": 1364,
+"n": 5151,
+"p": 0.2648029508833236,
+"lo": 0.2529318184632255,
+"hi": 0.27702464033465485
 },
 "any_ai": {
-"k": 1294,
-"n": 2601,
-"p": 0.49750096116878123,
-"lo": 0.47830337473932816,
-"hi": 0.516705918724044
+"k": 2563,
+"n": 5151,
+"p": 0.49757328674043877,
+"lo": 0.4839257033682566,
+"hi": 0.5112244870857041
 },
-"mean_fraction_ai": 0.39978469819300266
+"mean_fraction_ai": 0.40374684527276256
 },
 {
 "group": "only_paid",
-"posts": 323,
+"posts": 593,
 "scanned": 0,
 "outcomes": {
-"gated": 312,
-"pending": 10,
+"gated": 592,
 "error": 1
 },
 "bands": {
@@ -977,10 +999,10 @@
 },
 {
 "group": "only_subscribers",
-"posts": 17,
+"posts": 41,
 "scanned": 0,
 "outcomes": {
-"gated": 17
+"gated": 41
 },
 "bands": {
 "fully_ai": 0,
@@ -1008,37 +1030,36 @@
 },
 {
 "group": "only_free",
-"posts": 14,
-"scanned": 10,
+"posts": 29,
+"scanned": 21,
 "outcomes": {
-"scanned": 10,
-"pending": 1,
-"disabled": 2,
-"too_short": 1
+"scanned": 21,
+"too_short": 5,
+"disabled": 3
 },
 "bands": {
-"fully_ai": 1,
+"fully_ai": 6,
 "ai_assisted": 0,
 "partially_ai": 0,
-"mostly_human": 1,
+"mostly_human": 3,
 "human": 0,
-"fully_human": 8
+"fully_human": 12
 },
 "fully_ai": {
-"k": 1,
-"n": 10,
-"p": 0.1,
-"lo": 0.01787574951572113,
-"hi": 0.4041563854975721
+"k": 6,
+"n": 21,
+"p": 0.2857142857142857,
+"lo": 0.13813675745628204,
+"hi": 0.49956773822837586
 },
 "any_ai": {
-"k": 2,
-"n": 10,
-"p": 0.2,
-"lo": 0.056680947980693314,
-"hi": 0.5098431532792765
+"k": 9,
+"n": 21,
+"p": 0.42857142857142855,
+"lo": 0.24469699486521043,
+"hi": 0.6345378370296754
 },
-"mean_fraction_ai": 0.119
+"mean_fraction_ai": 0.31333333333333335
 },
 {
 "group": "founding",
@@ -1075,442 +1096,476 @@
 "by_language": [
 {
 "group": "en",
-"posts": 3003,
-"scanned": 2040,
+"posts": 5751,
+"scanned": 4024,
 "outcomes": {
-"scanned": 2040,
-"disabled": 274,
-"gated": 287,
-"too_short": 163,
-"pending": 83,
-"unsupported": 152,
+"disabled": 544,
+"scanned": 4024,
+"gated": 547,
+"unsupported": 316,
+"too_short": 316,
 "error": 4
 },
 "bands": {
-"fully_ai": 538,
-"ai_assisted": 114,
-"partially_ai": 198,
-"mostly_human": 126,
-"human": 47,
-"fully_human": 1017
+"fully_ai": 1087,
+"ai_assisted": 240,
+"partially_ai": 366,
+"mostly_human": 243,
+"human": 92,
+"fully_human": 1996
 },
 "fully_ai": {
-"k": 538,
-"n": 2040,
-"p": 0.26372549019607844,
-"lo": 0.24506025053766953,
-"hi": 0.2832789319116944
+"k": 1087,
+"n": 4024,
+"p": 0.2701292246520875,
+"lo": 0.256633834732264,
+"hi": 0.284063098334816
 },
 "any_ai": {
-"k": 1023,
-"n": 2040,
-"p": 0.5014705882352941,
-"lo": 0.47979075394600984,
-"hi": 0.5231448942960066
+"k": 2028,
+"n": 4024,
+"p": 0.5039761431411531,
+"lo": 0.4885313244776339,
+"hi": 0.5194133772206653
 },
-"mean_fraction_ai": 0.40124019607843137
+"mean_fraction_ai": 0.40765904572564615
 },
 {
 "group": "es",
-"posts": 166,
-"scanned": 113,
+"posts": 298,
+"scanned": 219,
 "outcomes": {
-"too_short": 9,
-"scanned": 113,
-"disabled": 26,
-"unsupported": 10,
-"gated": 7,
-"pending": 1
+"too_short": 15,
+"scanned": 219,
+"disabled": 37,
+"gated": 14,
+"unsupported": 13
 },
 "bands": {
-"fully_ai": 20,
-"ai_assisted": 6,
-"partially_ai": 11,
-"mostly_human": 7,
-"human": 2,
-"fully_human": 67
+"fully_ai": 41,
+"ai_assisted": 9,
+"partially_ai": 20,
+"mostly_human": 11,
+"human": 6,
+"fully_human": 132
 },
 "fully_ai": {
-"k": 20,
-"n": 113,
-"p": 0.17699115044247787,
-"lo": 0.11759646319919156,
-"hi": 0.25762606028559465
+"k": 41,
+"n": 219,
+"p": 0.1872146118721461,
+"lo": 0.14110651460631923,
+"hi": 0.24410701823494557
 },
 "any_ai": {
-"k": 46,
-"n": 113,
-"p": 0.40707964601769914,
-"lo": 0.32099930014289246,
-"hi": 0.4992701929143749
+"k": 87,
+"n": 219,
+"p": 0.3972602739726027,
+"lo": 0.33475889285895316,
+"hi": 0.46330394639547684
 },
-"mean_fraction_ai": 0.3263716814159292
+"mean_fraction_ai": 0.31465753424657533
 },
 {
 "group": "pt",
-"posts": 103,
-"scanned": 71,
+"posts": 217,
+"scanned": 154,
 "outcomes": {
-"scanned": 71,
-"unsupported": 6,
-"too_short": 9,
-"disabled": 15,
-"pending": 2
+"scanned": 154,
+"disabled": 30,
+"too_short": 18,
+"unsupported": 10,
+"gated": 3,
+"error": 2
 },
 "bands": {
-"fully_ai": 14,
-"ai_assisted": 4,
-"partially_ai": 7,
-"mostly_human": 3,
-"human": 2,
-"fully_human": 41
+"fully_ai": 30,
+"ai_assisted": 8,
+"partially_ai": 11,
+"mostly_human": 9,
+"human": 4,
+"fully_human": 92
 },
 "fully_ai": {
-"k": 14,
-"n": 71,
-"p": 0.19718309859154928,
-"lo": 0.12125422432474278,
-"hi": 0.3041989995507489
+"k": 30,
+"n": 154,
+"p": 0.19480519480519481,
+"lo": 0.14000138473607715,
+"hi": 0.26446486497249144
 },
 "any_ai": {
-"k": 30,
-"n": 71,
-"p": 0.4225352112676056,
-"lo": 0.3145283047701463,
-"hi": 0.5384946129654448
+"k": 62,
+"n": 154,
+"p": 0.4025974025974026,
+"lo": 0.3284219757954319,
+"hi": 0.48151406134560054
 },
-"mean_fraction_ai": 0.3345070422535211
+"mean_fraction_ai": 0.31837662337662337
 },
 {
 "group": "id",
-"posts": 98,
-"scanned": 71,
+"posts": 188,
+"scanned": 141,
 "outcomes": {
-"scanned": 71,
-"disabled": 9,
-"too_short": 15,
-"unsupported": 1,
-"gated": 1,
-"pending": 1
+"scanned": 141,
+"too_short": 23,
+"disabled": 19,
+"gated": 2,
+"unsupported": 3
+},
+"bands": {
+"fully_ai": 38,
+"ai_assisted": 6,
+"partially_ai": 7,
+"mostly_human": 9,
+"human": 0,
+"fully_human": 81
+},
+"fully_ai": {
+"k": 38,
+"n": 141,
+"p": 0.2695035460992908,
+"lo": 0.2030983483528588,
+"hi": 0.3481355513002795
+},
+"any_ai": {
+"k": 60,
+"n": 141,
+"p": 0.425531914893617,
+"lo": 0.34696192865301656,
+"hi": 0.5080521004656897
+},
+"mean_fraction_ai": 0.3557446808510638
+},
+{
+"group": "it",
+"posts": 117,
+"scanned": 85,
+"outcomes": {
+"scanned": 85,
+"too_short": 4,
+"gated": 15,
+"disabled": 8,
+"unsupported": 5
+},
+"bands": {
+"fully_ai": 17,
+"ai_assisted": 14,
+"partially_ai": 14,
+"mostly_human": 6,
+"human": 3,
+"fully_human": 31
+},
+"fully_ai": {
+"k": 17,
+"n": 85,
+"p": 0.2,
+"lo": 0.12878892241565565,
+"hi": 0.29715568011288956
+},
+"any_ai": {
+"k": 54,
+"n": 85,
+"p": 0.6352941176470588,
+"lo": 0.5291793557946364,
+"hi": 0.729708372476804
+},
+"mean_fraction_ai": 0.4854117647058823
+},
+{
+"group": "fr",
+"posts": 101,
+"scanned": 73,
+"outcomes": {
+"scanned": 73,
+"disabled": 6,
+"gated": 13,
+"unsupported": 5,
+"too_short": 4
 },
 "bands": {
 "fully_ai": 18,
-"ai_assisted": 5,
+"ai_assisted": 8,
 "partially_ai": 7,
-"mostly_human": 6,
+"mostly_human": 5,
 "human": 0,
 "fully_human": 35
 },
 "fully_ai": {
 "k": 18,
-"n": 71,
-"p": 0.2535211267605634,
-"lo": 0.1668041924388553,
-"hi": 0.3655414549016613
+"n": 73,
+"p": 0.2465753424657534,
+"lo": 0.16204336317654708,
+"hi": 0.3564466214151324
 },
 "any_ai": {
-"k": 36,
-"n": 71,
-"p": 0.5070422535211268,
-"lo": 0.3934110961033843,
-"hi": 0.6199504568297438
+"k": 38,
+"n": 73,
+"p": 0.5205479452054794,
+"lo": 0.4078139828476829,
+"hi": 0.6312273697529917
 },
-"mean_fraction_ai": 0.4074647887323944
-},
-{
-"group": "it",
-"posts": 66,
-"scanned": 46,
-"outcomes": {
-"scanned": 46,
-"too_short": 4,
-"gated": 6,
-"pending": 2,
-"disabled": 4,
-"unsupported": 4
-},
-"bands": {
-"fully_ai": 12,
-"ai_assisted": 7,
-"partially_ai": 6,
-"mostly_human": 4,
-"human": 2,
-"fully_human": 15
-},
-"fully_ai": {
-"k": 12,
-"n": 46,
-"p": 0.2608695652173913,
-"lo": 0.15600735194449333,
-"hi": 0.402594298082793
-},
-"any_ai": {
-"k": 31,
-"n": 46,
-"p": 0.6739130434782609,
-"lo": 0.5296746274432707,
-"hi": 0.7913423543550664
-},
-"mean_fraction_ai": 0.5132608695652173
-},
-{
-"group": "fr",
-"posts": 51,
-"scanned": 35,
-"outcomes": {
-"scanned": 35,
-"gated": 6,
-"pending": 3,
-"disabled": 2,
-"too_short": 2,
-"unsupported": 3
-},
-"bands": {
-"fully_ai": 10,
-"ai_assisted": 3,
-"partially_ai": 3,
-"mostly_human": 3,
-"human": 0,
-"fully_human": 16
-},
-"fully_ai": {
-"k": 10,
-"n": 35,
-"p": 0.2857142857142857,
-"lo": 0.16326363398295565,
-"hi": 0.45055248069821086
-},
-"any_ai": {
-"k": 19,
-"n": 35,
-"p": 0.5428571428571428,
-"lo": 0.38189451340137515,
-"hi": 0.6953422636623914
-},
-"mean_fraction_ai": 0.45257142857142857
-},
-{
-"group": "ja",
-"posts": 50,
-"scanned": 33,
-"outcomes": {
-"unsupported": 12,
-"scanned": 33,
-"gated": 3,
-"disabled": 1,
-"too_short": 1
-},
-"bands": {
-"fully_ai": 12,
-"ai_assisted": 0,
-"partially_ai": 1,
-"mostly_human": 0,
-"human": 0,
-"fully_human": 20
-},
-"fully_ai": {
-"k": 12,
-"n": 33,
-"p": 0.36363636363636365,
-"lo": 0.22186966167959873,
-"hi": 0.5338412737846591
-},
-"any_ai": {
-"k": 13,
-"n": 33,
-"p": 0.3939393939393939,
-"lo": 0.24682882231508207,
-"hi": 0.5631685719348962
-},
-"mean_fraction_ai": 0.38666666666666666
+"mean_fraction_ai": 0.44027397260273976
 },
 {
 "group": "en-gb",
-"posts": 43,
-"scanned": 29,
+"posts": 95,
+"scanned": 63,
 "outcomes": {
-"scanned": 29,
-"disabled": 7,
-"unsupported": 2,
-"gated": 4,
-"too_short": 1
+"scanned": 63,
+"disabled": 15,
+"unsupported": 5,
+"gated": 8,
+"too_short": 4
 },
 "bands": {
-"fully_ai": 8,
-"ai_assisted": 3,
-"partially_ai": 2,
-"mostly_human": 0,
-"human": 0,
-"fully_human": 16
-},
-"fully_ai": {
-"k": 8,
-"n": 29,
-"p": 0.27586206896551724,
-"lo": 0.1469858133850274,
-"hi": 0.4571747634443597
-},
-"any_ai": {
-"k": 13,
-"n": 29,
-"p": 0.4482758620689655,
-"lo": 0.2841291114874579,
-"hi": 0.6245233293193238
-},
-"mean_fraction_ai": 0.41586206896551725
-},
-{
-"group": "de",
-"posts": 31,
-"scanned": 21,
-"outcomes": {
-"scanned": 21,
-"unsupported": 2,
-"gated": 3,
-"pending": 2,
-"disabled": 2,
-"error": 1
-},
-"bands": {
-"fully_ai": 6,
-"ai_assisted": 1,
-"partially_ai": 6,
-"mostly_human": 1,
-"human": 0,
-"fully_human": 7
-},
-"fully_ai": {
-"k": 6,
-"n": 21,
-"p": 0.2857142857142857,
-"lo": 0.13813675745628204,
-"hi": 0.49956773822837586
-},
-"any_ai": {
-"k": 14,
-"n": 21,
-"p": 0.6666666666666666,
-"lo": 0.45373075657210293,
-"hi": 0.8280546356731631
-},
-"mean_fraction_ai": 0.5614285714285714
-},
-{
-"group": "tr",
-"posts": 24,
-"scanned": 20,
-"outcomes": {
-"scanned": 20,
-"gated": 2,
-"too_short": 2
-},
-"bands": {
-"fully_ai": 3,
-"ai_assisted": 0,
-"partially_ai": 1,
-"mostly_human": 0,
+"fully_ai": 16,
+"ai_assisted": 8,
+"partially_ai": 4,
+"mostly_human": 3,
 "human": 1,
-"fully_human": 15
+"fully_human": 31
 },
 "fully_ai": {
-"k": 3,
-"n": 20,
-"p": 0.15,
-"lo": 0.05236779195949584,
-"hi": 0.36042329588695743
+"k": 16,
+"n": 63,
+"p": 0.25396825396825395,
+"lo": 0.16280274583098153,
+"hi": 0.37341422084845166
 },
 "any_ai": {
-"k": 5,
-"n": 20,
-"p": 0.25,
-"lo": 0.11186005278940309,
-"hi": 0.4687050099580636
+"k": 32,
+"n": 63,
+"p": 0.5079365079365079,
+"lo": 0.38762677115387556,
+"hi": 0.6273339718564653
 },
-"mean_fraction_ai": 0.1875
+"mean_fraction_ai": 0.42714285714285716
 },
 {
-"group": "zh",
-"posts": 23,
-"scanned": 15,
+"group": "ja",
+"posts": 94,
+"scanned": 71,
 "outcomes": {
-"pending": 2,
-"scanned": 15,
-"unsupported": 1,
+"scanned": 71,
+"unsupported": 16,
+"too_short": 2,
 "gated": 4,
 "disabled": 1
 },
 "bands": {
-"fully_ai": 6,
-"ai_assisted": 2,
-"partially_ai": 3,
-"mostly_human": 0,
-"human": 0,
-"fully_human": 4
-},
-"fully_ai": {
-"k": 6,
-"n": 15,
-"p": 0.4,
-"lo": 0.19824228082594664,
-"hi": 0.642535572434923
-},
-"any_ai": {
-"k": 11,
-"n": 15,
-"p": 0.7333333333333333,
-"lo": 0.4804911034231324,
-"hi": 0.8910272389681718
-},
-"mean_fraction_ai": 0.6793333333333333
-},
-{
-"group": "nl",
-"posts": 20,
-"scanned": 15,
-"outcomes": {
-"scanned": 15,
-"too_short": 3,
-"unsupported": 2
-},
-"bands": {
-"fully_ai": 3,
-"ai_assisted": 0,
-"partially_ai": 2,
+"fully_ai": 34,
+"ai_assisted": 1,
+"partially_ai": 4,
 "mostly_human": 1,
 "human": 0,
-"fully_human": 9
+"fully_human": 31
 },
 "fully_ai": {
-"k": 3,
-"n": 15,
-"p": 0.2,
-"lo": 0.07047420643610414,
-"hi": 0.4518593533465045
+"k": 34,
+"n": 71,
+"p": 0.4788732394366197,
+"lo": 0.36677330370106553,
+"hi": 0.5931420374995502
 },
 "any_ai": {
-"k": 6,
-"n": 15,
-"p": 0.4,
-"lo": 0.19824228082594664,
-"hi": 0.642535572434923
+"k": 40,
+"n": 71,
+"p": 0.5633802816901409,
+"lo": 0.44771335602917073,
+"hi": 0.6725406203689822
 },
-"mean_fraction_ai": 0.3406666666666667
+"mean_fraction_ai": 0.5376056338028169
+},
+{
+"group": "de",
+"posts": 57,
+"scanned": 38,
+"outcomes": {
+"unsupported": 6,
+"scanned": 38,
+"too_short": 3,
+"disabled": 4,
+"gated": 5,
+"error": 1
+},
+"bands": {
+"fully_ai": 10,
+"ai_assisted": 5,
+"partially_ai": 9,
+"mostly_human": 1,
+"human": 1,
+"fully_human": 12
+},
+"fully_ai": {
+"k": 10,
+"n": 38,
+"p": 0.2631578947368421,
+"lo": 0.14971462389701296,
+"hi": 0.42009150206375323
+},
+"any_ai": {
+"k": 26,
+"n": 38,
+"p": 0.6842105263157895,
+"lo": 0.5254394356005149,
+"hi": 0.8091557997633335
+},
+"mean_fraction_ai": 0.5734210526315789
+},
+{
+"group": "zh",
+"posts": 53,
+"scanned": 40,
+"outcomes": {
+"scanned": 40,
+"unsupported": 3,
+"gated": 8,
+"error": 1,
+"disabled": 1
+},
+"bands": {
+"fully_ai": 13,
+"ai_assisted": 4,
+"partially_ai": 5,
+"mostly_human": 3,
+"human": 0,
+"fully_human": 15
+},
+"fully_ai": {
+"k": 13,
+"n": 40,
+"p": 0.325,
+"lo": 0.20084316962661725,
+"hi": 0.4798254191110201
+},
+"any_ai": {
+"k": 25,
+"n": 40,
+"p": 0.625,
+"lo": 0.47032160054531913,
+"hi": 0.7577722646420829
+},
+"mean_fraction_ai": 0.53125
 },
 {
 "group": "ar",
-"posts": 18,
+"posts": 53,
+"scanned": 50,
+"outcomes": {
+"unsupported": 1,
+"scanned": 50,
+"too_short": 2
+},
+"bands": {
+"fully_ai": 23,
+"ai_assisted": 4,
+"partially_ai": 4,
+"mostly_human": 0,
+"human": 0,
+"fully_human": 19
+},
+"fully_ai": {
+"k": 23,
+"n": 50,
+"p": 0.46,
+"lo": 0.3296943460178263,
+"hi": 0.5960136567161192
+},
+"any_ai": {
+"k": 31,
+"n": 50,
+"p": 0.62,
+"lo": 0.4815019502239357,
+"hi": 0.7413740415742278
+},
+"mean_fraction_ai": 0.5902000000000001
+},
+{
+"group": "tr",
+"posts": 47,
+"scanned": 39,
+"outcomes": {
+"scanned": 39,
+"gated": 2,
+"too_short": 4,
+"unsupported": 1,
+"disabled": 1
+},
+"bands": {
+"fully_ai": 4,
+"ai_assisted": 1,
+"partially_ai": 4,
+"mostly_human": 1,
+"human": 1,
+"fully_human": 28
+},
+"fully_ai": {
+"k": 4,
+"n": 39,
+"p": 0.10256410256410256,
+"lo": 0.04061265558286986,
+"hi": 0.2357915870224483
+},
+"any_ai": {
+"k": 11,
+"n": 39,
+"p": 0.28205128205128205,
+"lo": 0.16543325013943294,
+"hi": 0.43775617322477384
+},
+"mean_fraction_ai": 0.20717948717948717
+},
+{
+"group": "nl",
+"posts": 35,
+"scanned": 26,
+"outcomes": {
+"scanned": 26,
+"gated": 1,
+"too_short": 5,
+"unsupported": 2,
+"disabled": 1
+},
+"bands": {
+"fully_ai": 5,
+"ai_assisted": 0,
+"partially_ai": 4,
+"mostly_human": 1,
+"human": 0,
+"fully_human": 16
+},
+"fully_ai": {
+"k": 5,
+"n": 26,
+"p": 0.19230769230769232,
+"lo": 0.08506935771788268,
+"hi": 0.3787663615465
+},
+"any_ai": {
+"k": 10,
+"n": 26,
+"p": 0.38461538461538464,
+"lo": 0.22428359511834428,
+"hi": 0.5746547996057992
+},
+"mean_fraction_ai": 0.3273076923076923
+},
+{
+"group": "vi",
+"posts": 25,
 "scanned": 17,
 "outcomes": {
+"too_short": 7,
 "scanned": 17,
-"too_short": 1
+"gated": 1
 },
 "bands": {
 "fully_ai": 6,
-"ai_assisted": 1,
-"partially_ai": 2,
-"mostly_human": 0,
+"ai_assisted": 2,
+"partially_ai": 1,
+"mostly_human": 2,
 "human": 0,
-"fully_human": 8
+"fully_human": 6
 },
 "fully_ai": {
 "k": 6,
@@ -1520,116 +1575,120 @@
 "hi": 0.5870003327878818
 },
 "any_ai": {
-"k": 9,
+"k": 11,
 "n": 17,
-"p": 0.5294117647058824,
-"lo": 0.30962897311549487,
-"hi": 0.738351988039119
+"p": 0.6470588235294118,
+"lo": 0.4129996672121182,
+"hi": 0.826905138560951
 },
-"mean_fraction_ai": 0.49
+"mean_fraction_ai": 0.5405882352941176
 },
 {
-"group": "vi",
-"posts": 15,
-"scanned": 9,
+"group": "tl",
+"posts": 23,
+"scanned": 19,
 "outcomes": {
-"too_short": 6,
-"scanned": 9
+"scanned": 19,
+"too_short": 3,
+"gated": 1
 },
 "bands": {
-"fully_ai": 4,
+"fully_ai": 0,
 "ai_assisted": 1,
 "partially_ai": 0,
 "mostly_human": 1,
-"human": 0,
-"fully_human": 3
+"human": 1,
+"fully_human": 16
 },
 "fully_ai": {
-"k": 4,
-"n": 9,
-"p": 0.4444444444444444,
-"lo": 0.188775429471914,
-"hi": 0.7333526542559703
+"k": 0,
+"n": 19,
+"p": 0.0,
+"lo": 0.0,
+"hi": 0.16818436536845052
 },
 "any_ai": {
-"k": 6,
-"n": 9,
-"p": 0.6666666666666666,
-"lo": 0.35419734749908977,
-"hi": 0.879418401317257
+"k": 3,
+"n": 19,
+"p": 0.15789473684210525,
+"lo": 0.055203710399278266,
+"hi": 0.3756592764317668
 },
-"mean_fraction_ai": 0.5711111111111111
+"mean_fraction_ai": 0.07789473684210527
 },
 {
 "group": "ru",
-"posts": 12,
-"scanned": 12,
+"posts": 16,
+"scanned": 16,
 "outcomes": {
-"scanned": 12
+"scanned": 16
 },
 "bands": {
-"fully_ai": 9,
+"fully_ai": 12,
 "ai_assisted": 0,
 "partially_ai": 1,
-"mostly_human": 1,
+"mostly_human": 2,
 "human": 0,
 "fully_human": 1
 },
 "fully_ai": {
-"k": 9,
-"n": 12,
+"k": 12,
+"n": 16,
 "p": 0.75,
-"lo": 0.46768966087934005,
-"hi": 0.9110599603710386
+"lo": 0.5050123107060135,
+"hi": 0.8981809801576265
 },
 "any_ai": {
-"k": 11,
-"n": 12,
-"p": 0.9166666666666666,
-"lo": 0.6461140782014047,
-"hi": 0.9851352905492264
+"k": 15,
+"n": 16,
+"p": 0.9375,
+"lo": 0.7167073163197013,
+"hi": 0.9888809426916687
 },
-"mean_fraction_ai": 0.8333333333333334
+"mean_fraction_ai": 0.823125
 },
 {
 "group": "hu",
-"posts": 11,
-"scanned": 9,
+"posts": 16,
+"scanned": 12,
 "outcomes": {
-"scanned": 9,
+"scanned": 12,
+"too_short": 1,
 "gated": 1,
-"unsupported": 1
+"unsupported": 1,
+"disabled": 1
 },
 "bands": {
-"fully_ai": 1,
+"fully_ai": 3,
 "ai_assisted": 0,
 "partially_ai": 1,
 "mostly_human": 1,
 "human": 0,
-"fully_human": 6
+"fully_human": 7
 },
 "fully_ai": {
-"k": 1,
-"n": 9,
-"p": 0.1111111111111111,
-"lo": 0.019890371327130535,
-"hi": 0.4350062147680601
+"k": 3,
+"n": 12,
+"p": 0.25,
+"lo": 0.08894003962896138,
+"hi": 0.53231033912066
 },
 "any_ai": {
-"k": 3,
-"n": 9,
-"p": 0.3333333333333333,
-"lo": 0.12058159868274293,
-"hi": 0.6458026525009102
+"k": 5,
+"n": 12,
+"p": 0.4166666666666667,
+"lo": 0.19325746190524656,
+"hi": 0.6804926643446272
 },
-"mean_fraction_ai": 0.20111111111111113
+"mean_fraction_ai": 0.3175
 },
 {
 "group": "pl",
-"posts": 11,
-"scanned": 6,
+"posts": 16,
+"scanned": 8,
 "outcomes": {
-"scanned": 6,
+"unsupported": 3,
+"scanned": 8,
 "disabled": 3,
 "gated": 2
 },
@@ -1639,349 +1698,447 @@
 "partially_ai": 0,
 "mostly_human": 2,
 "human": 0,
-"fully_human": 1
+"fully_human": 3
 },
 "fully_ai": {
 "k": 3,
-"n": 6,
-"p": 0.5,
-"lo": 0.18761280689940868,
-"hi": 0.8123871931005913
+"n": 8,
+"p": 0.375,
+"lo": 0.13684175946152105,
+"hi": 0.6942621454161981
 },
 "any_ai": {
 "k": 5,
-"n": 6,
-"p": 0.8333333333333334,
-"lo": 0.43649056343635395,
-"hi": 0.9699474141282697
+"n": 8,
+"p": 0.625,
+"lo": 0.30573785458380187,
+"hi": 0.863158240538479
 },
-"mean_fraction_ai": 0.5983333333333333
-},
-{
-"group": "tl",
-"posts": 9,
-"scanned": 7,
-"outcomes": {
-"too_short": 2,
-"scanned": 7
-},
-"bands": {
-"fully_ai": 0,
-"ai_assisted": 1,
-"partially_ai": 0,
-"mostly_human": 0,
-"human": 1,
-"fully_human": 5
-},
-"fully_ai": {
-"k": 0,
-"n": 7,
-"p": 0.0,
-"lo": 0.0,
-"hi": 0.35433884297520657
-},
-"any_ai": {
-"k": 2,
-"n": 7,
-"p": 0.2857142857142857,
-"lo": 0.0822171657090155,
-"hi": 0.6410709098517873
-},
-"mean_fraction_ai": 0.15
+"mean_fraction_ai": 0.44875
 },
 {
 "group": "sv",
-"posts": 7,
-"scanned": 6,
+"posts": 13,
+"scanned": 10,
 "outcomes": {
-"scanned": 6,
-"unsupported": 1
+"scanned": 10,
+"disabled": 1,
+"unsupported": 1,
+"gated": 1
+},
+"bands": {
+"fully_ai": 2,
+"ai_assisted": 0,
+"partially_ai": 3,
+"mostly_human": 0,
+"human": 0,
+"fully_human": 5
+},
+"fully_ai": {
+"k": 2,
+"n": 10,
+"p": 0.2,
+"lo": 0.056680947980693314,
+"hi": 0.5098431532792765
+},
+"any_ai": {
+"k": 5,
+"n": 10,
+"p": 0.5,
+"lo": 0.23658959361548731,
+"hi": 0.7634104063845126
+},
+"mean_fraction_ai": 0.368
+},
+{
+"group": "ro",
+"posts": 13,
+"scanned": 8,
+"outcomes": {
+"gated": 1,
+"scanned": 8,
+"unsupported": 1,
+"too_short": 2,
+"disabled": 1
 },
 "bands": {
 "fully_ai": 1,
 "ai_assisted": 0,
-"partially_ai": 2,
+"partially_ai": 1,
 "mostly_human": 0,
 "human": 0,
-"fully_human": 3
+"fully_human": 6
 },
 "fully_ai": {
 "k": 1,
-"n": 6,
-"p": 0.16666666666666666,
-"lo": 0.03005258587173032,
-"hi": 0.563509436563646
+"n": 8,
+"p": 0.125,
+"lo": 0.02241690886329617,
+"hi": 0.4708948057698615
 },
 "any_ai": {
-"k": 3,
-"n": 6,
-"p": 0.5,
-"lo": 0.18761280689940868,
-"hi": 0.8123871931005913
+"k": 2,
+"n": 8,
+"p": 0.25,
+"lo": 0.07147768885802763,
+"hi": 0.5907301208974108
 },
-"mean_fraction_ai": 0.375
+"mean_fraction_ai": 0.19375
 },
 {
-"group": "ro",
+"group": "ko",
+"posts": 10,
+"scanned": 5,
+"outcomes": {
+"gated": 2,
+"scanned": 5,
+"error": 1,
+"disabled": 1,
+"too_short": 1
+},
+"bands": {
+"fully_ai": 2,
+"ai_assisted": 0,
+"partially_ai": 0,
+"mostly_human": 2,
+"human": 0,
+"fully_human": 1
+},
+"fully_ai": {
+"k": 2,
+"n": 5,
+"p": 0.4,
+"lo": 0.1176182311592533,
+"hi": 0.769280067791163
+},
+"any_ai": {
+"k": 4,
+"n": 5,
+"p": 0.8,
+"lo": 0.3755282641185388,
+"hi": 0.9637768390302125
+},
+"mean_fraction_ai": 0.47800000000000004
+},
+{
+"group": "hr",
 "posts": 6,
 "scanned": 4,
 "outcomes": {
-"gated": 1,
+"scanned": 4,
+"gated": 2
+},
+"bands": {
+"fully_ai": 0,
+"ai_assisted": 0,
+"partially_ai": 0,
+"mostly_human": 0,
+"human": 1,
+"fully_human": 3
+},
+"fully_ai": {
+"k": 0,
+"n": 4,
+"p": 0.0,
+"lo": 0.0,
+"hi": 0.48990002040399916
+},
+"any_ai": {
+"k": 1,
+"n": 4,
+"p": 0.25,
+"lo": 0.045586062644636216,
+"hi": 0.6993639475573634
+},
+"mean_fraction_ai": 0.0175
+},
+{
+"group": "ca",
+"posts": 5,
+"scanned": 4,
+"outcomes": {
 "scanned": 4,
 "too_short": 1
 },
 "bands": {
-"fully_ai": 1,
-"ai_assisted": 0,
-"partially_ai": 0,
-"mostly_human": 0,
-"human": 0,
-"fully_human": 3
-},
-"fully_ai": {
-"k": 1,
-"n": 4,
-"p": 0.25,
-"lo": 0.045586062644636216,
-"hi": 0.6993639475573634
-},
-"any_ai": {
-"k": 1,
-"n": 4,
-"p": 0.25,
-"lo": 0.045586062644636216,
-"hi": 0.6993639475573634
-},
-"mean_fraction_ai": 0.25
-},
-{
-"group": "ko",
-"posts": 5,
-"scanned": 3,
-"outcomes": {
-"scanned": 3,
-"too_short": 1,
-"pending": 1
-},
-"bands": {
-"fully_ai": 1,
+"fully_ai": 0,
 "ai_assisted": 0,
 "partially_ai": 0,
 "mostly_human": 1,
 "human": 0,
+"fully_human": 3
+},
+"fully_ai": {
+"k": 0,
+"n": 4,
+"p": 0.0,
+"lo": 0.0,
+"hi": 0.48990002040399916
+},
+"any_ai": {
+"k": 1,
+"n": 4,
+"p": 0.25,
+"lo": 0.045586062644636216,
+"hi": 0.6993639475573634
+},
+"mean_fraction_ai": 0.115
+},
+{
+"group": "so",
+"posts": 5,
+"scanned": 2,
+"outcomes": {
+"scanned": 2,
+"too_short": 1,
+"unsupported": 2
+},
+"bands": {
+"fully_ai": 0,
+"ai_assisted": 0,
+"partially_ai": 0,
+"mostly_human": 0,
+"human": 0,
+"fully_human": 2
+},
+"fully_ai": {
+"k": 0,
+"n": 2,
+"p": 0.0,
+"lo": 0.0,
+"hi": 0.6576280471103807
+},
+"any_ai": {
+"k": 0,
+"n": 2,
+"p": 0.0,
+"lo": 0.0,
+"hi": 0.6576280471103807
+},
+"mean_fraction_ai": 0.0
+},
+{
+"group": "el",
+"posts": 5,
+"scanned": 5,
+"outcomes": {
+"scanned": 5
+},
+"bands": {
+"fully_ai": 2,
+"ai_assisted": 1,
+"partially_ai": 0,
+"mostly_human": 0,
+"human": 1,
 "fully_human": 1
 },
 "fully_ai": {
-"k": 1,
-"n": 3,
-"p": 0.3333333333333333,
-"lo": 0.0614903152761605,
-"hi": 0.7923450448735121
+"k": 2,
+"n": 5,
+"p": 0.4,
+"lo": 0.1176182311592533,
+"hi": 0.769280067791163
 },
 "any_ai": {
-"k": 2,
-"n": 3,
-"p": 0.6666666666666666,
-"lo": 0.2076549551264879,
-"hi": 0.9385096847238394
+"k": 4,
+"n": 5,
+"p": 0.8,
+"lo": 0.3755282641185388,
+"hi": 0.9637768390302125
 },
-"mean_fraction_ai": 0.38999999999999996
+"mean_fraction_ai": 0.588
 }
 ],
 "by_subs_tier": [
 {
 "group": "<10",
-"posts": 1416,
-"scanned": 1091,
+"posts": 2704,
+"scanned": 2137,
 "outcomes": {
-"scanned": 1091,
-"pending": 35,
-"disabled": 109,
-"gated": 27,
-"too_short": 96,
-"unsupported": 56,
-"error": 2
+"scanned": 2137,
+"disabled": 210,
+"too_short": 196,
+"unsupported": 108,
+"gated": 49,
+"error": 4
 },
 "bands": {
-"fully_ai": 413,
-"ai_assisted": 79,
-"partially_ai": 91,
-"mostly_human": 54,
-"human": 16,
-"fully_human": 438
+"fully_ai": 829,
+"ai_assisted": 153,
+"partially_ai": 159,
+"mostly_human": 111,
+"human": 28,
+"fully_human": 857
 },
 "fully_ai": {
-"k": 413,
-"n": 1091,
-"p": 0.3785517873510541,
-"lo": 0.3502441105144219,
-"hi": 0.40771174355615775
+"k": 829,
+"n": 2137,
+"p": 0.3879270004679457,
+"lo": 0.3674856681499038,
+"hi": 0.4087705480970152
 },
 "any_ai": {
-"k": 653,
-"n": 1091,
-"p": 0.5985334555453712,
-"lo": 0.5691488233612405,
-"hi": 0.6272266157890438
+"k": 1280,
+"n": 2137,
+"p": 0.5989705194197473,
+"lo": 0.5780308573506501,
+"hi": 0.6195549892621961
 },
-"mean_fraction_ai": 0.5178643446379468
+"mean_fraction_ai": 0.5231913897987833
 },
 {
 "group": "10-99",
-"posts": 977,
-"scanned": 709,
+"posts": 1936,
+"scanned": 1458,
 "outcomes": {
-"disabled": 87,
-"scanned": 709,
-"too_short": 54,
-"gated": 48,
-"unsupported": 48,
-"pending": 29,
-"error": 2
-},
-"bands": {
-"fully_ai": 150,
-"ai_assisted": 30,
-"partially_ai": 73,
-"mostly_human": 35,
-"human": 15,
-"fully_human": 406
-},
-"fully_ai": {
-"k": 150,
-"n": 709,
-"p": 0.21156558533145275,
-"lo": 0.1830974372716918,
-"hi": 0.24314255770054333
-},
-"any_ai": {
-"k": 303,
-"n": 709,
-"p": 0.42736248236953456,
-"lo": 0.3914358560683138,
-"hi": 0.464072015526161
-},
-"mean_fraction_ai": 0.34296191819464034
-},
-{
-"group": "100-999",
-"posts": 666,
-"scanned": 437,
-"outcomes": {
-"scanned": 437,
-"gated": 73,
-"disabled": 67,
-"too_short": 41,
-"unsupported": 34,
-"pending": 14
-},
-"bands": {
-"fully_ai": 59,
-"ai_assisted": 24,
-"partially_ai": 47,
-"mostly_human": 31,
-"human": 11,
-"fully_human": 265
-},
-"fully_ai": {
-"k": 59,
-"n": 437,
-"p": 0.13501144164759726,
-"lo": 0.10613280576697792,
-"hi": 0.17025127413836677
-},
-"any_ai": {
-"k": 172,
-"n": 437,
-"p": 0.39359267734553777,
-"lo": 0.3489046655516318,
-"hi": 0.44013520727343736
-},
-"mean_fraction_ai": 0.2797482837528604
-},
-{
-"group": "1k-9.9k",
-"posts": 410,
-"scanned": 203,
-"outcomes": {
-"disabled": 38,
-"gated": 105,
-"scanned": 203,
-"unsupported": 34,
-"too_short": 16,
-"pending": 13,
+"disabled": 178,
+"gated": 95,
+"scanned": 1458,
+"unsupported": 104,
+"too_short": 100,
 "error": 1
 },
 "bands": {
-"fully_ai": 24,
-"ai_assisted": 9,
-"partially_ai": 32,
-"mostly_human": 23,
-"human": 11,
-"fully_human": 104
+"fully_ai": 298,
+"ai_assisted": 77,
+"partially_ai": 138,
+"mostly_human": 76,
+"human": 34,
+"fully_human": 835
 },
 "fully_ai": {
-"k": 24,
-"n": 203,
-"p": 0.11822660098522167,
-"lo": 0.0807474401792938,
-"hi": 0.1698868616245986
+"k": 298,
+"n": 1458,
+"p": 0.20438957475994513,
+"lo": 0.18447967971081095,
+"hi": 0.22585314978316426
 },
 "any_ai": {
-"k": 99,
-"n": 203,
-"p": 0.4876847290640394,
-"lo": 0.41979296004611333,
-"hi": 0.5560339529153026
+"k": 623,
+"n": 1458,
+"p": 0.4272976680384088,
+"lo": 0.4021287982013271,
+"hi": 0.4528486494236412
 },
-"mean_fraction_ai": 0.30201970443349757
+"mean_fraction_ai": 0.33866941015089164
+},
+{
+"group": "100-999",
+"posts": 1238,
+"scanned": 819,
+"outcomes": {
+"disabled": 136,
+"scanned": 819,
+"gated": 140,
+"too_short": 68,
+"unsupported": 73,
+"error": 2
+},
+"bands": {
+"fully_ai": 128,
+"ai_assisted": 50,
+"partially_ai": 80,
+"mostly_human": 57,
+"human": 23,
+"fully_human": 481
+},
+"fully_ai": {
+"k": 128,
+"n": 819,
+"p": 0.1562881562881563,
+"lo": 0.13302921880427898,
+"hi": 0.1827564682586989
+},
+"any_ai": {
+"k": 338,
+"n": 819,
+"p": 0.4126984126984127,
+"lo": 0.3794643842692424,
+"hi": 0.4467476108462209
+},
+"mean_fraction_ai": 0.2992063492063492
+},
+{
+"group": "1k-9.9k",
+"posts": 775,
+"scanned": 402,
+"outcomes": {
+"disabled": 76,
+"scanned": 402,
+"gated": 204,
+"unsupported": 58,
+"too_short": 34,
+"error": 1
+},
+"bands": {
+"fully_ai": 46,
+"ai_assisted": 22,
+"partially_ai": 60,
+"mostly_human": 37,
+"human": 16,
+"fully_human": 221
+},
+"fully_ai": {
+"k": 46,
+"n": 402,
+"p": 0.11442786069651742,
+"lo": 0.08689225732632816,
+"hi": 0.14926293228459397
+},
+"any_ai": {
+"k": 181,
+"n": 402,
+"p": 0.4502487562189055,
+"lo": 0.402312740180738,
+"hi": 0.49912663912389726
+},
+"mean_fraction_ai": 0.2979353233830846
 },
 {
 "group": "10k-99k",
-"posts": 118,
-"scanned": 47,
+"posts": 221,
+"scanned": 99,
 "outcomes": {
-"disabled": 12,
-"gated": 44,
-"scanned": 47,
-"too_short": 3,
-"unsupported": 10,
-"pending": 2
+"gated": 78,
+"disabled": 18,
+"scanned": 99,
+"too_short": 4,
+"unsupported": 21,
+"error": 1
 },
 "bands": {
-"fully_ai": 5,
-"ai_assisted": 2,
-"partially_ai": 2,
-"mostly_human": 5,
-"human": 2,
-"fully_human": 31
+"fully_ai": 13,
+"ai_assisted": 4,
+"partially_ai": 12,
+"mostly_human": 9,
+"human": 4,
+"fully_human": 57
 },
 "fully_ai": {
-"k": 5,
-"n": 47,
-"p": 0.10638297872340426,
-"lo": 0.046304099555199416,
-"hi": 0.22594539692012788
+"k": 13,
+"n": 99,
+"p": 0.13131313131313133,
+"lo": 0.07837166925941867,
+"hi": 0.2117988453961293
 },
 "any_ai": {
-"k": 16,
-"n": 47,
-"p": 0.3404255319148936,
-"lo": 0.22167260713762188,
-"hi": 0.4832934049469702
+"k": 42,
+"n": 99,
+"p": 0.42424242424242425,
+"lo": 0.331509474444057,
+"hi": 0.5226351518550282
 },
-"mean_fraction_ai": 0.19404255319148936
+"mean_fraction_ai": 0.2771717171717172
 },
 {
 "group": "100k+",
-"posts": 18,
-"scanned": 10,
+"posts": 35,
+"scanned": 17,
 "outcomes": {
-"scanned": 10,
-"gated": 3,
-"pending": 1,
+"scanned": 17,
+"gated": 8,
+"unsupported": 8,
 "disabled": 1,
-"unsupported": 2,
 "too_short": 1
 },
 "bands": {
@@ -1989,142 +2146,242 @@
 "ai_assisted": 0,
 "partially_ai": 1,
 "mostly_human": 1,
-"human": 0,
-"fully_human": 8
+"human": 1,
+"fully_human": 14
 },
 "fully_ai": {
 "k": 0,
-"n": 10,
+"n": 17,
 "p": 0.0,
 "lo": 0.0,
-"hi": 0.2775401687666166
+"hi": 0.18432366037156456
 },
 "any_ai": {
-"k": 2,
-"n": 10,
-"p": 0.2,
-"lo": 0.056680947980693314,
-"hi": 0.5098431532792765
+"k": 3,
+"n": 17,
+"p": 0.17647058823529413,
+"lo": 0.0619101371254899,
+"hi": 0.41029929017375777
 },
-"mean_fraction_ai": 0.071
+"mean_fraction_ai": 0.04470588235294118
 },
 {
 "group": "unknown",
-"posts": 204,
-"scanned": 114,
+"posts": 396,
+"scanned": 240,
 "outcomes": {
-"gated": 31,
-"scanned": 114,
-"unsupported": 16,
-"disabled": 30,
-"pending": 4,
-"too_short": 9
+"gated": 63,
+"scanned": 240,
+"unsupported": 23,
+"disabled": 56,
+"too_short": 14
 },
 "bands": {
-"fully_ai": 26,
-"ai_assisted": 6,
-"partially_ai": 8,
-"mostly_human": 9,
-"human": 2,
-"fully_human": 63
+"fully_ai": 56,
+"ai_assisted": 8,
+"partially_ai": 19,
+"mostly_human": 17,
+"human": 5,
+"fully_human": 135
 },
 "fully_ai": {
-"k": 26,
-"n": 114,
-"p": 0.22807017543859648,
-"lo": 0.16065986333040766,
-"hi": 0.3132101452234477
+"k": 56,
+"n": 240,
+"p": 0.23333333333333334,
+"lo": 0.18428086187671958,
+"hi": 0.29078819934991273
 },
 "any_ai": {
-"k": 51,
-"n": 114,
-"p": 0.4473684210526316,
-"lo": 0.3592924168805951,
-"hi": 0.5388759718717641
+"k": 105,
+"n": 240,
+"p": 0.4375,
+"lo": 0.37621065605507115,
+"hi": 0.5007586551699208
 },
-"mean_fraction_ai": 0.3464035087719298
+"mean_fraction_ai": 0.33925
 }
 ],
 "by_category": [
 {
 "group": "unknown",
-"posts": 3529,
-"scanned": 2493,
+"posts": 6782,
+"scanned": 4932,
 "outcomes": {
-"scanned": 2493,
-"disabled": 322,
-"gated": 235,
-"too_short": 208,
-"pending": 91,
-"unsupported": 176,
-"error": 4
+"disabled": 638,
+"scanned": 4932,
+"gated": 460,
+"too_short": 400,
+"unsupported": 344,
+"error": 8
 },
 "bands": {
-"fully_ai": 666,
-"ai_assisted": 145,
-"partially_ai": 245,
-"mostly_human": 143,
-"human": 52,
-"fully_human": 1242
+"fully_ai": 1348,
+"ai_assisted": 301,
+"partially_ai": 444,
+"mostly_human": 282,
+"human": 103,
+"fully_human": 2454
 },
 "fully_ai": {
-"k": 666,
-"n": 2493,
-"p": 0.26714801444043323,
-"lo": 0.2501467775219105,
-"hi": 0.2848657759376282
+"k": 1348,
+"n": 4932,
+"p": 0.2733171127331711,
+"lo": 0.2610591350296179,
+"hi": 0.28592794818634265
 },
 "any_ai": {
-"k": 1251,
-"n": 2493,
-"p": 0.5018050541516246,
-"lo": 0.48219001185981314,
-"hi": 0.5214145419893378
+"k": 2478,
+"n": 4932,
+"p": 0.5024330900243309,
+"lo": 0.4884822844542057,
+"hi": 0.5163801082125282
 },
-"mean_fraction_ai": 0.40800240673886884
+"mean_fraction_ai": 0.4115044606650446
 },
 {
 "group": "U.S. Politics",
-"posts": 25,
-"scanned": 14,
+"posts": 38,
+"scanned": 19,
 "outcomes": {
-"unsupported": 4,
-"scanned": 14,
-"pending": 1,
-"gated": 5,
+"unsupported": 9,
+"gated": 9,
+"scanned": 19,
 "disabled": 1
 },
 "bands": {
 "fully_ai": 0,
 "ai_assisted": 0,
 "partially_ai": 0,
-"mostly_human": 1,
+"mostly_human": 2,
 "human": 0,
-"fully_human": 13
+"fully_human": 17
 },
 "fully_ai": {
 "k": 0,
-"n": 14,
+"n": 19,
 "p": 0.0,
 "lo": 0.0,
-"hi": 0.21531701192718142
+"hi": 0.16818436536845052
 },
 "any_ai": {
+"k": 2,
+"n": 19,
+"p": 0.10526315789473684,
+"lo": 0.029357941395096593,
+"hi": 0.313945504948417
+},
+"mean_fraction_ai": 0.024210526315789474
+},
+{
+"group": "News",
+"posts": 36,
+"scanned": 12,
+"outcomes": {
+"gated": 17,
+"scanned": 12,
+"unsupported": 4,
+"disabled": 3
+},
+"bands": {
+"fully_ai": 0,
+"ai_assisted": 1,
+"partially_ai": 3,
+"mostly_human": 1,
+"human": 1,
+"fully_human": 6
+},
+"fully_ai": {
+"k": 0,
+"n": 12,
+"p": 0.0,
+"lo": 0.0,
+"hi": 0.2425007574992425
+},
+"any_ai": {
+"k": 6,
+"n": 12,
+"p": 0.5,
+"lo": 0.2537781703934222,
+"hi": 0.7462218296065778
+},
+"mean_fraction_ai": 0.26416666666666666
+},
+{
+"group": "Sports",
+"posts": 32,
+"scanned": 14,
+"outcomes": {
+"gated": 15,
+"scanned": 14,
+"unsupported": 1,
+"disabled": 1,
+"too_short": 1
+},
+"bands": {
+"fully_ai": 1,
+"ai_assisted": 0,
+"partially_ai": 1,
+"mostly_human": 2,
+"human": 1,
+"fully_human": 9
+},
+"fully_ai": {
 "k": 1,
 "n": 14,
 "p": 0.07142857142857142,
 "lo": 0.012721886112291636,
 "hi": 0.3146926955395781
 },
-"mean_fraction_ai": 0.022857142857142857
+"any_ai": {
+"k": 5,
+"n": 14,
+"p": 0.35714285714285715,
+"lo": 0.16344490737202735,
+"hi": 0.6123599531785959
+},
+"mean_fraction_ai": 0.16
 },
 {
-"group": "News",
-"posts": 19,
-"scanned": 6,
+"group": "Finance",
+"posts": 28,
+"scanned": 11,
 "outcomes": {
-"gated": 9,
-"scanned": 6,
+"scanned": 11,
+"gated": 14,
+"error": 1,
+"disabled": 2
+},
+"bands": {
+"fully_ai": 2,
+"ai_assisted": 0,
+"partially_ai": 2,
+"mostly_human": 1,
+"human": 1,
+"fully_human": 5
+},
+"fully_ai": {
+"k": 2,
+"n": 11,
+"p": 0.18181818181818182,
+"lo": 0.05136660067100063,
+"hi": 0.4769861375782448
+},
+"any_ai": {
+"k": 6,
+"n": 11,
+"p": 0.5454545454545454,
+"lo": 0.28008775568998817,
+"hi": 0.7872904245601196
+},
+"mean_fraction_ai": 0.3390909090909091
+},
+{
+"group": "History",
+"posts": 23,
+"scanned": 15,
+"outcomes": {
+"scanned": 15,
+"gated": 4,
 "unsupported": 2,
 "disabled": 2
 },
@@ -2132,43 +2389,312 @@
 "fully_ai": 0,
 "ai_assisted": 0,
 "partially_ai": 1,
-"mostly_human": 0,
-"human": 1,
-"fully_human": 4
+"mostly_human": 3,
+"human": 0,
+"fully_human": 11
 },
 "fully_ai": {
 "k": 0,
-"n": 6,
+"n": 15,
 "p": 0.0,
 "lo": 0.0,
-"hi": 0.3903430336530645
+"hi": 0.20388926630434784
+},
+"any_ai": {
+"k": 4,
+"n": 15,
+"p": 0.26666666666666666,
+"lo": 0.1089727610318281,
+"hi": 0.5195088965768675
+},
+"mean_fraction_ai": 0.098
+},
+{
+"group": "Podcasts",
+"posts": 22,
+"scanned": 5,
+"outcomes": {
+"unsupported": 7,
+"scanned": 5,
+"gated": 7,
+"too_short": 3
+},
+"bands": {
+"fully_ai": 1,
+"ai_assisted": 1,
+"partially_ai": 1,
+"mostly_human": 1,
+"human": 0,
+"fully_human": 1
+},
+"fully_ai": {
+"k": 1,
+"n": 5,
+"p": 0.2,
+"lo": 0.03622316096978745,
+"hi": 0.6244717358814613
+},
+"any_ai": {
+"k": 4,
+"n": 5,
+"p": 0.8,
+"lo": 0.3755282641185388,
+"hi": 0.9637768390302125
+},
+"mean_fraction_ai": 0.562
+},
+{
+"group": "World Politics",
+"posts": 20,
+"scanned": 8,
+"outcomes": {
+"scanned": 8,
+"gated": 8,
+"unsupported": 3,
+"disabled": 1
+},
+"bands": {
+"fully_ai": 1,
+"ai_assisted": 0,
+"partially_ai": 1,
+"mostly_human": 0,
+"human": 0,
+"fully_human": 6
+},
+"fully_ai": {
+"k": 1,
+"n": 8,
+"p": 0.125,
+"lo": 0.02241690886329617,
+"hi": 0.4708948057698615
 },
 "any_ai": {
 "k": 2,
-"n": 6,
-"p": 0.3333333333333333,
-"lo": 0.09676933255921683,
-"hi": 0.7000116786584712
+"n": 8,
+"p": 0.25,
+"lo": 0.07147768885802763,
+"hi": 0.5907301208974108
 },
-"mean_fraction_ai": 0.08666666666666667
+"mean_fraction_ai": 0.19874999999999998
 },
 {
-"group": "Sports",
+"group": "Science",
+"posts": 19,
+"scanned": 7,
+"outcomes": {
+"scanned": 7,
+"unsupported": 4,
+"gated": 8
+},
+"bands": {
+"fully_ai": 2,
+"ai_assisted": 2,
+"partially_ai": 0,
+"mostly_human": 0,
+"human": 0,
+"fully_human": 3
+},
+"fully_ai": {
+"k": 2,
+"n": 7,
+"p": 0.2857142857142857,
+"lo": 0.0822171657090155,
+"hi": 0.6410709098517873
+},
+"any_ai": {
+"k": 4,
+"n": 7,
+"p": 0.5714285714285714,
+"lo": 0.2504542304090258,
+"hi": 0.8417830777373732
+},
+"mean_fraction_ai": 0.5528571428571428
+},
+{
+"group": "Culture",
+"posts": 19,
+"scanned": 10,
+"outcomes": {
+"gated": 7,
+"scanned": 10,
+"disabled": 1,
+"too_short": 1
+},
+"bands": {
+"fully_ai": 1,
+"ai_assisted": 0,
+"partially_ai": 0,
+"mostly_human": 0,
+"human": 0,
+"fully_human": 9
+},
+"fully_ai": {
+"k": 1,
+"n": 10,
+"p": 0.1,
+"lo": 0.01787574951572113,
+"hi": 0.4041563854975721
+},
+"any_ai": {
+"k": 1,
+"n": 10,
+"p": 0.1,
+"lo": 0.01787574951572113,
+"hi": 0.4041563854975721
+},
+"mean_fraction_ai": 0.1
+},
+{
+"group": "Faith & Spirituality",
 "posts": 18,
 "scanned": 5,
 "outcomes": {
 "gated": 10,
 "scanned": 5,
-"pending": 1,
-"unsupported": 1,
-"too_short": 1
+"unsupported": 3
+},
+"bands": {
+"fully_ai": 0,
+"ai_assisted": 0,
+"partially_ai": 0,
+"mostly_human": 0,
+"human": 0,
+"fully_human": 5
+},
+"fully_ai": {
+"k": 0,
+"n": 5,
+"p": 0.0,
+"lo": 0.0,
+"hi": 0.43449149475208104
+},
+"any_ai": {
+"k": 0,
+"n": 5,
+"p": 0.0,
+"lo": 0.0,
+"hi": 0.43449149475208104
+},
+"mean_fraction_ai": 0.0
+},
+{
+"group": "Health & Wellness",
+"posts": 18,
+"scanned": 5,
+"outcomes": {
+"gated": 9,
+"too_short": 1,
+"scanned": 5,
+"disabled": 2,
+"unsupported": 1
+},
+"bands": {
+"fully_ai": 1,
+"ai_assisted": 1,
+"partially_ai": 0,
+"mostly_human": 0,
+"human": 0,
+"fully_human": 3
+},
+"fully_ai": {
+"k": 1,
+"n": 5,
+"p": 0.2,
+"lo": 0.03622316096978745,
+"hi": 0.6244717358814613
+},
+"any_ai": {
+"k": 2,
+"n": 5,
+"p": 0.4,
+"lo": 0.1176182311592533,
+"hi": 0.769280067791163
+},
+"mean_fraction_ai": 0.364
+},
+{
+"group": "Climate & Environment",
+"posts": 18,
+"scanned": 8,
+"outcomes": {
+"gated": 8,
+"scanned": 8,
+"unsupported": 2
 },
 "bands": {
 "fully_ai": 0,
 "ai_assisted": 0,
 "partially_ai": 1,
 "mostly_human": 0,
+"human": 0,
+"fully_human": 7
+},
+"fully_ai": {
+"k": 0,
+"n": 8,
+"p": 0.0,
+"lo": 0.0,
+"hi": 0.3244156195108769
+},
+"any_ai": {
+"k": 1,
+"n": 8,
+"p": 0.125,
+"lo": 0.02241690886329617,
+"hi": 0.4708948057698615
+},
+"mean_fraction_ai": 0.09875
+},
+{
+"group": "Education",
+"posts": 17,
+"scanned": 12,
+"outcomes": {
+"unsupported": 1,
+"disabled": 1,
+"scanned": 12,
+"gated": 3
+},
+"bands": {
+"fully_ai": 2,
+"ai_assisted": 0,
+"partially_ai": 2,
+"mostly_human": 2,
 "human": 1,
+"fully_human": 5
+},
+"fully_ai": {
+"k": 2,
+"n": 12,
+"p": 0.16666666666666666,
+"lo": 0.04696414761482223,
+"hi": 0.44803635738467273
+},
+"any_ai": {
+"k": 7,
+"n": 12,
+"p": 0.5833333333333334,
+"lo": 0.3195073356553728,
+"hi": 0.8067425380947535
+},
+"mean_fraction_ai": 0.29083333333333333
+},
+{
+"group": "Philosophy",
+"posts": 15,
+"scanned": 5,
+"outcomes": {
+"disabled": 4,
+"scanned": 5,
+"gated": 4,
+"unsupported": 2
+},
+"bands": {
+"fully_ai": 0,
+"ai_assisted": 0,
+"partially_ai": 1,
+"mostly_human": 1,
+"human": 0,
 "fully_human": 3
 },
 "fully_ai": {
@@ -2185,17 +2711,51 @@
 "lo": 0.1176182311592533,
 "hi": 0.769280067791163
 },
-"mean_fraction_ai": 0.146
+"mean_fraction_ai": 0.20600000000000002
 },
 {
-"group": "Finance",
-"posts": 16,
-"scanned": 6,
+"group": "Food & Drink",
+"posts": 15,
+"scanned": 5,
 "outcomes": {
-"gated": 8,
-"scanned": 6,
-"error": 1,
+"scanned": 5,
+"too_short": 1,
+"gated": 7,
+"unsupported": 1,
 "disabled": 1
+},
+"bands": {
+"fully_ai": 2,
+"ai_assisted": 0,
+"partially_ai": 0,
+"mostly_human": 1,
+"human": 0,
+"fully_human": 2
+},
+"fully_ai": {
+"k": 2,
+"n": 5,
+"p": 0.4,
+"lo": 0.1176182311592533,
+"hi": 0.769280067791163
+},
+"any_ai": {
+"k": 3,
+"n": 5,
+"p": 0.6,
+"lo": 0.23071993220883708,
+"hi": 0.8823817688407467
+},
+"mean_fraction_ai": 0.434
+},
+{
+"group": "Fiction",
+"posts": 15,
+"scanned": 8,
+"outcomes": {
+"too_short": 4,
+"gated": 3,
+"scanned": 8
 },
 "bands": {
 "fully_ai": 1,
@@ -2203,31 +2763,299 @@
 "partially_ai": 1,
 "mostly_human": 0,
 "human": 0,
-"fully_human": 4
+"fully_human": 6
 },
 "fully_ai": {
 "k": 1,
-"n": 6,
-"p": 0.16666666666666666,
-"lo": 0.03005258587173032,
-"hi": 0.563509436563646
+"n": 8,
+"p": 0.125,
+"lo": 0.02241690886329617,
+"hi": 0.4708948057698615
 },
 "any_ai": {
 "k": 2,
-"n": 6,
-"p": 0.3333333333333333,
-"lo": 0.09676933255921683,
-"hi": 0.7000116786584712
+"n": 8,
+"p": 0.25,
+"lo": 0.07147768885802763,
+"hi": 0.5907301208974108
 },
-"mean_fraction_ai": 0.28833333333333333
+"mean_fraction_ai": 0.2025
 },
 {
-"group": "History",
-"posts": 12,
-"scanned": 7,
+"group": "Parenting",
+"posts": 14,
+"scanned": 10,
+"outcomes": {
+"scanned": 10,
+"gated": 2,
+"unsupported": 1,
+"disabled": 1
+},
+"bands": {
+"fully_ai": 2,
+"ai_assisted": 0,
+"partially_ai": 2,
+"mostly_human": 0,
+"human": 0,
+"fully_human": 6
+},
+"fully_ai": {
+"k": 2,
+"n": 10,
+"p": 0.2,
+"lo": 0.056680947980693314,
+"hi": 0.5098431532792765
+},
+"any_ai": {
+"k": 4,
+"n": 10,
+"p": 0.4,
+"lo": 0.16817758120350967,
+"hi": 0.6873304525498135
+},
+"mean_fraction_ai": 0.323
+},
+{
+"group": "Literature",
+"posts": 13,
+"scanned": 6,
+"outcomes": {
+"gated": 5,
+"scanned": 6,
+"disabled": 2
+},
+"bands": {
+"fully_ai": 0,
+"ai_assisted": 0,
+"partially_ai": 1,
+"mostly_human": 1,
+"human": 1,
+"fully_human": 3
+},
+"fully_ai": {
+"k": 0,
+"n": 6,
+"p": 0.0,
+"lo": 0.0,
+"hi": 0.3903430336530645
+},
+"any_ai": {
+"k": 3,
+"n": 6,
+"p": 0.5,
+"lo": 0.18761280689940868,
+"hi": 0.8123871931005913
+},
+"mean_fraction_ai": 0.18999999999999997
+},
+{
+"group": "Humor",
+"posts": 13,
+"scanned": 6,
+"outcomes": {
+"scanned": 6,
+"gated": 2,
+"disabled": 2,
+"unsupported": 2,
+"too_short": 1
+},
+"bands": {
+"fully_ai": 0,
+"ai_assisted": 0,
+"partially_ai": 0,
+"mostly_human": 0,
+"human": 0,
+"fully_human": 6
+},
+"fully_ai": {
+"k": 0,
+"n": 6,
+"p": 0.0,
+"lo": 0.0,
+"hi": 0.3903430336530645
+},
+"any_ai": {
+"k": 0,
+"n": 6,
+"p": 0.0,
+"lo": 0.0,
+"hi": 0.3903430336530645
+},
+"mean_fraction_ai": 0.0
+},
+{
+"group": "Music",
+"posts": 13,
+"scanned": 5,
 "outcomes": {
 "unsupported": 2,
+"scanned": 5,
+"gated": 2,
+"disabled": 4
+},
+"bands": {
+"fully_ai": 2,
+"ai_assisted": 1,
+"partially_ai": 0,
+"mostly_human": 0,
+"human": 0,
+"fully_human": 2
+},
+"fully_ai": {
+"k": 2,
+"n": 5,
+"p": 0.4,
+"lo": 0.1176182311592533,
+"hi": 0.769280067791163
+},
+"any_ai": {
+"k": 3,
+"n": 5,
+"p": 0.6,
+"lo": 0.23071993220883708,
+"hi": 0.8823817688407467
+},
+"mean_fraction_ai": 0.596
+},
+{
+"group": "Business",
+"posts": 12,
+"scanned": 5,
+"outcomes": {
+"gated": 6,
+"scanned": 5,
+"unsupported": 1
+},
+"bands": {
+"fully_ai": 2,
+"ai_assisted": 1,
+"partially_ai": 2,
+"mostly_human": 0,
+"human": 0,
+"fully_human": 0
+},
+"fully_ai": {
+"k": 2,
+"n": 5,
+"p": 0.4,
+"lo": 0.1176182311592533,
+"hi": 0.769280067791163
+},
+"any_ai": {
+"k": 5,
+"n": 5,
+"p": 1.0,
+"lo": 0.5655085052479191,
+"hi": 1.0
+},
+"mean_fraction_ai": 0.8300000000000001
+},
+{
+"group": "Health Politics",
+"posts": 12,
+"scanned": 9,
+"outcomes": {
+"scanned": 9,
+"unsupported": 2,
+"gated": 1
+},
+"bands": {
+"fully_ai": 0,
+"ai_assisted": 2,
+"partially_ai": 1,
+"mostly_human": 2,
+"human": 2,
+"fully_human": 2
+},
+"fully_ai": {
+"k": 0,
+"n": 9,
+"p": 0.0,
+"lo": 0.0,
+"hi": 0.2991527535509594
+},
+"any_ai": {
+"k": 7,
+"n": 9,
+"p": 0.7777777777777778,
+"lo": 0.4525833436728054,
+"hi": 0.9367762376877727
+},
+"mean_fraction_ai": 0.3422222222222222
+},
+{
+"group": "International",
+"posts": 11,
+"scanned": 8,
+"outcomes": {
+"gated": 3,
+"scanned": 8
+},
+"bands": {
+"fully_ai": 0,
+"ai_assisted": 2,
+"partially_ai": 2,
+"mostly_human": 2,
+"human": 0,
+"fully_human": 2
+},
+"fully_ai": {
+"k": 0,
+"n": 8,
+"p": 0.0,
+"lo": 0.0,
+"hi": 0.3244156195108769
+},
+"any_ai": {
+"k": 6,
+"n": 8,
+"p": 0.75,
+"lo": 0.40926987910258916,
+"hi": 0.9285223111419724
+},
+"mean_fraction_ai": 0.43125
+},
+{
+"group": "Technology",
+"posts": 11,
+"scanned": 4,
+"outcomes": {
+"gated": 2,
+"scanned": 4,
+"disabled": 4,
+"unsupported": 1
+},
+"bands": {
+"fully_ai": 2,
+"ai_assisted": 0,
+"partially_ai": 0,
+"mostly_human": 0,
+"human": 0,
+"fully_human": 2
+},
+"fully_ai": {
+"k": 2,
+"n": 4,
+"p": 0.5,
+"lo": 0.15003570882017148,
+"hi": 0.8499642911798285
+},
+"any_ai": {
+"k": 2,
+"n": 4,
+"p": 0.5,
+"lo": 0.15003570882017148,
+"hi": 0.8499642911798285
+},
+"mean_fraction_ai": 0.5025
+},
+{
+"group": "Art & Illustration",
+"posts": 11,
 "scanned": 7,
+"outcomes": {
+"scanned": 7,
+"too_short": 1,
 "gated": 2,
 "disabled": 1
 },
@@ -2235,9 +3063,9 @@
 "fully_ai": 0,
 "ai_assisted": 0,
 "partially_ai": 0,
-"mostly_human": 2,
+"mostly_human": 0,
 "human": 0,
-"fully_human": 5
+"fully_human": 7
 },
 "fully_ai": {
 "k": 0,
@@ -2247,64 +3075,28 @@
 "hi": 0.35433884297520657
 },
 "any_ai": {
-"k": 2,
+"k": 0,
 "n": 7,
-"p": 0.2857142857142857,
-"lo": 0.0822171657090155,
-"hi": 0.6410709098517873
+"p": 0.0,
+"lo": 0.0,
+"hi": 0.35433884297520657
 },
-"mean_fraction_ai": 0.07285714285714286
-},
-{
-"group": "Podcasts",
-"posts": 12,
-"scanned": 3,
-"outcomes": {
-"scanned": 3,
-"unsupported": 5,
-"gated": 3,
-"too_short": 1
-},
-"bands": {
-"fully_ai": 1,
-"ai_assisted": 0,
-"partially_ai": 0,
-"mostly_human": 1,
-"human": 0,
-"fully_human": 1
-},
-"fully_ai": {
-"k": 1,
-"n": 3,
-"p": 0.3333333333333333,
-"lo": 0.0614903152761605,
-"hi": 0.7923450448735121
-},
-"any_ai": {
-"k": 2,
-"n": 3,
-"p": 0.6666666666666666,
-"lo": 0.2076549551264879,
-"hi": 0.9385096847238394
-},
-"mean_fraction_ai": 0.3333333333333333
+"mean_fraction_ai": 0.0
 },
 {
-"group": "Health & Wellness",
-"posts": 11,
+"group": "Design",
+"posts": 10,
 "scanned": 2,
 "outcomes": {
 "gated": 6,
-"too_short": 1,
-"scanned": 2,
-"disabled": 1,
-"pending": 1
+"too_short": 2,
+"scanned": 2
 },
 "bands": {
 "fully_ai": 0,
-"ai_assisted": 1,
+"ai_assisted": 0,
 "partially_ai": 0,
-"mostly_human": 0,
+"mostly_human": 1,
 "human": 0,
 "fully_human": 1
 },
@@ -2322,193 +3114,24 @@
 "lo": 0.09452865480086614,
 "hi": 0.9054713451991339
 },
-"mean_fraction_ai": 0.41
+"mean_fraction_ai": 0.095
 },
 {
-"group": "Culture",
-"posts": 11,
-"scanned": 4,
-"outcomes": {
-"gated": 5,
-"disabled": 1,
-"scanned": 4,
-"too_short": 1
-},
-"bands": {
-"fully_ai": 1,
-"ai_assisted": 0,
-"partially_ai": 0,
-"mostly_human": 0,
-"human": 0,
-"fully_human": 3
-},
-"fully_ai": {
-"k": 1,
-"n": 4,
-"p": 0.25,
-"lo": 0.045586062644636216,
-"hi": 0.6993639475573634
-},
-"any_ai": {
-"k": 1,
-"n": 4,
-"p": 0.25,
-"lo": 0.045586062644636216,
-"hi": 0.6993639475573634
-},
-"mean_fraction_ai": 0.25
-},
-{
-"group": "Music",
+"group": "Crypto",
 "posts": 10,
-"scanned": 4,
+"scanned": 5,
 "outcomes": {
+"scanned": 5,
 "unsupported": 2,
-"scanned": 4,
-"disabled": 3,
-"gated": 1
-},
-"bands": {
-"fully_ai": 1,
-"ai_assisted": 1,
-"partially_ai": 0,
-"mostly_human": 0,
-"human": 0,
-"fully_human": 2
-},
-"fully_ai": {
-"k": 1,
-"n": 4,
-"p": 0.25,
-"lo": 0.045586062644636216,
-"hi": 0.6993639475573634
-},
-"any_ai": {
-"k": 2,
-"n": 4,
-"p": 0.5,
-"lo": 0.15003570882017148,
-"hi": 0.8499642911798285
-},
-"mean_fraction_ai": 0.495
-},
-{
-"group": "Philosophy",
-"posts": 9,
-"scanned": 1,
-"outcomes": {
-"disabled": 4,
-"gated": 4,
-"scanned": 1
+"gated": 3
 },
 "bands": {
 "fully_ai": 0,
-"ai_assisted": 0,
+"ai_assisted": 1,
 "partially_ai": 1,
 "mostly_human": 0,
-"human": 0,
-"fully_human": 0
-},
-"fully_ai": {
-"k": 0,
-"n": 1,
-"p": 0.0,
-"lo": 0.0,
-"hi": 0.7934567085261071
-},
-"any_ai": {
-"k": 1,
-"n": 1,
-"p": 1.0,
-"lo": 0.20654329147389294,
-"hi": 1.0
-},
-"mean_fraction_ai": 0.81
-},
-{
-"group": "Education",
-"posts": 9,
-"scanned": 6,
-"outcomes": {
-"disabled": 1,
-"scanned": 6,
-"pending": 1,
-"gated": 1
-},
-"bands": {
-"fully_ai": 1,
-"ai_assisted": 0,
-"partially_ai": 1,
-"mostly_human": 1,
 "human": 0,
 "fully_human": 3
-},
-"fully_ai": {
-"k": 1,
-"n": 6,
-"p": 0.16666666666666666,
-"lo": 0.03005258587173032,
-"hi": 0.563509436563646
-},
-"any_ai": {
-"k": 3,
-"n": 6,
-"p": 0.5,
-"lo": 0.18761280689940868,
-"hi": 0.8123871931005913
-},
-"mean_fraction_ai": 0.18500000000000003
-},
-{
-"group": "Fiction",
-"posts": 9,
-"scanned": 4,
-"outcomes": {
-"gated": 2,
-"scanned": 4,
-"too_short": 2,
-"pending": 1
-},
-"bands": {
-"fully_ai": 0,
-"ai_assisted": 0,
-"partially_ai": 0,
-"mostly_human": 0,
-"human": 0,
-"fully_human": 4
-},
-"fully_ai": {
-"k": 0,
-"n": 4,
-"p": 0.0,
-"lo": 0.0,
-"hi": 0.48990002040399916
-},
-"any_ai": {
-"k": 0,
-"n": 4,
-"p": 0.0,
-"lo": 0.0,
-"hi": 0.48990002040399916
-},
-"mean_fraction_ai": 0.0
-},
-{
-"group": "Literature",
-"posts": 9,
-"scanned": 5,
-"outcomes": {
-"scanned": 5,
-"gated": 2,
-"disabled": 2
-},
-"bands": {
-"fully_ai": 0,
-"ai_assisted": 0,
-"partially_ai": 1,
-"mostly_human": 1,
-"human": 1,
-"fully_human": 2
 },
 "fully_ai": {
 "k": 0,
@@ -2518,219 +3141,53 @@
 "hi": 0.43449149475208104
 },
 "any_ai": {
-"k": 3,
+"k": 2,
 "n": 5,
-"p": 0.6,
-"lo": 0.23071993220883708,
-"hi": 0.8823817688407467
+"p": 0.4,
+"lo": 0.1176182311592533,
+"hi": 0.769280067791163
 },
-"mean_fraction_ai": 0.22799999999999998
+"mean_fraction_ai": 0.31399999999999995
 },
 {
-"group": "Food & Drink",
-"posts": 8,
-"scanned": 4,
+"group": "Film & TV",
+"posts": 9,
+"scanned": 6,
 "outcomes": {
-"scanned": 4,
+"scanned": 6,
 "too_short": 1,
-"gated": 3
-},
-"bands": {
-"fully_ai": 2,
-"ai_assisted": 0,
-"partially_ai": 0,
-"mostly_human": 1,
-"human": 0,
-"fully_human": 1
-},
-"fully_ai": {
-"k": 2,
-"n": 4,
-"p": 0.5,
-"lo": 0.15003570882017148,
-"hi": 0.8499642911798285
-},
-"any_ai": {
-"k": 3,
-"n": 4,
-"p": 0.75,
-"lo": 0.3006360524426366,
-"hi": 0.9544139373553637
-},
-"mean_fraction_ai": 0.5425
-},
-{
-"group": "Parenting",
-"posts": 8,
-"scanned": 4,
-"outcomes": {
-"gated": 2,
-"scanned": 4,
-"pending": 1,
-"disabled": 1
-},
-"bands": {
-"fully_ai": 2,
-"ai_assisted": 0,
-"partially_ai": 0,
-"mostly_human": 0,
-"human": 0,
-"fully_human": 2
-},
-"fully_ai": {
-"k": 2,
-"n": 4,
-"p": 0.5,
-"lo": 0.15003570882017148,
-"hi": 0.8499642911798285
-},
-"any_ai": {
-"k": 2,
-"n": 4,
-"p": 0.5,
-"lo": 0.15003570882017148,
-"hi": 0.8499642911798285
-},
-"mean_fraction_ai": 0.5
-},
-{
-"group": "Climate & Environment",
-"posts": 8,
-"scanned": 3,
-"outcomes": {
-"gated": 4,
-"unsupported": 1,
-"scanned": 3
-},
-"bands": {
-"fully_ai": 0,
-"ai_assisted": 0,
-"partially_ai": 0,
-"mostly_human": 0,
-"human": 0,
-"fully_human": 3
-},
-"fully_ai": {
-"k": 0,
-"n": 3,
-"p": 0.0,
-"lo": 0.0,
-"hi": 0.5615060804490177
-},
-"any_ai": {
-"k": 0,
-"n": 3,
-"p": 0.0,
-"lo": 0.0,
-"hi": 0.5615060804490177
-},
-"mean_fraction_ai": 0.0
-},
-{
-"group": "Technology",
-"posts": 7,
-"scanned": 2,
-"outcomes": {
-"gated": 2,
-"scanned": 2,
-"disabled": 2,
-"pending": 1
-},
-"bands": {
-"fully_ai": 1,
-"ai_assisted": 0,
-"partially_ai": 0,
-"mostly_human": 0,
-"human": 0,
-"fully_human": 1
-},
-"fully_ai": {
-"k": 1,
-"n": 2,
-"p": 0.5,
-"lo": 0.09452865480086614,
-"hi": 0.9054713451991339
-},
-"any_ai": {
-"k": 1,
-"n": 2,
-"p": 0.5,
-"lo": 0.09452865480086614,
-"hi": 0.9054713451991339
-},
-"mean_fraction_ai": 0.505
-},
-{
-"group": "Design",
-"posts": 7,
-"scanned": 0,
-"outcomes": {
-"gated": 6,
-"too_short": 1
-},
-"bands": {
-"fully_ai": 0,
-"ai_assisted": 0,
-"partially_ai": 0,
-"mostly_human": 0,
-"human": 0,
-"fully_human": 0
-},
-"fully_ai": {
-"k": 0,
-"n": 0,
-"p": null,
-"lo": 0.0,
-"hi": 0.0
-},
-"any_ai": {
-"k": 0,
-"n": 0,
-"p": null,
-"lo": 0.0,
-"hi": 0.0
-},
-"mean_fraction_ai": null
-},
-{
-"group": "Business",
-"posts": 7,
-"scanned": 2,
-"outcomes": {
-"gated": 4,
-"unsupported": 1,
-"scanned": 2
+"gated": 2
 },
 "bands": {
 "fully_ai": 0,
 "ai_assisted": 1,
 "partially_ai": 1,
-"mostly_human": 0,
+"mostly_human": 1,
 "human": 0,
-"fully_human": 0
+"fully_human": 3
 },
 "fully_ai": {
 "k": 0,
-"n": 2,
+"n": 6,
 "p": 0.0,
 "lo": 0.0,
-"hi": 0.6576280471103807
+"hi": 0.3903430336530645
 },
 "any_ai": {
-"k": 2,
-"n": 2,
-"p": 1.0,
-"lo": 0.34237195288961925,
-"hi": 1.0
+"k": 3,
+"n": 6,
+"p": 0.5,
+"lo": 0.18761280689940868,
+"hi": 0.8123871931005913
 },
-"mean_fraction_ai": 0.65
+"mean_fraction_ai": 0.27666666666666667
 },
 {
 "group": "Travel",
-"posts": 7,
+"posts": 8,
 "scanned": 5,
 "outcomes": {
-"gated": 1,
+"gated": 2,
 "scanned": 5,
 "disabled": 1
 },
@@ -2759,13 +3216,2841 @@
 "mean_fraction_ai": 0.068
 },
 {
-"group": "Art & Illustration",
+"group": "Home & Garden",
 "posts": 7,
+"scanned": 2,
+"outcomes": {
+"disabled": 2,
+"gated": 2,
+"scanned": 2,
+"too_short": 1
+},
+"bands": {
+"fully_ai": 0,
+"ai_assisted": 0,
+"partially_ai": 0,
+"mostly_human": 1,
+"human": 0,
+"fully_human": 1
+},
+"fully_ai": {
+"k": 0,
+"n": 2,
+"p": 0.0,
+"lo": 0.0,
+"hi": 0.6576280471103807
+},
+"any_ai": {
+"k": 1,
+"n": 2,
+"p": 0.5,
+"lo": 0.09452865480086614,
+"hi": 0.9054713451991339
+},
+"mean_fraction_ai": 0.22
+},
+{
+"group": "Fashion & Beauty",
+"posts": 7,
+"scanned": 4,
+"outcomes": {
+"scanned": 4,
+"gated": 2,
+"disabled": 1
+},
+"bands": {
+"fully_ai": 0,
+"ai_assisted": 0,
+"partially_ai": 1,
+"mostly_human": 0,
+"human": 0,
+"fully_human": 3
+},
+"fully_ai": {
+"k": 0,
+"n": 4,
+"p": 0.0,
+"lo": 0.0,
+"hi": 0.48990002040399916
+},
+"any_ai": {
+"k": 1,
+"n": 4,
+"p": 0.25,
+"lo": 0.045586062644636216,
+"hi": 0.6993639475573634
+},
+"mean_fraction_ai": 0.165
+},
+{
+"group": "Games",
+"posts": 5,
+"scanned": 4,
+"outcomes": {
+"scanned": 4,
+"gated": 1
+},
+"bands": {
+"fully_ai": 0,
+"ai_assisted": 0,
+"partially_ai": 0,
+"mostly_human": 2,
+"human": 0,
+"fully_human": 2
+},
+"fully_ai": {
+"k": 0,
+"n": 4,
+"p": 0.0,
+"lo": 0.0,
+"hi": 0.48990002040399916
+},
+"any_ai": {
+"k": 2,
+"n": 4,
+"p": 0.5,
+"lo": 0.15003570882017148,
+"hi": 0.8499642911798285
+},
+"mean_fraction_ai": 0.0825
+}
+],
+"by_category_llm": [
+{
+"group": "Culture",
+"posts": 1396,
+"scanned": 1098,
+"outcomes": {
+"scanned": 1098,
+"disabled": 158,
+"too_short": 66,
+"gated": 50,
+"unsupported": 22,
+"error": 2
+},
+"bands": {
+"fully_ai": 158,
+"ai_assisted": 41,
+"partially_ai": 80,
+"mostly_human": 64,
+"human": 26,
+"fully_human": 729
+},
+"fully_ai": {
+"k": 158,
+"n": 1098,
+"p": 0.14389799635701275,
+"lo": 0.12437777740260342,
+"hi": 0.16590133349682173
+},
+"any_ai": {
+"k": 369,
+"n": 1098,
+"p": 0.3360655737704918,
+"lo": 0.30873982957941515,
+"hi": 0.3645344414228777
+},
+"mean_fraction_ai": 0.24605646630236797
+},
+{
+"group": "Faith & Spirituality",
+"posts": 673,
+"scanned": 469,
+"outcomes": {
+"disabled": 60,
+"gated": 57,
+"scanned": 469,
+"unsupported": 53,
+"too_short": 32,
+"error": 2
+},
+"bands": {
+"fully_ai": 102,
+"ai_assisted": 26,
+"partially_ai": 43,
+"mostly_human": 37,
+"human": 12,
+"fully_human": 249
+},
+"fully_ai": {
+"k": 102,
+"n": 469,
+"p": 0.21748400852878466,
+"lo": 0.18252432857776962,
+"hi": 0.2570342889381174
+},
+"any_ai": {
+"k": 220,
+"n": 469,
+"p": 0.4690831556503198,
+"lo": 0.4243518823357659,
+"hi": 0.5143167965621993
+},
+"mean_fraction_ai": 0.35492537313432837
+},
+{
+"group": "Business",
+"posts": 553,
+"scanned": 414,
+"outcomes": {
+"scanned": 414,
+"gated": 36,
+"unsupported": 25,
+"too_short": 17,
+"disabled": 61
+},
+"bands": {
+"fully_ai": 228,
+"ai_assisted": 39,
+"partially_ai": 42,
+"mostly_human": 27,
+"human": 6,
+"fully_human": 72
+},
+"fully_ai": {
+"k": 228,
+"n": 414,
+"p": 0.5507246376811594,
+"lo": 0.5025608970839529,
+"hi": 0.5979556623012304
+},
+"any_ai": {
+"k": 342,
+"n": 414,
+"p": 0.8260869565217391,
+"lo": 0.7866217918312479,
+"hi": 0.8595560899306447
+},
+"mean_fraction_ai": 0.7382367149758454
+},
+{
+"group": "Health & Wellness",
+"posts": 500,
+"scanned": 344,
+"outcomes": {
+"disabled": 62,
+"scanned": 344,
+"gated": 53,
+"unsupported": 27,
+"too_short": 14
+},
+"bands": {
+"fully_ai": 119,
+"ai_assisted": 28,
+"partially_ai": 42,
+"mostly_human": 24,
+"human": 10,
+"fully_human": 121
+},
+"fully_ai": {
+"k": 119,
+"n": 344,
+"p": 0.34593023255813954,
+"lo": 0.2976141712327208,
+"hi": 0.3976494200111098
+},
+"any_ai": {
+"k": 223,
+"n": 344,
+"p": 0.6482558139534884,
+"lo": 0.5964092917191092,
+"hi": 0.6968276299141861
+},
+"mean_fraction_ai": 0.5312790697674419
+},
+{
+"group": "Literature",
+"posts": 479,
+"scanned": 321,
+"outcomes": {
+"scanned": 321,
+"gated": 27,
+"too_short": 79,
+"disabled": 38,
+"unsupported": 14
+},
+"bands": {
+"fully_ai": 34,
+"ai_assisted": 3,
+"partially_ai": 12,
+"mostly_human": 13,
+"human": 3,
+"fully_human": 256
+},
+"fully_ai": {
+"k": 34,
+"n": 321,
+"p": 0.1059190031152648,
+"lo": 0.07679111317495843,
+"hi": 0.1443677531771344
+},
+"any_ai": {
+"k": 65,
+"n": 321,
+"p": 0.20249221183800623,
+"lo": 0.1621681080395676,
+"hi": 0.2498530124080598
+},
+"mean_fraction_ai": 0.14922118380062305
+},
+{
+"group": "Technology",
+"posts": 393,
+"scanned": 301,
+"outcomes": {
+"scanned": 301,
+"gated": 30,
+"too_short": 7,
+"disabled": 41,
+"unsupported": 14
+},
+"bands": {
+"fully_ai": 153,
+"ai_assisted": 34,
+"partially_ai": 42,
+"mostly_human": 20,
+"human": 2,
+"fully_human": 50
+},
+"fully_ai": {
+"k": 153,
+"n": 301,
+"p": 0.5083056478405316,
+"lo": 0.45207941353798,
+"hi": 0.5643225473492479
+},
+"any_ai": {
+"k": 251,
+"n": 301,
+"p": 0.8338870431893688,
+"lo": 0.7876875114296459,
+"hi": 0.8716713162369193
+},
+"mean_fraction_ai": 0.7435215946843854
+},
+{
+"group": "Finance",
+"posts": 359,
+"scanned": 199,
+"outcomes": {
+"scanned": 199,
+"gated": 89,
+"too_short": 19,
+"disabled": 36,
+"unsupported": 15,
+"error": 1
+},
+"bands": {
+"fully_ai": 86,
+"ai_assisted": 19,
+"partially_ai": 28,
+"mostly_human": 14,
+"human": 4,
+"fully_human": 48
+},
+"fully_ai": {
+"k": 86,
+"n": 199,
+"p": 0.4321608040201005,
+"lo": 0.365260417093433,
+"hi": 0.5016307925992534
+},
+"any_ai": {
+"k": 151,
+"n": 199,
+"p": 0.7587939698492462,
+"lo": 0.6948136735168311,
+"hi": 0.8129717117295878
+},
+"mean_fraction_ai": 0.6455276381909548
+},
+{
+"group": "Fiction",
+"posts": 327,
+"scanned": 241,
+"outcomes": {
+"scanned": 241,
+"gated": 23,
+"disabled": 33,
+"too_short": 18,
+"unsupported": 12
+},
+"bands": {
+"fully_ai": 44,
+"ai_assisted": 8,
+"partially_ai": 13,
+"mostly_human": 9,
+"human": 1,
+"fully_human": 166
+},
+"fully_ai": {
+"k": 44,
+"n": 241,
+"p": 0.1825726141078838,
+"lo": 0.13890743768210706,
+"hi": 0.2361987534226725
+},
+"any_ai": {
+"k": 75,
+"n": 241,
+"p": 0.3112033195020747,
+"lo": 0.2560962242762891,
+"hi": 0.3722349089951811
+},
+"mean_fraction_ai": 0.25813278008298757
+},
+{
+"group": "U.S. Politics",
+"posts": 295,
+"scanned": 192,
+"outcomes": {
+"scanned": 192,
+"too_short": 24,
+"unsupported": 33,
+"gated": 33,
+"error": 1,
+"disabled": 12
+},
+"bands": {
+"fully_ai": 24,
+"ai_assisted": 13,
+"partially_ai": 19,
+"mostly_human": 13,
+"human": 11,
+"fully_human": 112
+},
+"fully_ai": {
+"k": 24,
+"n": 192,
+"p": 0.125,
+"lo": 0.08545611724349239,
+"hi": 0.17925577236525264
+},
+"any_ai": {
+"k": 80,
+"n": 192,
+"p": 0.4166666666666667,
+"lo": 0.349233136656546,
+"hi": 0.4873695054787306
+},
+"mean_fraction_ai": 0.28197916666666667
+},
+{
+"group": "Sports",
+"posts": 231,
+"scanned": 153,
+"outcomes": {
+"scanned": 153,
+"gated": 35,
+"unsupported": 14,
+"too_short": 10,
+"disabled": 18,
+"error": 1
+},
+"bands": {
+"fully_ai": 21,
+"ai_assisted": 5,
+"partially_ai": 12,
+"mostly_human": 13,
+"human": 3,
+"fully_human": 99
+},
+"fully_ai": {
+"k": 21,
+"n": 153,
+"p": 0.13725490196078433,
+"lo": 0.09155625124127831,
+"hi": 0.200723348048706
+},
+"any_ai": {
+"k": 54,
+"n": 153,
+"p": 0.35294117647058826,
+"lo": 0.28166562216892366,
+"hi": 0.43142070186755654
+},
+"mean_fraction_ai": 0.2419607843137255
+},
+{
+"group": "World Politics",
+"posts": 171,
+"scanned": 116,
+"outcomes": {
+"disabled": 19,
+"scanned": 116,
+"gated": 21,
+"unsupported": 9,
+"too_short": 6
+},
+"bands": {
+"fully_ai": 31,
+"ai_assisted": 7,
+"partially_ai": 20,
+"mostly_human": 7,
+"human": 3,
+"fully_human": 48
+},
+"fully_ai": {
+"k": 31,
+"n": 116,
+"p": 0.2672413793103448,
+"lo": 0.19512298408590828,
+"hi": 0.3542822307977381
+},
+"any_ai": {
+"k": 68,
+"n": 116,
+"p": 0.5862068965517241,
+"lo": 0.4952203383358904,
+"hi": 0.6716666191146108
+},
+"mean_fraction_ai": 0.4642241379310345
+},
+{
+"group": "Philosophy",
+"posts": 153,
+"scanned": 123,
+"outcomes": {
+"scanned": 123,
+"gated": 7,
+"unsupported": 4,
+"too_short": 9,
+"disabled": 10
+},
+"bands": {
+"fully_ai": 42,
+"ai_assisted": 8,
+"partially_ai": 3,
+"mostly_human": 5,
+"human": 2,
+"fully_human": 63
+},
+"fully_ai": {
+"k": 42,
+"n": 123,
+"p": 0.34146341463414637,
+"lo": 0.26360005517078905,
+"hi": 0.4289298403839817
+},
+"any_ai": {
+"k": 60,
+"n": 123,
+"p": 0.4878048780487805,
+"lo": 0.4011841090135402,
+"hi": 0.5751643444906729
+},
+"mean_fraction_ai": 0.4330081300813008
+},
+{
+"group": "Podcasts",
+"posts": 145,
+"scanned": 23,
+"outcomes": {
+"scanned": 23,
+"unsupported": 95,
+"gated": 21,
+"too_short": 5,
+"disabled": 1
+},
+"bands": {
+"fully_ai": 7,
+"ai_assisted": 0,
+"partially_ai": 4,
+"mostly_human": 1,
+"human": 0,
+"fully_human": 11
+},
+"fully_ai": {
+"k": 7,
+"n": 23,
+"p": 0.30434782608695654,
+"lo": 0.15603828020972454,
+"hi": 0.5086612906057261
+},
+"any_ai": {
+"k": 12,
+"n": 23,
+"p": 0.5217391304347826,
+"lo": 0.3296242986421849,
+"hi": 0.7076313046005427
+},
+"mean_fraction_ai": 0.46347826086956523
+},
+{
+"group": "International",
+"posts": 136,
+"scanned": 94,
+"outcomes": {
+"gated": 15,
+"scanned": 94,
+"unsupported": 4,
+"too_short": 5,
+"disabled": 18
+},
+"bands": {
+"fully_ai": 28,
+"ai_assisted": 10,
+"partially_ai": 8,
+"mostly_human": 5,
+"human": 4,
+"fully_human": 39
+},
+"fully_ai": {
+"k": 28,
+"n": 94,
+"p": 0.2978723404255319,
+"lo": 0.21484309822217876,
+"hi": 0.3967740462235376
+},
+"any_ai": {
+"k": 55,
+"n": 94,
+"p": 0.5851063829787234,
+"lo": 0.48407836075523214,
+"hi": 0.6794512626360452
+},
+"mean_fraction_ai": 0.4678723404255319
+},
+{
+"group": "News",
+"posts": 130,
+"scanned": 87,
+"outcomes": {
+"gated": 20,
+"scanned": 87,
+"too_short": 13,
+"unsupported": 3,
+"disabled": 7
+},
+"bands": {
+"fully_ai": 24,
+"ai_assisted": 8,
+"partially_ai": 15,
+"mostly_human": 5,
+"human": 1,
+"fully_human": 34
+},
+"fully_ai": {
+"k": 24,
+"n": 87,
+"p": 0.27586206896551724,
+"lo": 0.19294158124476965,
+"hi": 0.37773969253288286
+},
+"any_ai": {
+"k": 53,
+"n": 87,
+"p": 0.6091954022988506,
+"lo": 0.5041319615871446,
+"hi": 0.7050233152904094
+},
+"mean_fraction_ai": 0.4555172413793104
+},
+{
+"group": "Food & Drink",
+"posts": 129,
+"scanned": 79,
+"outcomes": {
+"scanned": 79,
+"gated": 29,
+"too_short": 11,
+"disabled": 7,
+"unsupported": 3
+},
+"bands": {
+"fully_ai": 24,
+"ai_assisted": 3,
+"partially_ai": 8,
+"mostly_human": 7,
+"human": 2,
+"fully_human": 35
+},
+"fully_ai": {
+"k": 24,
+"n": 79,
+"p": 0.3037974683544304,
+"lo": 0.2134431893931135,
+"hi": 0.41234868328921037
+},
+"any_ai": {
+"k": 44,
+"n": 79,
+"p": 0.5569620253164557,
+"lo": 0.4473171607311567,
+"hi": 0.661323908490104
+},
+"mean_fraction_ai": 0.4258227848101266
+},
+{
+"group": "Music",
+"posts": 125,
+"scanned": 95,
+"outcomes": {
+"gated": 4,
+"scanned": 95,
+"unsupported": 8,
+"too_short": 8,
+"disabled": 10
+},
+"bands": {
+"fully_ai": 13,
+"ai_assisted": 6,
+"partially_ai": 4,
+"mostly_human": 2,
+"human": 1,
+"fully_human": 69
+},
+"fully_ai": {
+"k": 13,
+"n": 95,
+"p": 0.1368421052631579,
+"lo": 0.08174716099796558,
+"hi": 0.2201662034153989
+},
+"any_ai": {
+"k": 26,
+"n": 95,
+"p": 0.2736842105263158,
+"lo": 0.19414427878715157,
+"hi": 0.370816223673351
+},
+"mean_fraction_ai": 0.22757894736842108
+},
+{
+"group": "Education",
+"posts": 123,
+"scanned": 102,
+"outcomes": {
+"scanned": 102,
+"unsupported": 5,
+"gated": 5,
+"disabled": 8,
+"too_short": 3
+},
+"bands": {
+"fully_ai": 38,
+"ai_assisted": 7,
+"partially_ai": 9,
+"mostly_human": 4,
+"human": 5,
+"fully_human": 39
+},
+"fully_ai": {
+"k": 38,
+"n": 102,
+"p": 0.37254901960784315,
+"lo": 0.28494828732820177,
+"hi": 0.4694016091208316
+},
+"any_ai": {
+"k": 63,
+"n": 102,
+"p": 0.6176470588235294,
+"lo": 0.5206957577551434,
+"hi": 0.7060581839842106
+},
+"mean_fraction_ai": 0.5098039215686274
+},
+{
+"group": "Travel",
+"posts": 123,
+"scanned": 102,
+"outcomes": {
+"scanned": 102,
+"disabled": 6,
+"gated": 3,
+"too_short": 9,
+"unsupported": 2,
+"error": 1
+},
+"bands": {
+"fully_ai": 25,
+"ai_assisted": 10,
+"partially_ai": 8,
+"mostly_human": 8,
+"human": 3,
+"fully_human": 48
+},
+"fully_ai": {
+"k": 25,
+"n": 102,
+"p": 0.24509803921568626,
+"lo": 0.17188040381978262,
+"hi": 0.3368193890782839
+},
+"any_ai": {
+"k": 54,
+"n": 102,
+"p": 0.5294117647058824,
+"lo": 0.43324598406044224,
+"hi": 0.6234425013743962
+},
+"mean_fraction_ai": 0.4202941176470588
+},
+{
+"group": "Home & Garden",
+"posts": 111,
+"scanned": 79,
+"outcomes": {
+"disabled": 14,
+"gated": 7,
+"scanned": 79,
+"too_short": 10,
+"unsupported": 1
+},
+"bands": {
+"fully_ai": 42,
+"ai_assisted": 5,
+"partially_ai": 5,
+"mostly_human": 5,
+"human": 0,
+"fully_human": 22
+},
+"fully_ai": {
+"k": 42,
+"n": 79,
+"p": 0.5316455696202531,
+"lo": 0.42271215907094595,
+"hi": 0.6376439904964211
+},
+"any_ai": {
+"k": 57,
+"n": 79,
+"p": 0.7215189873417721,
+"lo": 0.6141734225170346,
+"hi": 0.8083196244545352
+},
+"mean_fraction_ai": 0.6554430379746835
+},
+{
+"group": "Fashion & Beauty",
+"posts": 104,
+"scanned": 79,
+"outcomes": {
+"gated": 10,
+"scanned": 79,
+"disabled": 11,
+"too_short": 4
+},
+"bands": {
+"fully_ai": 28,
+"ai_assisted": 5,
+"partially_ai": 4,
+"mostly_human": 4,
+"human": 1,
+"fully_human": 37
+},
+"fully_ai": {
+"k": 28,
+"n": 79,
+"p": 0.35443037974683544,
+"lo": 0.2579524012236301,
+"hi": 0.4644093107664811
+},
+"any_ai": {
+"k": 42,
+"n": 79,
+"p": 0.5316455696202531,
+"lo": 0.42271215907094595,
+"hi": 0.6376439904964211
+},
+"mean_fraction_ai": 0.4662025316455696
+},
+{
+"group": "Art & Illustration",
+"posts": 91,
+"scanned": 58,
+"outcomes": {
+"scanned": 58,
+"too_short": 17,
+"gated": 6,
+"disabled": 8,
+"unsupported": 2
+},
+"bands": {
+"fully_ai": 6,
+"ai_assisted": 2,
+"partially_ai": 3,
+"mostly_human": 2,
+"human": 1,
+"fully_human": 44
+},
+"fully_ai": {
+"k": 6,
+"n": 58,
+"p": 0.10344827586206896,
+"lo": 0.04828075015859154,
+"hi": 0.20788338531008968
+},
+"any_ai": {
+"k": 14,
+"n": 58,
+"p": 0.2413793103448276,
+"lo": 0.14958739726966278,
+"hi": 0.3653022562968685
+},
+"mean_fraction_ai": 0.18172413793103448
+},
+{
+"group": "Film & TV",
+"posts": 90,
+"scanned": 61,
+"outcomes": {
+"scanned": 61,
+"too_short": 8,
+"disabled": 7,
+"gated": 6,
+"unsupported": 8
+},
+"bands": {
+"fully_ai": 5,
+"ai_assisted": 4,
+"partially_ai": 4,
+"mostly_human": 5,
+"human": 3,
+"fully_human": 40
+},
+"fully_ai": {
+"k": 5,
+"n": 61,
+"p": 0.08196721311475409,
+"lo": 0.035519042911066306,
+"hi": 0.177948854241379
+},
+"any_ai": {
+"k": 21,
+"n": 61,
+"p": 0.3442622950819672,
+"lo": 0.23747339039863208,
+"hi": 0.4695048457954161
+},
+"mean_fraction_ai": 0.21508196721311476
+},
+{
+"group": "History",
+"posts": 80,
+"scanned": 59,
+"outcomes": {
+"scanned": 59,
+"gated": 6,
+"unsupported": 4,
+"disabled": 10,
+"too_short": 1
+},
+"bands": {
+"fully_ai": 11,
+"ai_assisted": 2,
+"partially_ai": 9,
+"mostly_human": 0,
+"human": 0,
+"fully_human": 37
+},
+"fully_ai": {
+"k": 11,
+"n": 59,
+"p": 0.1864406779661017,
+"lo": 0.10742612239043585,
+"hi": 0.30379192425382523
+},
+"any_ai": {
+"k": 22,
+"n": 59,
+"p": 0.3728813559322034,
+"lo": 0.26083818032585154,
+"hi": 0.5004664331785788
+},
+"mean_fraction_ai": 0.3313559322033898
+},
+{
+"group": "Science",
+"posts": 69,
+"scanned": 50,
+"outcomes": {
+"scanned": 50,
+"gated": 14,
+"too_short": 1,
+"unsupported": 2,
+"disabled": 2
+},
+"bands": {
+"fully_ai": 20,
+"ai_assisted": 4,
+"partially_ai": 6,
+"mostly_human": 3,
+"human": 0,
+"fully_human": 17
+},
+"fully_ai": {
+"k": 20,
+"n": 50,
+"p": 0.4,
+"lo": 0.2760818978624575,
+"hi": 0.5381881089724063
+},
+"any_ai": {
+"k": 33,
+"n": 50,
+"p": 0.66,
+"lo": 0.5215356854148285,
+"hi": 0.7756323036493895
+},
+"mean_fraction_ai": 0.5878
+},
+{
+"group": "Parenting",
+"posts": 63,
+"scanned": 46,
+"outcomes": {
+"gated": 8,
+"scanned": 46,
+"too_short": 2,
+"disabled": 5,
+"unsupported": 2
+},
+"bands": {
+"fully_ai": 10,
+"ai_assisted": 0,
+"partially_ai": 5,
+"mostly_human": 2,
+"human": 3,
+"fully_human": 26
+},
+"fully_ai": {
+"k": 10,
+"n": 46,
+"p": 0.21739130434782608,
+"lo": 0.12260774618580751,
+"hi": 0.35573965839189464
+},
+"any_ai": {
+"k": 20,
+"n": 46,
+"p": 0.43478260869565216,
+"lo": 0.3020904595919057,
+"hi": 0.5775281722337178
+},
+"mean_fraction_ai": 0.31130434782608696
+},
+{
+"group": "Games",
+"posts": 52,
+"scanned": 43,
+"outcomes": {
+"scanned": 43,
+"gated": 2,
+"unsupported": 2,
+"too_short": 2,
+"disabled": 3
+},
+"bands": {
+"fully_ai": 14,
+"ai_assisted": 0,
+"partially_ai": 3,
+"mostly_human": 4,
+"human": 1,
+"fully_human": 21
+},
+"fully_ai": {
+"k": 14,
+"n": 43,
+"p": 0.32558139534883723,
+"lo": 0.2049311518177982,
+"hi": 0.47484067493449045
+},
+"any_ai": {
+"k": 22,
+"n": 43,
+"p": 0.5116279069767442,
+"lo": 0.36752063766074083,
+"hi": 0.6538279072224399
+},
+"mean_fraction_ai": 0.41302325581395355
+},
+{
+"group": "Humor",
+"posts": 50,
+"scanned": 31,
+"outcomes": {
+"scanned": 31,
+"gated": 8,
+"too_short": 5,
+"disabled": 3,
+"unsupported": 3
+},
+"bands": {
+"fully_ai": 3,
+"ai_assisted": 2,
+"partially_ai": 4,
+"mostly_human": 0,
+"human": 0,
+"fully_human": 22
+},
+"fully_ai": {
+"k": 3,
+"n": 31,
+"p": 0.0967741935483871,
+"lo": 0.03346403609464399,
+"hi": 0.2490028999817704
+},
+"any_ai": {
+"k": 9,
+"n": 31,
+"p": 0.2903225806451613,
+"lo": 0.1609562071843287,
+"hi": 0.4659265995754067
+},
+"mean_fraction_ai": 0.24419354838709678
+},
+{
+"group": "Crypto",
+"posts": 39,
+"scanned": 28,
+"outcomes": {
+"scanned": 28,
+"too_short": 2,
+"disabled": 3,
+"unsupported": 2,
+"gated": 4
+},
+"bands": {
+"fully_ai": 13,
+"ai_assisted": 4,
+"partially_ai": 3,
+"mostly_human": 1,
+"human": 1,
+"fully_human": 6
+},
+"fully_ai": {
+"k": 13,
+"n": 28,
+"p": 0.4642857142857143,
+"lo": 0.29531303739659587,
+"hi": 0.6418760485789833
+},
+"any_ai": {
+"k": 22,
+"n": 28,
+"p": 0.7857142857142857,
+"lo": 0.6046105292072612,
+"hi": 0.8978767829881058
+},
+"mean_fraction_ai": 0.7032142857142858
+},
+{
+"group": "Climate & Environment",
+"posts": 37,
+"scanned": 30,
+"outcomes": {
+"scanned": 30,
+"gated": 3,
+"disabled": 1,
+"unsupported": 1,
+"too_short": 2
+},
+"bands": {
+"fully_ai": 8,
+"ai_assisted": 2,
+"partially_ai": 3,
+"mostly_human": 1,
+"human": 1,
+"fully_human": 15
+},
+"fully_ai": {
+"k": 8,
+"n": 30,
+"p": 0.26666666666666666,
+"lo": 0.14182495553910618,
+"hi": 0.4444830204431169
+},
+"any_ai": {
+"k": 15,
+"n": 30,
+"p": 0.5,
+"lo": 0.33153851227173764,
+"hi": 0.6684614877282624
+},
+"mean_fraction_ai": 0.4136666666666667
+},
+{
+"group": "Health Politics",
+"posts": 35,
+"scanned": 24,
+"outcomes": {
+"scanned": 24,
+"unsupported": 6,
+"gated": 2,
+"disabled": 2,
+"too_short": 1
+},
+"bands": {
+"fully_ai": 5,
+"ai_assisted": 5,
+"partially_ai": 4,
+"mostly_human": 1,
+"human": 1,
+"fully_human": 8
+},
+"fully_ai": {
+"k": 5,
+"n": 24,
+"p": 0.20833333333333334,
+"lo": 0.0924468910478809,
+"hi": 0.40470844485235474
+},
+"any_ai": {
+"k": 16,
+"n": 24,
+"p": 0.6666666666666666,
+"lo": 0.4670595949408046,
+"hi": 0.8202802131162036
+},
+"mean_fraction_ai": 0.53625
+},
+{
+"group": "Design",
+"posts": 28,
+"scanned": 22,
+"outcomes": {
+"scanned": 22,
+"gated": 2,
+"disabled": 1,
+"error": 1,
+"too_short": 2
+},
+"bands": {
+"fully_ai": 3,
+"ai_assisted": 4,
+"partially_ai": 4,
+"mostly_human": 1,
+"human": 0,
+"fully_human": 10
+},
+"fully_ai": {
+"k": 3,
+"n": 22,
+"p": 0.13636363636363635,
+"lo": 0.04748917264236269,
+"hi": 0.3333541187947
+},
+"any_ai": {
+"k": 12,
+"n": 22,
+"p": 0.5454545454545454,
+"lo": 0.34659473289041554,
+"hi": 0.7307998556799515
+},
+"mean_fraction_ai": 0.42045454545454547
+},
+{
+"group": "Comics",
+"posts": 15,
+"scanned": 9,
+"outcomes": {
+"too_short": 5,
+"scanned": 9,
+"gated": 1
+},
+"bands": {
+"fully_ai": 1,
+"ai_assisted": 0,
+"partially_ai": 0,
+"mostly_human": 1,
+"human": 0,
+"fully_human": 7
+},
+"fully_ai": {
+"k": 1,
+"n": 9,
+"p": 0.1111111111111111,
+"lo": 0.019890371327130535,
+"hi": 0.4350062147680601
+},
+"any_ai": {
+"k": 2,
+"n": 9,
+"p": 0.2222222222222222,
+"lo": 0.06322376231222723,
+"hi": 0.5474166563271946
+},
+"mean_fraction_ai": 0.12666666666666668
+}
+],
+"categories": [
+{
+"name": "Art & Illustration",
+"slug": "art",
+"url": "https://substack.com/leaderboard/art",
+"ranked": 535,
+"publications": 11,
+"posts": 11,
+"scanned": 7,
+"any_ai": 0,
+"fully_ai": 0
+},
+{
+"name": "Business",
+"slug": "business",
+"url": "https://substack.com/leaderboard/business",
+"ranked": 531,
+"publications": 12,
+"posts": 12,
+"scanned": 5,
+"any_ai": 5,
+"fully_ai": 2
+},
+{
+"name": "Climate & Environment",
+"slug": "climate",
+"url": "https://substack.com/leaderboard/climate",
+"ranked": 533,
+"publications": 16,
+"posts": 18,
+"scanned": 8,
+"any_ai": 1,
+"fully_ai": 0
+},
+{
+"name": "Comics",
+"slug": "comics",
+"url": "https://substack.com/leaderboard/comics",
+"ranked": 257,
+"publications": 2,
+"posts": 2,
+"scanned": 2,
+"any_ai": 0,
+"fully_ai": 0
+},
+{
+"name": "Crypto",
+"slug": "crypto",
+"url": "https://substack.com/leaderboard/crypto",
+"ranked": 251,
+"publications": 9,
+"posts": 10,
+"scanned": 5,
+"any_ai": 2,
+"fully_ai": 0
+},
+{
+"name": "Culture",
+"slug": "culture",
+"url": "https://substack.com/leaderboard/culture",
+"ranked": 537,
+"publications": 18,
+"posts": 19,
+"scanned": 10,
+"any_ai": 1,
+"fully_ai": 1
+},
+{
+"name": "Design",
+"slug": "design",
+"url": "https://substack.com/leaderboard/design",
+"ranked": 532,
+"publications": 10,
+"posts": 10,
+"scanned": 2,
+"any_ai": 1,
+"fully_ai": 0
+},
+{
+"name": "Education",
+"slug": "education",
+"url": "https://substack.com/leaderboard/education",
+"ranked": 534,
+"publications": 17,
+"posts": 17,
+"scanned": 12,
+"any_ai": 7,
+"fully_ai": 2
+},
+{
+"name": "Faith & Spirituality",
+"slug": "faith",
+"url": "https://substack.com/leaderboard/faith",
+"ranked": 531,
+"publications": 18,
+"posts": 18,
+"scanned": 5,
+"any_ai": 0,
+"fully_ai": 0
+},
+{
+"name": "Fashion & Beauty",
+"slug": "fashionandbeauty",
+"url": "https://substack.com/leaderboard/fashionandbeauty",
+"ranked": 531,
+"publications": 7,
+"posts": 7,
+"scanned": 4,
+"any_ai": 1,
+"fully_ai": 0
+},
+{
+"name": "Fiction",
+"slug": "fiction",
+"url": "https://substack.com/leaderboard/fiction",
+"ranked": 534,
+"publications": 14,
+"posts": 15,
+"scanned": 8,
+"any_ai": 2,
+"fully_ai": 1
+},
+{
+"name": "Film & TV",
+"slug": "film-and-tv",
+"url": "https://substack.com/leaderboard/film-and-tv",
+"ranked": 530,
+"publications": 9,
+"posts": 9,
+"scanned": 6,
+"any_ai": 3,
+"fully_ai": 0
+},
+{
+"name": "Finance",
+"slug": "finance",
+"url": "https://substack.com/leaderboard/finance",
+"ranked": 531,
+"publications": 27,
+"posts": 28,
+"scanned": 11,
+"any_ai": 6,
+"fully_ai": 2
+},
+{
+"name": "Food & Drink",
+"slug": "food",
+"url": "https://substack.com/leaderboard/food",
+"ranked": 533,
+"publications": 14,
+"posts": 15,
+"scanned": 5,
+"any_ai": 3,
+"fully_ai": 2
+},
+{
+"name": "Games",
+"slug": "games",
+"url": "https://substack.com/leaderboard/games",
+"ranked": 109,
+"publications": 5,
+"posts": 5,
+"scanned": 4,
+"any_ai": 2,
+"fully_ai": 0
+},
+{
+"name": "Health & Wellness",
+"slug": "health",
+"url": "https://substack.com/leaderboard/health",
+"ranked": 530,
+"publications": 18,
+"posts": 18,
+"scanned": 5,
+"any_ai": 2,
+"fully_ai": 1
+},
+{
+"name": "Health Politics",
+"slug": "health-politics",
+"url": "https://substack.com/leaderboard/health-politics",
+"ranked": 372,
+"publications": 12,
+"posts": 12,
+"scanned": 9,
+"any_ai": 7,
+"fully_ai": 0
+},
+{
+"name": "History",
+"slug": "history",
+"url": "https://substack.com/leaderboard/history",
+"ranked": 532,
+"publications": 22,
+"posts": 23,
+"scanned": 15,
+"any_ai": 4,
+"fully_ai": 0
+},
+{
+"name": "Home & Garden",
+"slug": "home-garden",
+"url": "https://substack.com/leaderboard/home-garden",
+"ranked": 318,
+"publications": 7,
+"posts": 7,
+"scanned": 2,
+"any_ai": 1,
+"fully_ai": 0
+},
+{
+"name": "Humor",
+"slug": "humor",
+"url": "https://substack.com/leaderboard/humor",
+"ranked": 533,
+"publications": 13,
+"posts": 13,
+"scanned": 6,
+"any_ai": 0,
+"fully_ai": 0
+},
+{
+"name": "International",
+"slug": "international",
+"url": "https://substack.com/leaderboard/international",
+"ranked": 515,
+"publications": 9,
+"posts": 11,
+"scanned": 8,
+"any_ai": 6,
+"fully_ai": 0
+},
+{
+"name": "Literature",
+"slug": "literature",
+"url": "https://substack.com/leaderboard/literature",
+"ranked": 530,
+"publications": 11,
+"posts": 13,
+"scanned": 6,
+"any_ai": 3,
+"fully_ai": 0
+},
+{
+"name": "Music",
+"slug": "music",
+"url": "https://substack.com/leaderboard/music",
+"ranked": 531,
+"publications": 9,
+"posts": 13,
+"scanned": 5,
+"any_ai": 3,
+"fully_ai": 2
+},
+{
+"name": "News",
+"slug": "news",
+"url": "https://substack.com/leaderboard/news",
+"ranked": 530,
+"publications": 32,
+"posts": 36,
+"scanned": 12,
+"any_ai": 6,
+"fully_ai": 0
+},
+{
+"name": "Parenting",
+"slug": "parenting",
+"url": "https://substack.com/leaderboard/parenting",
+"ranked": 534,
+"publications": 14,
+"posts": 14,
+"scanned": 10,
+"any_ai": 4,
+"fully_ai": 2
+},
+{
+"name": "Philosophy",
+"slug": "philosophy",
+"url": "https://substack.com/leaderboard/philosophy",
+"ranked": 534,
+"publications": 12,
+"posts": 15,
+"scanned": 5,
+"any_ai": 2,
+"fully_ai": 0
+},
+{
+"name": "Podcasts",
+"slug": "podcast",
+"url": "https://substack.com/leaderboard/podcast",
+"ranked": 530,
+"publications": 19,
+"posts": 22,
+"scanned": 5,
+"any_ai": 4,
+"fully_ai": 1
+},
+{
+"name": "Science",
+"slug": "science",
+"url": "https://substack.com/leaderboard/science",
+"ranked": 534,
+"publications": 15,
+"posts": 19,
+"scanned": 7,
+"any_ai": 4,
+"fully_ai": 2
+},
+{
+"name": "Sports",
+"slug": "sports",
+"url": "https://substack.com/leaderboard/sports",
+"ranked": 531,
+"publications": 31,
+"posts": 32,
+"scanned": 14,
+"any_ai": 5,
+"fully_ai": 1
+},
+{
+"name": "Technology",
+"slug": "technology",
+"url": "https://substack.com/leaderboard/technology",
+"ranked": 532,
+"publications": 11,
+"posts": 11,
+"scanned": 4,
+"any_ai": 2,
+"fully_ai": 2
+},
+{
+"name": "Travel",
+"slug": "travel",
+"url": "https://substack.com/leaderboard/travel",
+"ranked": 533,
+"publications": 8,
+"posts": 8,
+"scanned": 5,
+"any_ai": 2,
+"fully_ai": 0
+},
+{
+"name": "U.S. Politics",
+"slug": "us-politics",
+"url": "https://substack.com/leaderboard/us-politics",
+"ranked": 530,
+"publications": 36,
+"posts": 38,
+"scanned": 19,
+"any_ai": 2,
+"fully_ai": 0
+},
+{
+"name": "World Politics",
+"slug": "world-politics",
+"url": "https://substack.com/leaderboard/world-politics",
+"ranked": 529,
+"publications": 19,
+"posts": 20,
+"scanned": 8,
+"any_ai": 2,
+"fully_ai": 1
+}
+],
+"classifier": {
+"model": "claude-opus-5-5",
+"classified": 7022,
+"errors": 0,
+"coverage": {
+"k": 7305,
+"n": 7305,
+"p": 1.0,
+"lo": 0.9994743900319306,
+"hi": 0.9999999999999999
+},
+"checks": 486,
+"checks_outside_sample": 323,
+"checks_in_sample": 163,
+"agreement": {
+"k": 300,
+"n": 486,
+"p": 0.6172839506172839,
+"lo": 0.5733106727545696,
+"hi": 0.6594176214531906
+},
+"top2_agreement": {
+"k": 391,
+"n": 486,
+"p": 0.8045267489711934,
+"lo": 0.7669383734186318,
+"hi": 0.8373386010155525
+},
+"agreement_high_confidence": {
+"k": 226,
+"n": 299,
+"p": 0.7558528428093646,
+"lo": 0.7041155731361936,
+"hi": 0.8010990341040273
+},
+"per_category": [
+{
+"category": "Art & Illustration",
+"checks": 13,
+"correct": 7,
+"recall": 0.5384615384615384,
+"top2_recall": 0.7692307692307693,
+"predicted": 13,
+"precision": 0.5384615384615384,
+"sampled_publications": 90
+},
+{
+"category": "Business",
+"checks": 14,
+"correct": 7,
+"recall": 0.5,
+"top2_recall": 0.9285714285714286,
+"predicted": 15,
+"precision": 0.4666666666666667,
+"sampled_publications": 522
+},
+{
+"category": "Climate & Environment",
+"checks": 17,
+"correct": 11,
+"recall": 0.6470588235294118,
+"top2_recall": 0.8235294117647058,
+"predicted": 12,
+"precision": 0.9166666666666666,
+"sampled_publications": 36
+},
+{
+"category": "Comics",
+"checks": 11,
+"correct": 8,
+"recall": 0.7272727272727273,
+"top2_recall": 1.0,
+"predicted": 10,
+"precision": 0.8,
+"sampled_publications": 15
+},
+{
+"category": "Crypto",
+"checks": 15,
+"correct": 10,
+"recall": 0.6666666666666666,
+"top2_recall": 1.0,
+"predicted": 12,
+"precision": 0.8333333333333334,
+"sampled_publications": 38
+},
+{
+"category": "Culture",
+"checks": 18,
+"correct": 4,
+"recall": 0.2222222222222222,
+"top2_recall": 0.5555555555555556,
+"predicted": 27,
+"precision": 0.14814814814814814,
+"sampled_publications": 1378
+},
+{
+"category": "Design",
+"checks": 15,
+"correct": 7,
+"recall": 0.4666666666666667,
+"top2_recall": 0.7333333333333333,
+"predicted": 7,
+"precision": 1.0,
+"sampled_publications": 28
+},
+{
+"category": "Education",
+"checks": 11,
+"correct": 4,
+"recall": 0.36363636363636365,
+"top2_recall": 0.5454545454545454,
+"predicted": 5,
+"precision": 0.8,
+"sampled_publications": 122
+},
+{
+"category": "Faith & Spirituality",
+"checks": 16,
+"correct": 13,
+"recall": 0.8125,
+"top2_recall": 0.875,
+"predicted": 23,
+"precision": 0.5652173913043478,
+"sampled_publications": 644
+},
+{
+"category": "Fashion & Beauty",
+"checks": 12,
+"correct": 11,
+"recall": 0.9166666666666666,
+"top2_recall": 1.0,
+"predicted": 13,
+"precision": 0.8461538461538461,
+"sampled_publications": 104
+},
+{
+"category": "Fiction",
+"checks": 13,
+"correct": 7,
+"recall": 0.5384615384615384,
+"top2_recall": 0.5384615384615384,
+"predicted": 12,
+"precision": 0.5833333333333334,
+"sampled_publications": 318
+},
+{
+"category": "Film & TV",
+"checks": 12,
+"correct": 7,
+"recall": 0.5833333333333334,
+"top2_recall": 0.75,
+"predicted": 10,
+"precision": 0.7,
+"sampled_publications": 87
+},
+{
+"category": "Finance",
+"checks": 23,
+"correct": 20,
+"recall": 0.8695652173913043,
+"top2_recall": 0.9565217391304348,
+"predicted": 31,
+"precision": 0.6451612903225806,
+"sampled_publications": 341
+},
+{
+"category": "Food & Drink",
+"checks": 12,
+"correct": 12,
+"recall": 1.0,
+"top2_recall": 1.0,
+"predicted": 16,
+"precision": 0.75,
+"sampled_publications": 122
+},
+{
+"category": "Games",
+"checks": 12,
+"correct": 10,
+"recall": 0.8333333333333334,
+"top2_recall": 1.0,
+"predicted": 11,
+"precision": 0.9090909090909091,
+"sampled_publications": 49
+},
+{
+"category": "Health & Wellness",
+"checks": 14,
+"correct": 8,
+"recall": 0.5714285714285714,
+"top2_recall": 0.8571428571428571,
+"predicted": 21,
+"precision": 0.38095238095238093,
+"sampled_publications": 492
+},
+{
+"category": "Health Politics",
+"checks": 15,
+"correct": 10,
+"recall": 0.6666666666666666,
+"top2_recall": 0.8,
+"predicted": 11,
+"precision": 0.9090909090909091,
+"sampled_publications": 32
+},
+{
+"category": "History",
+"checks": 16,
+"correct": 10,
+"recall": 0.625,
+"top2_recall": 0.875,
+"predicted": 12,
+"precision": 0.8333333333333334,
+"sampled_publications": 79
+},
+{
+"category": "Home & Garden",
+"checks": 11,
+"correct": 10,
+"recall": 0.9090909090909091,
+"top2_recall": 0.9090909090909091,
+"predicted": 17,
+"precision": 0.5882352941176471,
+"sampled_publications": 109
+},
+{
+"category": "Humor",
+"checks": 15,
+"correct": 3,
+"recall": 0.2,
+"top2_recall": 0.8,
+"predicted": 3,
+"precision": 1.0,
+"sampled_publications": 45
+},
+{
+"category": "International",
+"checks": 15,
+"correct": 4,
+"recall": 0.26666666666666666,
+"top2_recall": 0.6666666666666666,
+"predicted": 16,
+"precision": 0.25,
+"sampled_publications": 129
+},
+{
+"category": "Literature",
+"checks": 14,
+"correct": 14,
+"recall": 1.0,
+"top2_recall": 1.0,
+"predicted": 24,
+"precision": 0.5833333333333334,
+"sampled_publications": 468
+},
+{
+"category": "Music",
+"checks": 10,
+"correct": 9,
+"recall": 0.9,
+"top2_recall": 0.9,
+"predicted": 9,
+"precision": 1.0,
+"sampled_publications": 120
+},
+{
+"category": "News",
+"checks": 19,
+"correct": 2,
+"recall": 0.10526315789473684,
+"top2_recall": 0.3684210526315789,
+"predicted": 4,
+"precision": 0.5,
+"sampled_publications": 90
+},
+{
+"category": "Parenting",
+"checks": 13,
+"correct": 9,
+"recall": 0.6923076923076923,
+"top2_recall": 0.9230769230769231,
+"predicted": 10,
+"precision": 0.9,
+"sampled_publications": 62
+},
+{
+"category": "Philosophy",
+"checks": 15,
+"correct": 5,
+"recall": 0.3333333333333333,
+"top2_recall": 0.4666666666666667,
+"predicted": 7,
+"precision": 0.7142857142857143,
+"sampled_publications": 147
+},
+{
+"category": "Podcasts",
+"checks": 10,
+"correct": 2,
+"recall": 0.2,
+"top2_recall": 0.6,
+"predicted": 9,
+"precision": 0.2222222222222222,
+"sampled_publications": 135
+},
+{
+"category": "Science",
+"checks": 17,
+"correct": 8,
+"recall": 0.47058823529411764,
+"top2_recall": 0.6470588235294118,
+"predicted": 11,
+"precision": 0.7272727272727273,
+"sampled_publications": 61
+},
+{
+"category": "Sports",
+"checks": 21,
+"correct": 20,
+"recall": 0.9523809523809523,
+"top2_recall": 1.0,
+"predicted": 22,
+"precision": 0.9090909090909091,
+"sampled_publications": 223
+},
+{
+"category": "Technology",
+"checks": 11,
+"correct": 10,
+"recall": 0.9090909090909091,
+"top2_recall": 1.0,
+"predicted": 16,
+"precision": 0.625,
+"sampled_publications": 385
+},
+{
+"category": "Travel",
+"checks": 15,
+"correct": 11,
+"recall": 0.7333333333333333,
+"top2_recall": 0.8,
+"predicted": 11,
+"precision": 1.0,
+"sampled_publications": 120
+},
+{
+"category": "U.S. Politics",
+"checks": 21,
+"correct": 20,
+"recall": 0.9523809523809523,
+"top2_recall": 0.9523809523809523,
+"predicted": 50,
+"precision": 0.4,
+"sampled_publications": 282
+},
+{
+"category": "World Politics",
+"checks": 18,
+"correct": 7,
+"recall": 0.3888888888888889,
+"top2_recall": 0.7222222222222222,
+"predicted": 16,
+"precision": 0.4375,
+"sampled_publications": 149
+}
+],
+"confusion": [
+{
+"truth": "Art & Illustration",
+"predicted": "Art & Illustration",
+"count": 7
+},
+{
+"truth": "Art & Illustration",
+"predicted": "Comics",
+"count": 1
+},
+{
+"truth": "Art & Illustration",
+"predicted": "Culture",
+"count": 4
+},
+{
+"truth": "Art & Illustration",
+"predicted": "Film & TV",
+"count": 1
+},
+{
+"truth": "Business",
+"predicted": "Business",
+"count": 7
+},
+{
+"truth": "Business",
+"predicted": "Finance",
+"count": 2
+},
+{
+"truth": "Business",
+"predicted": "Games",
+"count": 1
+},
+{
+"truth": "Business",
+"predicted": "Health & Wellness",
+"count": 1
+},
+{
+"truth": "Business",
+"predicted": "Technology",
+"count": 3
+},
+{
+"truth": "Climate & Environment",
+"predicted": "Climate & Environment",
+"count": 11
+},
+{
+"truth": "Climate & Environment",
+"predicted": "Culture",
+"count": 1
+},
+{
+"truth": "Climate & Environment",
+"predicted": "Home & Garden",
+"count": 2
+},
+{
+"truth": "Climate & Environment",
+"predicted": "Science",
+"count": 3
+},
+{
+"truth": "Comics",
+"predicted": "Art & Illustration",
+"count": 2
+},
+{
+"truth": "Comics",
+"predicted": "Comics",
+"count": 8
+},
+{
+"truth": "Comics",
+"predicted": "Fiction",
+"count": 1
+},
+{
+"truth": "Crypto",
+"predicted": "Crypto",
+"count": 10
+},
+{
+"truth": "Crypto",
+"predicted": "Finance",
+"count": 5
+},
+{
+"truth": "Culture",
+"predicted": "Art & Illustration",
+"count": 1
+},
+{
+"truth": "Culture",
+"predicted": "Climate & Environment",
+"count": 1
+},
+{
+"truth": "Culture",
+"predicted": "Culture",
+"count": 4
+},
+{
+"truth": "Culture",
+"predicted": "Fashion & Beauty",
+"count": 1
+},
+{
+"truth": "Culture",
+"predicted": "Film & TV",
+"count": 2
+},
+{
+"truth": "Culture",
+"predicted": "Health Politics",
+"count": 1
+},
+{
+"truth": "Culture",
+"predicted": "History",
+"count": 1
+},
+{
+"truth": "Culture",
+"predicted": "International",
+"count": 1
+},
+{
+"truth": "Culture",
+"predicted": "Literature",
+"count": 2
+},
+{
+"truth": "Culture",
+"predicted": "Podcasts",
+"count": 1
+},
+{
+"truth": "Culture",
+"predicted": "U.S. Politics",
+"count": 3
+},
+{
+"truth": "Design",
+"predicted": "Art & Illustration",
+"count": 1
+},
+{
+"truth": "Design",
+"predicted": "Design",
+"count": 7
+},
+{
+"truth": "Design",
+"predicted": "Education",
+"count": 1
+},
+{
+"truth": "Design",
+"predicted": "Home & Garden",
+"count": 5
+},
+{
+"truth": "Design",
+"predicted": "Literature",
+"count": 1
+},
+{
+"truth": "Education",
+"predicted": "Business",
+"count": 1
+},
+{
+"truth": "Education",
+"predicted": "Culture",
+"count": 1
+},
+{
+"truth": "Education",
+"predicted": "Education",
+"count": 4
+},
+{
+"truth": "Education",
+"predicted": "Health & Wellness",
+"count": 1
+},
+{
+"truth": "Education",
+"predicted": "Philosophy",
+"count": 1
+},
+{
+"truth": "Education",
+"predicted": "Technology",
+"count": 2
+},
+{
+"truth": "Education",
+"predicted": "U.S. Politics",
+"count": 1
+},
+{
+"truth": "Faith & Spirituality",
+"predicted": "Faith & Spirituality",
+"count": 13
+},
+{
+"truth": "Faith & Spirituality",
+"predicted": "Fiction",
+"count": 1
+},
+{
+"truth": "Faith & Spirituality",
+"predicted": "Podcasts",
+"count": 1
+},
+{
+"truth": "Faith & Spirituality",
+"predicted": "U.S. Politics",
+"count": 1
+},
+{
+"truth": "Fashion & Beauty",
+"predicted": "Fashion & Beauty",
+"count": 11
+},
+{
+"truth": "Fashion & Beauty",
+"predicted": "Parenting",
+"count": 1
+},
+{
+"truth": "Fiction",
+"predicted": "Culture",
+"count": 2
+},
+{
+"truth": "Fiction",
+"predicted": "Fiction",
+"count": 7
+},
+{
+"truth": "Fiction",
+"predicted": "Literature",
+"count": 4
+},
+{
+"truth": "Film & TV",
+"predicted": "Culture",
+"count": 1
+},
+{
+"truth": "Film & TV",
+"predicted": "Fiction",
+"count": 1
+},
+{
+"truth": "Film & TV",
+"predicted": "Film & TV",
+"count": 7
+},
+{
+"truth": "Film & TV",
+"predicted": "Health & Wellness",
+"count": 1
+},
+{
+"truth": "Film & TV",
+"predicted": "International",
+"count": 1
+},
+{
+"truth": "Film & TV",
+"predicted": "U.S. Politics",
+"count": 1
+},
+{
+"truth": "Finance",
+"predicted": "Business",
+"count": 1
+},
+{
+"truth": "Finance",
+"predicted": "Crypto",
+"count": 2
+},
+{
+"truth": "Finance",
+"predicted": "Finance",
+"count": 20
+},
+{
+"truth": "Food & Drink",
+"predicted": "Food & Drink",
+"count": 12
+},
+{
+"truth": "Games",
+"predicted": "Business",
+"count": 2
+},
+{
+"truth": "Games",
+"predicted": "Games",
+"count": 10
+},
+{
+"truth": "Health & Wellness",
+"predicted": "Business",
+"count": 1
+},
+{
+"truth": "Health & Wellness",
+"predicted": "Culture",
+"count": 1
+},
+{
+"truth": "Health & Wellness",
+"predicted": "Faith & Spirituality",
+"count": 2
+},
+{
+"truth": "Health & Wellness",
+"predicted": "Food & Drink",
+"count": 1
+},
+{
+"truth": "Health & Wellness",
+"predicted": "Health & Wellness",
+"count": 8
+},
+{
+"truth": "Health & Wellness",
+"predicted": "Sports",
+"count": 1
+},
+{
+"truth": "Health Politics",
+"predicted": "Business",
+"count": 1
+},
+{
+"truth": "Health Politics",
+"predicted": "Culture",
+"count": 1
+},
+{
+"truth": "Health Politics",
+"predicted": "Health & Wellness",
+"count": 1
+},
+{
+"truth": "Health Politics",
+"predicted": "Health Politics",
+"count": 10
+},
+{
+"truth": "Health Politics",
+"predicted": "U.S. Politics",
+"count": 2
+},
+{
+"truth": "History",
+"predicted": "Art & Illustration",
+"count": 1
+},
+{
+"truth": "History",
+"predicted": "Culture",
+"count": 1
+},
+{
+"truth": "History",
+"predicted": "Faith & Spirituality",
+"count": 1
+},
+{
+"truth": "History",
+"predicted": "Finance",
+"count": 1
+},
+{
+"truth": "History",
+"predicted": "History",
+"count": 10
+},
+{
+"truth": "History",
+"predicted": "Philosophy",
+"count": 1
+},
+{
+"truth": "History",
+"predicted": "World Politics",
+"count": 1
+},
+{
+"truth": "Home & Garden",
+"predicted": "Fashion & Beauty",
+"count": 1
+},
+{
+"truth": "Home & Garden",
+"predicted": "Home & Garden",
+"count": 10
+},
+{
+"truth": "Humor",
+"predicted": "Art & Illustration",
+"count": 1
+},
+{
+"truth": "Humor",
+"predicted": "Comics",
+"count": 1
+},
+{
+"truth": "Humor",
+"predicted": "Culture",
+"count": 3
+},
+{
+"truth": "Humor",
+"predicted": "Humor",
+"count": 3
+},
+{
+"truth": "Humor",
+"predicted": "Literature",
+"count": 2
+},
+{
+"truth": "Humor",
+"predicted": "Podcasts",
+"count": 2
+},
+{
+"truth": "Humor",
+"predicted": "U.S. Politics",
+"count": 3
+},
+{
+"truth": "International",
+"predicted": "Culture",
+"count": 1
+},
+{
+"truth": "International",
+"predicted": "History",
+"count": 1
+},
+{
+"truth": "International",
+"predicted": "International",
+"count": 4
+},
+{
+"truth": "International",
+"predicted": "News",
+"count": 1
+},
+{
+"truth": "International",
+"predicted": "U.S. Politics",
+"count": 2
+},
+{
+"truth": "International",
+"predicted": "World Politics",
+"count": 6
+},
+{
+"truth": "Literature",
+"predicted": "Literature",
+"count": 14
+},
+{
+"truth": "Music",
+"predicted": "Fiction",
+"count": 1
+},
+{
+"truth": "Music",
+"predicted": "Music",
+"count": 9
+},
+{
+"truth": "New Bestsellers",
+"predicted": "U.S. Politics",
+"count": 1
+},
+{
+"truth": "News",
+"predicted": "Finance",
+"count": 1
+},
+{
+"truth": "News",
+"predicted": "International",
+"count": 5
+},
+{
+"truth": "News",
+"predicted": "News",
+"count": 2
+},
+{
+"truth": "News",
+"predicted": "Podcasts",
+"count": 2
+},
+{
+"truth": "News",
+"predicted": "U.S. Politics",
+"count": 8
+},
+{
+"truth": "News",
+"predicted": "World Politics",
+"count": 1
+},
+{
+"truth": "Parenting",
+"predicted": "Culture",
+"count": 2
+},
+{
+"truth": "Parenting",
+"predicted": "Faith & Spirituality",
+"count": 2
+},
+{
+"truth": "Parenting",
+"predicted": "Parenting",
+"count": 9
+},
+{
+"truth": "Philosophy",
+"predicted": "Faith & Spirituality",
+"count": 2
+},
+{
+"truth": "Philosophy",
+"predicted": "Health & Wellness",
+"count": 6
+},
+{
+"truth": "Philosophy",
+"predicted": "Philosophy",
+"count": 5
+},
+{
+"truth": "Philosophy",
+"predicted": "Podcasts",
+"count": 1
+},
+{
+"truth": "Philosophy",
+"predicted": "U.S. Politics",
+"count": 1
+},
+{
+"truth": "Podcasts",
+"predicted": "Faith & Spirituality",
+"count": 2
+},
+{
+"truth": "Podcasts",
+"predicted": "Fiction",
+"count": 1
+},
+{
+"truth": "Podcasts",
+"predicted": "Finance",
+"count": 1
+},
+{
+"truth": "Podcasts",
+"predicted": "International",
+"count": 1
+},
+{
+"truth": "Podcasts",
+"predicted": "Literature",
+"count": 1
+},
+{
+"truth": "Podcasts",
+"predicted": "News",
+"count": 1
+},
+{
+"truth": "Podcasts",
+"predicted": "Podcasts",
+"count": 2
+},
+{
+"truth": "Podcasts",
+"predicted": "Sports",
+"count": 1
+},
+{
+"truth": "Science",
+"predicted": "Business",
+"count": 1
+},
+{
+"truth": "Science",
+"predicted": "Culture",
+"count": 2
+},
+{
+"truth": "Science",
+"predicted": "Finance",
+"count": 1
+},
+{
+"truth": "Science",
+"predicted": "Health & Wellness",
+"count": 3
+},
+{
+"truth": "Science",
+"predicted": "Science",
+"count": 8
+},
+{
+"truth": "Science",
+"predicted": "Technology",
+"count": 1
+},
+{
+"truth": "Science",
+"predicted": "U.S. Politics",
+"count": 1
+},
+{
+"truth": "Sports",
+"predicted": "Sports",
+"count": 20
+},
+{
+"truth": "Sports",
+"predicted": "U.S. Politics",
+"count": 1
+},
+{
+"truth": "Technology",
+"predicted": "Business",
+"count": 1
+},
+{
+"truth": "Technology",
+"predicted": "Technology",
+"count": 10
+},
+{
+"truth": "Travel",
+"predicted": "Culture",
+"count": 1
+},
+{
+"truth": "Travel",
+"predicted": "Food & Drink",
+"count": 2
+},
+{
+"truth": "Travel",
+"predicted": "International",
+"count": 1
+},
+{
+"truth": "Travel",
+"predicted": "Travel",
+"count": 11
+},
+{
+"truth": "U.S. Politics",
+"predicted": "U.S. Politics",
+"count": 20
+},
+{
+"truth": "U.S. Politics",
+"predicted": "World Politics",
+"count": 1
+},
+{
+"truth": "Wine & Spirits",
+"predicted": "Food & Drink",
+"count": 1
+},
+{
+"truth": "World Politics",
+"predicted": "Culture",
+"count": 2
+},
+{
+"truth": "World Politics",
+"predicted": "Faith & Spirituality",
+"count": 1
+},
+{
+"truth": "World Politics",
+"predicted": "International",
+"count": 3
+},
+{
+"truth": "World Politics",
+"predicted": "U.S. Politics",
+"count": 5
+},
+{
+"truth": "World Politics",
+"predicted": "World Politics",
+"count": 7
+}
+],
+"tokens": {
+"input": 7249113,
+"output": 644062
+}
+},
+"by_bestseller_tier": [
+{
+"group": 0,
+"posts": 6939,
+"scanned": 5038,
+"outcomes": {
+"disabled": 657,
+"scanned": 5038,
+"gated": 457,
+"too_short": 410,
+"unsupported": 369,
+"error": 8
+},
+"bands": {
+"fully_ai": 1357,
+"ai_assisted": 308,
+"partially_ai": 457,
+"mostly_human": 296,
+"human": 105,
+"fully_human": 2515
+},
+"fully_ai": {
+"k": 1357,
+"n": 5038,
+"p": 0.2693529178245335,
+"lo": 0.2572819076760401,
+"hi": 0.2817754082063152
+},
+"any_ai": {
+"k": 2523,
+"n": 5038,
+"p": 0.500793965859468,
+"lo": 0.4869917134408805,
+"hi": 0.514595008363311
+},
+"mean_fraction_ai": 0.4080091306073839
+},
+{
+"group": 100,
+"posts": 278,
+"scanned": 104,
+"outcomes": {
+"unsupported": 15,
+"scanned": 104,
+"gated": 138,
+"too_short": 5,
+"disabled": 15,
+"error": 1
+},
+"bands": {
+"fully_ai": 12,
+"ai_assisted": 6,
+"partially_ai": 11,
+"mostly_human": 10,
+"human": 6,
+"fully_human": 59
+},
+"fully_ai": {
+"k": 12,
+"n": 104,
+"p": 0.11538461538461539,
+"lo": 0.0672491122978073,
+"hi": 0.1909221314522854
+},
+"any_ai": {
+"k": 45,
+"n": 104,
+"p": 0.4326923076923077,
+"lo": 0.3415484367913815,
+"hi": 0.5286315308648847
+},
+"mean_fraction_ai": 0.27826923076923077
+},
+{
+"group": 1000,
+"posts": 75,
+"scanned": 25,
+"outcomes": {
+"gated": 36,
+"scanned": 25,
+"unsupported": 10,
+"too_short": 1,
+"disabled": 3
+},
+"bands": {
+"fully_ai": 1,
+"ai_assisted": 0,
+"partially_ai": 1,
+"mostly_human": 2,
+"human": 0,
+"fully_human": 21
+},
+"fully_ai": {
+"k": 1,
+"n": 25,
+"p": 0.04,
+"lo": 0.007096050386699165,
+"hi": 0.19544472405022525
+},
+"any_ai": {
+"k": 4,
+"n": 25,
+"p": 0.16,
+"lo": 0.06403347608577989,
+"hi": 0.34654013980238163
+},
+"mean_fraction_ai": 0.0716
+},
+{
+"group": 10000,
+"posts": 13,
 "scanned": 5,
 "outcomes": {
+"gated": 6,
 "scanned": 5,
-"too_short": 1,
-"gated": 1
+"unsupported": 1,
+"too_short": 1
 },
 "bands": {
 "fully_ai": 0,
@@ -2790,1509 +6075,291 @@
 "hi": 0.43449149475208104
 },
 "mean_fraction_ai": 0.0
-},
-{
-"group": "Faith & Spirituality",
-"posts": 6,
-"scanned": 2,
-"outcomes": {
-"gated": 3,
-"scanned": 2,
-"unsupported": 1
-},
-"bands": {
-"fully_ai": 0,
-"ai_assisted": 0,
-"partially_ai": 0,
-"mostly_human": 0,
-"human": 0,
-"fully_human": 2
-},
-"fully_ai": {
-"k": 0,
-"n": 2,
-"p": 0.0,
-"lo": 0.0,
-"hi": 0.6576280471103807
-},
-"any_ai": {
-"k": 0,
-"n": 2,
-"p": 0.0,
-"lo": 0.0,
-"hi": 0.6576280471103807
-},
-"mean_fraction_ai": 0.0
-},
-{
-"group": "Humor",
-"posts": 6,
-"scanned": 3,
-"outcomes": {
-"scanned": 3,
-"gated": 2,
-"too_short": 1
-},
-"bands": {
-"fully_ai": 0,
-"ai_assisted": 0,
-"partially_ai": 0,
-"mostly_human": 0,
-"human": 0,
-"fully_human": 3
-},
-"fully_ai": {
-"k": 0,
-"n": 3,
-"p": 0.0,
-"lo": 0.0,
-"hi": 0.5615060804490177
-},
-"any_ai": {
-"k": 0,
-"n": 3,
-"p": 0.0,
-"lo": 0.0,
-"hi": 0.5615060804490177
-},
-"mean_fraction_ai": 0.0
-},
-{
-"group": "Science",
-"posts": 6,
-"scanned": 3,
-"outcomes": {
-"gated": 1,
-"scanned": 3,
-"unsupported": 2
-},
-"bands": {
-"fully_ai": 1,
-"ai_assisted": 2,
-"partially_ai": 0,
-"mostly_human": 0,
-"human": 0,
-"fully_human": 0
-},
-"fully_ai": {
-"k": 1,
-"n": 3,
-"p": 0.3333333333333333,
-"lo": 0.0614903152761605,
-"hi": 0.7923450448735121
-},
-"any_ai": {
-"k": 3,
-"n": 3,
-"p": 1.0,
-"lo": 0.43849391955098227,
-"hi": 1.0
-},
-"mean_fraction_ai": 0.9566666666666667
-},
-{
-"group": "Health Politics",
-"posts": 6,
-"scanned": 3,
-"outcomes": {
-"scanned": 3,
-"unsupported": 2,
-"gated": 1
-},
-"bands": {
-"fully_ai": 0,
-"ai_assisted": 0,
-"partially_ai": 0,
-"mostly_human": 2,
-"human": 1,
-"fully_human": 0
-},
-"fully_ai": {
-"k": 0,
-"n": 3,
-"p": 0.0,
-"lo": 0.0,
-"hi": 0.5615060804490177
-},
-"any_ai": {
-"k": 3,
-"n": 3,
-"p": 1.0,
-"lo": 0.43849391955098227,
-"hi": 1.0
-},
-"mean_fraction_ai": 0.18333333333333332
-},
-{
-"group": "Film & TV",
-"posts": 5,
-"scanned": 3,
-"outcomes": {
-"too_short": 1,
-"gated": 1,
-"scanned": 3
-},
-"bands": {
-"fully_ai": 0,
-"ai_assisted": 0,
-"partially_ai": 1,
-"mostly_human": 1,
-"human": 0,
-"fully_human": 1
-},
-"fully_ai": {
-"k": 0,
-"n": 3,
-"p": 0.0,
-"lo": 0.0,
-"hi": 0.5615060804490177
-},
-"any_ai": {
-"k": 2,
-"n": 3,
-"p": 0.6666666666666666,
-"lo": 0.2076549551264879,
-"hi": 0.9385096847238394
-},
-"mean_fraction_ai": 0.23666666666666666
-},
-{
-"group": "World Politics",
-"posts": 5,
-"scanned": 1,
-"outcomes": {
-"unsupported": 1,
-"scanned": 1,
-"gated": 2,
-"disabled": 1
-},
-"bands": {
-"fully_ai": 0,
-"ai_assisted": 0,
-"partially_ai": 0,
-"mostly_human": 0,
-"human": 0,
-"fully_human": 1
-},
-"fully_ai": {
-"k": 0,
-"n": 1,
-"p": 0.0,
-"lo": 0.0,
-"hi": 0.7934567085261071
-},
-"any_ai": {
-"k": 0,
-"n": 1,
-"p": 0.0,
-"lo": 0.0,
-"hi": 0.7934567085261071
-},
-"mean_fraction_ai": 0.0
-},
-{
-"group": "Crypto",
-"posts": 4,
-"scanned": 3,
-"outcomes": {
-"scanned": 3,
-"gated": 1
-},
-"bands": {
-"fully_ai": 0,
-"ai_assisted": 0,
-"partially_ai": 1,
-"mostly_human": 0,
-"human": 0,
-"fully_human": 2
-},
-"fully_ai": {
-"k": 0,
-"n": 3,
-"p": 0.0,
-"lo": 0.0,
-"hi": 0.5615060804490177
-},
-"any_ai": {
-"k": 1,
-"n": 3,
-"p": 0.3333333333333333,
-"lo": 0.0614903152761605,
-"hi": 0.7923450448735121
-},
-"mean_fraction_ai": 0.19666666666666666
-},
-{
-"group": "Home & Garden",
-"posts": 3,
-"scanned": 0,
-"outcomes": {
-"gated": 2,
-"too_short": 1
-},
-"bands": {
-"fully_ai": 0,
-"ai_assisted": 0,
-"partially_ai": 0,
-"mostly_human": 0,
-"human": 0,
-"fully_human": 0
-},
-"fully_ai": {
-"k": 0,
-"n": 0,
-"p": null,
-"lo": 0.0,
-"hi": 0.0
-},
-"any_ai": {
-"k": 0,
-"n": 0,
-"p": null,
-"lo": 0.0,
-"hi": 0.0
-},
-"mean_fraction_ai": null
-},
-{
-"group": "International",
-"posts": 3,
-"scanned": 2,
-"outcomes": {
-"gated": 1,
-"scanned": 2
-},
-"bands": {
-"fully_ai": 0,
-"ai_assisted": 0,
-"partially_ai": 0,
-"mostly_human": 1,
-"human": 0,
-"fully_human": 1
-},
-"fully_ai": {
-"k": 0,
-"n": 2,
-"p": 0.0,
-"lo": 0.0,
-"hi": 0.6576280471103807
-},
-"any_ai": {
-"k": 1,
-"n": 2,
-"p": 0.5,
-"lo": 0.09452865480086614,
-"hi": 0.9054713451991339
-},
-"mean_fraction_ai": 0.045
 }
 ],
-"by_category_llm": [
-{
-"group": "unknown",
-"posts": 3809,
-"scanned": 2611,
-"outcomes": {
-"scanned": 2611,
-"disabled": 344,
-"gated": 331,
-"too_short": 220,
-"pending": 98,
-"unsupported": 200,
-"error": 5
-},
-"bands": {
-"fully_ai": 677,
-"ai_assisted": 150,
-"partially_ai": 254,
-"mostly_human": 158,
-"human": 57,
-"fully_human": 1315
-},
-"fully_ai": {
-"k": 677,
-"n": 2611,
-"p": 0.2592876292608196,
-"lo": 0.24283987891859482,
-"hi": 0.2764426657678596
-},
-"any_ai": {
-"k": 1296,
-"n": 2611,
-"p": 0.4963615472998851,
-"lo": 0.4772026395123704,
-"hi": 0.5155311459681726
-},
-"mean_fraction_ai": 0.39870930677901184
-}
-],
-"categories": [
-{
-"name": "Art & Illustration",
-"slug": "art",
-"url": "https://substack.com/leaderboard/art",
-"ranked": 525,
-"publications": 7,
-"posts": 7,
-"scanned": 5,
-"any_ai": 0,
-"fully_ai": 0
-},
-{
-"name": "Business",
-"slug": "business",
-"url": "https://substack.com/leaderboard/business",
-"ranked": 525,
-"publications": 7,
-"posts": 7,
-"scanned": 2,
-"any_ai": 2,
-"fully_ai": 0
-},
-{
-"name": "Climate & Environment",
-"slug": "climate",
-"url": "https://substack.com/leaderboard/climate",
-"ranked": 525,
-"publications": 8,
-"posts": 8,
-"scanned": 3,
-"any_ai": 0,
-"fully_ai": 0
-},
-{
-"name": "Comics",
-"slug": "comics",
-"url": "https://substack.com/leaderboard/comics",
-"ranked": 255,
-"publications": 2,
-"posts": 2,
-"scanned": 2,
-"any_ai": 0,
-"fully_ai": 0
-},
-{
-"name": "Crypto",
-"slug": "crypto",
-"url": "https://substack.com/leaderboard/crypto",
-"ranked": 248,
-"publications": 3,
-"posts": 4,
-"scanned": 3,
-"any_ai": 1,
-"fully_ai": 0
-},
-{
-"name": "Culture",
-"slug": "culture",
-"url": "https://substack.com/leaderboard/culture",
-"ranked": 525,
-"publications": 10,
-"posts": 11,
-"scanned": 4,
-"any_ai": 1,
-"fully_ai": 1
-},
-{
-"name": "Design",
-"slug": "design",
-"url": "https://substack.com/leaderboard/design",
-"ranked": 525,
-"publications": 7,
-"posts": 7,
-"scanned": 0,
-"any_ai": 0,
-"fully_ai": 0
-},
-{
-"name": "Education",
-"slug": "education",
-"url": "https://substack.com/leaderboard/education",
-"ranked": 525,
-"publications": 9,
-"posts": 9,
-"scanned": 6,
-"any_ai": 3,
-"fully_ai": 1
-},
-{
-"name": "Faith & Spirituality",
-"slug": "faith",
-"url": "https://substack.com/leaderboard/faith",
-"ranked": 525,
-"publications": 6,
-"posts": 6,
-"scanned": 2,
-"any_ai": 0,
-"fully_ai": 0
-},
-{
-"name": "Fashion & Beauty",
-"slug": "fashionandbeauty",
-"url": "https://substack.com/leaderboard/fashionandbeauty",
-"ranked": 525,
-"publications": 2,
-"posts": 2,
-"scanned": 1,
-"any_ai": 0,
-"fully_ai": 0
-},
-{
-"name": "Fiction",
-"slug": "fiction",
-"url": "https://substack.com/leaderboard/fiction",
-"ranked": 525,
-"publications": 9,
-"posts": 9,
-"scanned": 4,
-"any_ai": 0,
-"fully_ai": 0
-},
-{
-"name": "Film & TV",
-"slug": "film-and-tv",
-"url": "https://substack.com/leaderboard/film-and-tv",
-"ranked": 525,
-"publications": 5,
-"posts": 5,
-"scanned": 3,
-"any_ai": 2,
-"fully_ai": 0
-},
-{
-"name": "Finance",
-"slug": "finance",
-"url": "https://substack.com/leaderboard/finance",
-"ranked": 525,
-"publications": 16,
-"posts": 16,
-"scanned": 6,
-"any_ai": 2,
-"fully_ai": 1
-},
-{
-"name": "Food & Drink",
-"slug": "food",
-"url": "https://substack.com/leaderboard/food",
-"ranked": 525,
-"publications": 7,
-"posts": 8,
-"scanned": 4,
-"any_ai": 3,
-"fully_ai": 2
-},
-{
-"name": "Games",
-"slug": "games",
-"url": "https://substack.com/leaderboard/games",
-"ranked": 108,
-"publications": 2,
-"posts": 2,
-"scanned": 2,
-"any_ai": 2,
-"fully_ai": 0
-},
-{
-"name": "Health & Wellness",
-"slug": "health",
-"url": "https://substack.com/leaderboard/health",
-"ranked": 525,
-"publications": 11,
-"posts": 11,
-"scanned": 2,
-"any_ai": 1,
-"fully_ai": 0
-},
-{
-"name": "Health Politics",
-"slug": "health-politics",
-"url": "https://substack.com/leaderboard/health-politics",
-"ranked": 368,
-"publications": 6,
-"posts": 6,
-"scanned": 3,
-"any_ai": 3,
-"fully_ai": 0
-},
-{
-"name": "History",
-"slug": "history",
-"url": "https://substack.com/leaderboard/history",
-"ranked": 525,
-"publications": 12,
-"posts": 12,
-"scanned": 7,
-"any_ai": 2,
-"fully_ai": 0
-},
-{
-"name": "Home & Garden",
-"slug": "home-garden",
-"url": "https://substack.com/leaderboard/home-garden",
-"ranked": 313,
-"publications": 3,
-"posts": 3,
-"scanned": 0,
-"any_ai": 0,
-"fully_ai": 0
-},
-{
-"name": "Humor",
-"slug": "humor",
-"url": "https://substack.com/leaderboard/humor",
-"ranked": 525,
-"publications": 6,
-"posts": 6,
-"scanned": 3,
-"any_ai": 0,
-"fully_ai": 0
-},
-{
-"name": "International",
-"slug": "international",
-"url": "https://substack.com/leaderboard/international",
-"ranked": 511,
-"publications": 3,
-"posts": 3,
-"scanned": 2,
-"any_ai": 1,
-"fully_ai": 0
-},
-{
-"name": "Literature",
-"slug": "literature",
-"url": "https://substack.com/leaderboard/literature",
-"ranked": 525,
-"publications": 8,
-"posts": 9,
-"scanned": 5,
-"any_ai": 3,
-"fully_ai": 0
-},
-{
-"name": "Music",
-"slug": "music",
-"url": "https://substack.com/leaderboard/music",
-"ranked": 525,
-"publications": 8,
-"posts": 10,
-"scanned": 4,
-"any_ai": 2,
-"fully_ai": 1
-},
-{
-"name": "News",
-"slug": "news",
-"url": "https://substack.com/leaderboard/news",
-"ranked": 525,
-"publications": 18,
-"posts": 19,
-"scanned": 6,
-"any_ai": 2,
-"fully_ai": 0
-},
-{
-"name": "Parenting",
-"slug": "parenting",
-"url": "https://substack.com/leaderboard/parenting",
-"ranked": 525,
-"publications": 8,
-"posts": 8,
-"scanned": 4,
-"any_ai": 2,
-"fully_ai": 2
-},
-{
-"name": "Philosophy",
-"slug": "philosophy",
-"url": "https://substack.com/leaderboard/philosophy",
-"ranked": 525,
-"publications": 7,
-"posts": 9,
-"scanned": 1,
-"any_ai": 1,
-"fully_ai": 0
-},
-{
-"name": "Podcasts",
-"slug": "podcast",
-"url": "https://substack.com/leaderboard/podcast",
-"ranked": 525,
-"publications": 12,
-"posts": 12,
-"scanned": 3,
-"any_ai": 2,
-"fully_ai": 1
-},
-{
-"name": "Science",
-"slug": "science",
-"url": "https://substack.com/leaderboard/science",
-"ranked": 525,
-"publications": 6,
-"posts": 6,
-"scanned": 3,
-"any_ai": 3,
-"fully_ai": 1
-},
-{
-"name": "Sports",
-"slug": "sports",
-"url": "https://substack.com/leaderboard/sports",
-"ranked": 525,
-"publications": 18,
-"posts": 18,
-"scanned": 5,
-"any_ai": 2,
-"fully_ai": 0
-},
-{
-"name": "Technology",
-"slug": "technology",
-"url": "https://substack.com/leaderboard/technology",
-"ranked": 525,
-"publications": 7,
-"posts": 7,
-"scanned": 2,
-"any_ai": 1,
-"fully_ai": 1
-},
-{
-"name": "Travel",
-"slug": "travel",
-"url": "https://substack.com/leaderboard/travel",
-"ranked": 525,
-"publications": 7,
-"posts": 7,
-"scanned": 5,
-"any_ai": 2,
-"fully_ai": 0
-},
-{
-"name": "U.S. Politics",
-"slug": "us-politics",
-"url": "https://substack.com/leaderboard/us-politics",
-"ranked": 525,
-"publications": 25,
-"posts": 25,
-"scanned": 14,
-"any_ai": 1,
-"fully_ai": 0
-},
-{
-"name": "World Politics",
-"slug": "world-politics",
-"url": "https://substack.com/leaderboard/world-politics",
-"ranked": 525,
-"publications": 5,
-"posts": 5,
-"scanned": 1,
-"any_ai": 0,
-"fully_ai": 0
-}
-],
-"classifier": {
-"model": null,
-"classified": 0,
-"errors": 0,
-"coverage": {
-"k": 0,
-"n": 3809,
-"p": 0.0,
-"lo": 0.0,
-"hi": 0.0010075425110762535
-},
-"checks": 0,
-"checks_outside_sample": 0,
-"checks_in_sample": 0,
-"agreement": {
-"k": 0,
-"n": 0,
-"p": null,
-"lo": 0.0,
-"hi": 0.0
-},
-"top2_agreement": {
-"k": 0,
-"n": 0,
-"p": null,
-"lo": 0.0,
-"hi": 0.0
-},
-"agreement_high_confidence": {
-"k": 0,
-"n": 0,
-"p": null,
-"lo": 0.0,
-"hi": 0.0
-},
-"per_category": [
-{
-"category": "Art & Illustration",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "Business",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "Climate & Environment",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "Comics",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "Crypto",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "Culture",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "Design",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "Education",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "Faith & Spirituality",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "Fashion & Beauty",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "Fiction",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "Film & TV",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "Finance",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "Food & Drink",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "Games",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "Health & Wellness",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "Health Politics",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "History",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "Home & Garden",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "Humor",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "International",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "Literature",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "Music",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "News",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "Parenting",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "Philosophy",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "Podcasts",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "Science",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "Sports",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "Technology",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "Travel",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "U.S. Politics",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-},
-{
-"category": "World Politics",
-"checks": 0,
-"correct": 0,
-"recall": null,
-"top2_recall": null,
-"predicted": 0,
-"precision": null,
-"sampled_publications": 0
-}
-],
-"confusion": [],
-"tokens": {
-"input": 0,
-"output": 0
-}
-},
-"by_bestseller_tier": [
-{
-"group": 0,
-"posts": 3622,
-"scanned": 2547,
-"outcomes": {
-"scanned": 2547,
-"disabled": 334,
-"gated": 238,
-"too_short": 217,
-"pending": 92,
-"unsupported": 190,
-"error": 4
-},
-"bands": {
-"fully_ai": 673,
-"ai_assisted": 149,
-"partially_ai": 249,
-"mostly_human": 153,
-"human": 52,
-"fully_human": 1271
-},
-"fully_ai": {
-"k": 673,
-"n": 2547,
-"p": 0.26423243031016885,
-"lo": 0.24747272448145013,
-"hi": 0.2817022740758888
-},
-"any_ai": {
-"k": 1276,
-"n": 2547,
-"p": 0.5009815469179427,
-"lo": 0.48157641591069006,
-"hi": 0.5203837214808282
-},
-"mean_fraction_ai": 0.40457008244994114
-},
-{
-"group": 100,
-"posts": 145,
-"scanned": 52,
-"outcomes": {
-"gated": 72,
-"scanned": 52,
-"unsupported": 7,
-"pending": 3,
-"too_short": 2,
-"disabled": 8,
-"error": 1
-},
-"bands": {
-"fully_ai": 4,
-"ai_assisted": 1,
-"partially_ai": 5,
-"mostly_human": 5,
-"human": 5,
-"fully_human": 32
-},
-"fully_ai": {
-"k": 4,
-"n": 52,
-"p": 0.07692307692307693,
-"lo": 0.03031885429734589,
-"hi": 0.1817381068212467
-},
-"any_ai": {
-"k": 20,
-"n": 52,
-"p": 0.38461538461538464,
-"lo": 0.26470271334885215,
-"hi": 0.5204037305925822
-},
-"mean_fraction_ai": 0.20365384615384616
-},
-{
-"group": 1000,
-"posts": 35,
-"scanned": 10,
-"outcomes": {
-"gated": 19,
-"scanned": 10,
-"unsupported": 2,
-"pending": 2,
-"disabled": 2
-},
-"bands": {
-"fully_ai": 0,
-"ai_assisted": 0,
-"partially_ai": 0,
-"mostly_human": 0,
-"human": 0,
-"fully_human": 10
-},
-"fully_ai": {
-"k": 0,
-"n": 10,
-"p": 0.0,
-"lo": 0.0,
-"hi": 0.2775401687666166
-},
-"any_ai": {
-"k": 0,
-"n": 10,
-"p": 0.0,
-"lo": 0.0,
-"hi": 0.2775401687666166
-},
-"mean_fraction_ai": 0.0
-},
-{
-"group": 10000,
-"posts": 7,
-"scanned": 2,
-"outcomes": {
-"gated": 2,
-"scanned": 2,
-"pending": 1,
-"unsupported": 1,
-"too_short": 1
-},
-"bands": {
-"fully_ai": 0,
-"ai_assisted": 0,
-"partially_ai": 0,
-"mostly_human": 0,
-"human": 0,
-"fully_human": 2
-},
-"fully_ai": {
-"k": 0,
-"n": 2,
-"p": 0.0,
-"lo": 0.0,
-"hi": 0.6576280471103807
-},
-"any_ai": {
-"k": 0,
-"n": 2,
-"p": 0.0,
-"lo": 0.0,
-"hi": 0.6576280471103807
-},
-"mean_fraction_ai": 0.0
-}
-],
-"disclosures": 286,
+"disclosures": 571,
 "frequency": {
 "window_days": 105,
 "all": {
-"publications": 3648,
+"publications": 7027,
 "median_rate_before": 0.26666666666666666,
 "median_rate_after": 0.9333333333333333,
-"mean_rate_before": 2.521217105263158,
-"mean_rate_after": 3.0677083333333335,
-"median_log_ratio": 0.6583722663833351,
-"weighted_mean_rate_before": 0.2327011169919337,
-"weighted_mean_rate_after": 0.3463895065308364,
+"mean_rate_before": 2.3903609885679047,
+"mean_rate_after": 3.280166975001186,
+"median_log_ratio": 0.7410032017375805,
+"weighted_mean_rate_before": 0.22941210436640475,
+"weighted_mean_rate_after": 0.34540454043350405,
 "weighted_median_log_ratio": 0.8472978603872034,
-"weighted_share_started": 0.589358530604556,
-"weighted_share_up": 0.7144940021014008,
-"stopped": 3,
-"started": 1404,
-"median_wordcount_before": 765,
-"median_wordcount_after": 770,
+"weighted_share_started": 0.60476153344871,
+"weighted_share_up": 0.7303312334323353,
+"stopped": 5,
+"started": 2717,
+"median_wordcount_before": 770,
+"median_wordcount_after": 771,
 "median_reactions_before": 1,
 "median_reactions_after": 1,
 "median_comments_before": 0,
 "median_comments_after": 0,
-"up": 2528,
-"down": 877
+"up": 4952,
+"down": 1659
 },
 "by_any_ai": {
 "with_ai_detected": {
-"publications": 1263,
+"publications": 2466,
 "median_rate_before": 0.13333333333333333,
 "median_rate_after": 1.0,
-"mean_rate_before": 2.567748746371074,
-"mean_rate_after": 3.343995777249934,
-"median_log_ratio": 0.8472978603872034,
-"weighted_mean_rate_before": 0.19968681283953238,
-"weighted_mean_rate_after": 0.3385049984303443,
+"mean_rate_before": 2.3648553663152203,
+"mean_rate_after": 3.788753717220871,
+"median_log_ratio": 0.8472978603872037,
+"weighted_mean_rate_before": 0.20742469645017575,
+"weighted_mean_rate_after": 0.35194028500605706,
 "weighted_median_log_ratio": 0.8472978603872034,
-"weighted_share_started": 0.6407900005958366,
-"weighted_share_up": 0.7540926138334016,
-"stopped": 0,
-"started": 551,
-"median_wordcount_before": 857,
-"median_wordcount_after": 921,
+"weighted_share_started": 0.6395666890736821,
+"weighted_share_up": 0.7576834584990517,
+"stopped": 1,
+"started": 1073,
+"median_wordcount_before": 850,
+"median_wordcount_after": 925,
 "median_reactions_before": 1,
 "median_reactions_after": 0,
 "median_comments_before": 0,
 "median_comments_after": 0,
-"up": 929,
-"down": 264
+"up": 1848,
+"down": 503
 },
 "none_detected": {
-"publications": 1302,
-"median_rate_before": 0.2,
+"publications": 2550,
+"median_rate_before": 0.13333333333333333,
 "median_rate_after": 0.6,
-"mean_rate_before": 1.4036866359447004,
-"mean_rate_after": 1.6769073220686126,
-"median_log_ratio": 0.6690496289808847,
-"weighted_mean_rate_before": 0.19208397802277344,
-"weighted_mean_rate_after": 0.28418511533719476,
+"mean_rate_before": 1.5366013071895426,
+"mean_rate_after": 2.0632156862745097,
+"median_log_ratio": 0.7375989431307789,
+"weighted_mean_rate_before": 0.18498467774394356,
+"weighted_mean_rate_after": 0.27951383094888604,
 "weighted_median_log_ratio": 0.8472978603872034,
-"weighted_share_started": 0.5540161445942969,
-"weighted_share_up": 0.6817192229895781,
+"weighted_share_started": 0.5843688058458202,
+"weighted_share_up": 0.7118145823545643,
 "stopped": 0,
-"started": 519,
-"median_wordcount_before": 737,
-"median_wordcount_after": 677,
+"started": 1023,
+"median_wordcount_before": 750,
+"median_wordcount_after": 680,
 "median_reactions_before": 2,
 "median_reactions_after": 2,
 "median_comments_before": 0,
 "median_comments_after": 0,
-"up": 897,
-"down": 295
+"up": 1786,
+"down": 554
 }
 },
 "by_subs_tier": {
 "<10": {
-"publications": 1361,
+"publications": 2615,
 "median_rate_before": 0.0,
-"median_rate_after": 0.4666666666666667,
-"mean_rate_before": 1.2517266715650257,
-"mean_rate_after": 1.8751898114131764,
+"median_rate_after": 0.4,
+"mean_rate_before": 1.160152963671128,
+"mean_rate_after": 2.2046144040790314,
 "median_log_ratio": 1.2992829841302609,
-"weighted_mean_rate_before": 0.07963384343667865,
-"weighted_mean_rate_after": 0.21632248238121746,
+"weighted_mean_rate_before": 0.07780372848324543,
+"weighted_mean_rate_after": 0.21428655970647192,
 "weighted_median_log_ratio": 0.8472978603872034,
-"weighted_share_started": 0.7707893026385798,
-"weighted_share_up": 0.835632476303914,
+"weighted_share_started": 0.7897238002670192,
+"weighted_share_up": 0.8499938483994303,
 "stopped": 0,
-"started": 904,
-"median_wordcount_before": 662,
-"median_wordcount_after": 654,
+"started": 1759,
+"median_wordcount_before": 681,
+"median_wordcount_after": 644,
 "median_reactions_before": 0,
 "median_reactions_after": 0,
 "median_comments_before": 0,
 "median_comments_after": 0,
-"up": 1149,
-"down": 150
+"up": 2237,
+"down": 276
 },
 "10-99": {
-"publications": 926,
+"publications": 1876,
 "median_rate_before": 0.26666666666666666,
-"median_rate_after": 0.8666666666666667,
-"mean_rate_before": 2.012167026637869,
-"mean_rate_after": 2.3935205183585313,
-"median_log_ratio": 0.6493445579015523,
-"weighted_mean_rate_before": 0.27527798155382266,
-"weighted_mean_rate_after": 0.38907336334585774,
+"median_rate_after": 0.8,
+"mean_rate_before": 1.5903340440653875,
+"mean_rate_after": 2.2089907604832977,
+"median_log_ratio": 0.6130086828580777,
+"weighted_mean_rate_before": 0.29370417045429037,
+"weighted_mean_rate_after": 0.3942684939113636,
 "weighted_median_log_ratio": 0.5465437063680698,
-"weighted_share_started": 0.40312407715726156,
-"weighted_share_up": 0.5965308308449682,
+"weighted_share_started": 0.401645221305771,
+"weighted_share_up": 0.6025140635767451,
 "stopped": 1,
-"started": 315,
-"median_wordcount_before": 696,
-"median_wordcount_after": 755,
+"started": 620,
+"median_wordcount_before": 713,
+"median_wordcount_after": 766,
 "median_reactions_before": 1,
 "median_reactions_after": 1,
 "median_comments_before": 0,
 "median_comments_after": 0,
-"up": 635,
-"down": 228
+"up": 1287,
+"down": 480
 },
 "100-999": {
-"publications": 647,
-"median_rate_before": 1.0,
+"publications": 1203,
+"median_rate_before": 0.9333333333333333,
 "median_rate_after": 1.2666666666666666,
-"mean_rate_before": 3.4591447707367338,
-"mean_rate_after": 3.9363214837712523,
-"median_log_ratio": 0.06559728248581327,
-"weighted_mean_rate_before": 0.6094788872243572,
-"weighted_mean_rate_after": 0.6394816749713598,
+"mean_rate_before": 3.4455527847049043,
+"mean_rate_after": 4.473316708229426,
+"median_log_ratio": 0.12921173148000606,
+"weighted_mean_rate_before": 0.5739541783578569,
+"weighted_mean_rate_after": 0.6489410222950601,
 "weighted_median_log_ratio": 0.0,
-"weighted_share_started": 0.21042814975145635,
-"weighted_share_up": 0.44663885895769223,
-"stopped": 2,
-"started": 104,
-"median_wordcount_before": 810,
-"median_wordcount_after": 856,
+"weighted_share_started": 0.21869926330080008,
+"weighted_share_up": 0.4766549252541062,
+"stopped": 3,
+"started": 193,
+"median_wordcount_before": 796,
+"median_wordcount_after": 860,
 "median_reactions_before": 3,
 "median_reactions_after": 3,
 "median_comments_before": 0,
 "median_comments_after": 0,
-"up": 359,
-"down": 234
+"up": 701,
+"down": 408
 },
 "1k-9.9k": {
-"publications": 387,
-"median_rate_before": 1.5333333333333334,
-"median_rate_after": 1.9333333333333333,
-"mean_rate_before": 4.227734711455642,
-"mean_rate_after": 4.890439276485788,
-"median_log_ratio": 0.022347298691996618,
-"weighted_mean_rate_before": 0.9093794030938984,
-"weighted_mean_rate_after": 0.9267132945412041,
+"publications": 726,
+"median_rate_before": 1.6666666666666667,
+"median_rate_after": 2.066666666666667,
+"mean_rate_before": 4.733333333333333,
+"mean_rate_after": 5.19485766758494,
+"median_log_ratio": 0.027715399846546827,
+"weighted_mean_rate_before": 0.9066494202347214,
+"weighted_mean_rate_after": 0.9287652473872768,
 "weighted_median_log_ratio": 0.0,
-"weighted_share_started": 0.14681543421442841,
-"weighted_share_up": 0.4105357103464964,
-"stopped": 0,
-"started": 35,
-"median_wordcount_before": 933,
-"median_wordcount_after": 994,
+"weighted_share_started": 0.17633377914975124,
+"weighted_share_up": 0.44287429627590985,
+"stopped": 1,
+"started": 60,
+"median_wordcount_before": 969,
+"median_wordcount_after": 993,
 "median_reactions_before": 7,
-"median_reactions_after": 7,
+"median_reactions_after": 6,
 "median_comments_before": 0,
 "median_comments_after": 0,
-"up": 198,
-"down": 153
+"up": 377,
+"down": 285
 },
 "10k-99k": {
-"publications": 117,
+"publications": 215,
 "median_rate_before": 2.3333333333333335,
-"median_rate_after": 2.933333333333333,
-"mean_rate_before": 5.335612535612536,
-"mean_rate_after": 5.776638176638177,
-"median_log_ratio": 0.02981124346424136,
-"weighted_mean_rate_before": 1.0476400294835106,
-"weighted_mean_rate_after": 1.0565141937327172,
+"median_rate_after": 3.1333333333333333,
+"mean_rate_before": 6.111937984496124,
+"mean_rate_after": 6.641240310077519,
+"median_log_ratio": 0.028512266425094236,
+"weighted_mean_rate_before": 1.2100242215634294,
+"weighted_mean_rate_after": 1.2314789224926634,
 "weighted_median_log_ratio": 0.0,
-"weighted_share_started": 0.06034168688901436,
-"weighted_share_up": 0.3889806412933401,
+"weighted_share_started": 0.07953626544932647,
+"weighted_share_up": 0.43624620936622976,
 "stopped": 0,
-"started": 3,
-"median_wordcount_before": 950,
-"median_wordcount_after": 943,
-"median_reactions_before": 17,
-"median_reactions_after": 16,
+"started": 10,
+"median_wordcount_before": 976,
+"median_wordcount_after": 909,
+"median_reactions_before": 19,
+"median_reactions_after": 15,
 "median_comments_before": 1,
 "median_comments_after": 1,
-"up": 64,
-"down": 42
+"up": 118,
+"down": 79
 },
 "100k+": {
-"publications": 16,
-"median_rate_before": 3.6666666666666665,
-"median_rate_after": 5.4,
-"mean_rate_before": 11.083333333333334,
-"mean_rate_after": 11.3,
-"median_log_ratio": 0.1108826995787428,
-"weighted_mean_rate_before": 1.1019385401334612,
-"weighted_mean_rate_after": 1.3470580900183506,
+"publications": 30,
+"median_rate_before": 5.6,
+"median_rate_after": 6.8,
+"mean_rate_before": 10.87111111111111,
+"mean_rate_after": 11.1,
+"median_log_ratio": 0.04815566874823713,
+"weighted_mean_rate_before": 1.8492148033714977,
+"weighted_mean_rate_after": 2.0380313306146554,
 "weighted_median_log_ratio": 0.4519851237430574,
-"weighted_share_started": 0.07015927552178909,
-"weighted_share_up": 0.9270650509502611,
+"weighted_share_started": 0.056611981405962644,
+"weighted_share_up": 0.8118549285235407,
 "stopped": 0,
 "started": 1,
-"median_wordcount_before": 1618,
-"median_wordcount_after": 1524,
-"median_reactions_before": 73,
-"median_reactions_after": 68,
+"median_wordcount_before": 890,
+"median_wordcount_after": 1066,
+"median_reactions_before": 91,
+"median_reactions_after": 85,
 "median_comments_before": 3,
 "median_comments_after": 3,
-"up": 10,
-"down": 5
+"up": 17,
+"down": 12
 }
 },
 "existing": {
 "all": {
-"publications": 2229,
+"publications": 4290,
 "median_rate_before": 1.0666666666666667,
-"median_rate_after": 1.2,
-"mean_rate_before": 4.126244952893674,
-"mean_rate_after": 4.492178854493794,
-"median_log_ratio": 0.012012156448003434,
-"weighted_mean_rate_before": 0.597940467874944,
-"weighted_mean_rate_after": 0.5458115744226985,
+"median_rate_after": 1.2666666666666666,
+"mean_rate_before": 3.915400155400155,
+"mean_rate_after": 4.534281274281274,
+"median_log_ratio": 0.03592222970535766,
+"weighted_mean_rate_before": 0.6030183987266972,
+"weighted_mean_rate_after": 0.5556112061835017,
 "weighted_median_log_ratio": 0.0,
 "weighted_share_started": 0.0,
-"weighted_share_up": 0.32154363219996396,
-"stopped": 3,
+"weighted_share_up": 0.3300647087556471,
+"stopped": 5,
 "started": 0,
-"median_wordcount_before": 765,
-"median_wordcount_after": 819,
+"median_wordcount_before": 770,
+"median_wordcount_after": 837,
 "median_reactions_before": 1,
 "median_reactions_after": 2,
 "median_comments_before": 0,
 "median_comments_after": 0,
-"up": 1124,
-"down": 877
+"up": 2235,
+"down": 1659
 },
 "with_ai_detected": {
-"publications": 704,
+"publications": 1382,
 "median_rate_before": 1.0,
-"median_rate_after": 1.2666666666666666,
-"mean_rate_before": 4.606628787878788,
-"mean_rate_after": 5.225473484848485,
-"median_log_ratio": 0.07020425867324856,
-"weighted_mean_rate_before": 0.6109563931738902,
-"weighted_mean_rate_after": 0.5809715259065198,
-"weighted_median_log_ratio": 0.0,
+"median_rate_after": 1.3333333333333333,
+"mean_rate_before": 4.219778099372889,
+"mean_rate_after": 5.416497829232996,
+"median_log_ratio": 0.11954515064978273,
+"weighted_mean_rate_before": 0.6159241985056664,
+"weighted_mean_rate_after": 0.5881050456069672,
+"weighted_median_log_ratio": -0.023338282128487556,
 "weighted_share_started": 0.0,
-"weighted_share_up": 0.34665762318729754,
-"stopped": 0,
+"weighted_share_up": 0.35073440040383236,
+"stopped": 1,
 "started": 0,
-"median_wordcount_before": 857,
+"median_wordcount_before": 850,
 "median_wordcount_after": 987,
 "median_reactions_before": 1,
 "median_reactions_after": 1,
 "median_comments_before": 0,
 "median_comments_after": 0,
-"up": 378,
-"down": 264
+"up": 775,
+"down": 503
 },
 "none_detected": {
-"publications": 781,
-"median_rate_before": 0.6666666666666666,
+"publications": 1525,
+"median_rate_before": 0.7333333333333333,
 "median_rate_after": 0.8666666666666667,
-"mean_rate_before": 2.340076824583867,
-"mean_rate_after": 2.3862569355527103,
-"median_log_ratio": 0.0,
-"weighted_mean_rate_before": 0.43712500587020575,
-"weighted_mean_rate_after": 0.38852907015214483,
+"mean_rate_before": 2.5693989071038255,
+"mean_rate_after": 2.9199562841530056,
+"median_log_ratio": 0.009153381986487201,
+"weighted_mean_rate_before": 0.44862148056944434,
+"weighted_mean_rate_after": 0.4057121646856076,
 "weighted_median_log_ratio": 0.0,
 "weighted_share_started": 0.0,
-"weighted_share_up": 0.2906135611506459,
+"weighted_share_up": 0.3090791823786456,
 "stopped": 0,
 "started": 0,
-"median_wordcount_before": 737,
-"median_wordcount_after": 729,
+"median_wordcount_before": 750,
+"median_wordcount_after": 762,
 "median_reactions_before": 2,
 "median_reactions_after": 2,
 "median_comments_before": 0,
 "median_comments_after": 0,
-"up": 378,
-"down": 295
+"up": 763,
+"down": 554
 }
 },
 "selection_note": "Publications are reached through a random post from the after-window, so inclusion is proportional to posts after the cutoff; weighted_* figures use 1/(posts after) weights and describe publications that posted at least once after the cutoff. Publications that stopped posting before the cutoff cannot appear.",
@@ -4311,55 +6378,55 @@
 },
 {
 "lo": -2.5,
-"count": 0
+"count": 6
 },
 {
 "lo": -2.0,
-"count": 19
+"count": 39
 },
 {
 "lo": -1.5,
-"count": 56
+"count": 97
 },
 {
 "lo": -1.0,
-"count": 200
+"count": 366
 },
 {
 "lo": -0.5,
-"count": 601
+"count": 1150
 },
 {
 "lo": 0.0,
-"count": 841
+"count": 1564
 },
 {
 "lo": 0.5,
-"count": 482
+"count": 927
 },
 {
 "lo": 1.0,
-"count": 266
+"count": 584
 },
 {
 "lo": 1.5,
-"count": 256
+"count": 541
 },
 {
 "lo": 2.0,
-"count": 261
+"count": 504
 },
 {
 "lo": 2.5,
-"count": 194
+"count": 374
 },
 {
 "lo": 3.0,
-"count": 421
+"count": 553
 },
 {
 "lo": 3.5,
-"count": 11
+"count": 96
 }
 ]
 }
