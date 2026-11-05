@@ -106,7 +106,9 @@ def categories(ctx: Ctx, max_pages: int | None = None) -> None:
 def archive(ctx: Ctx, limit: int | None = None, refresh: bool = False) -> None:
     """Page each sampled publication's archive back to cutoff - window_days, storing every post's metadata
     (and, with the cookie, its stored AI flags). Pinned posts can appear out of order, so the stop rule is
-    'every post on the page is older than the window start', not 'the last one is'."""
+    'every post on the page is older than the window start', not 'the last one is'. Pages follow the server's
+    nextCursor (see substack.archive_page); a page repeating ids already seen also ends the crawl, which is
+    what caught the 2026-11-05 switch away from offset paging (every crawl then stopped at two pages)."""
     from datetime import datetime, timedelta
     cfg = ctx.settings["archive"]
     window = timedelta(days=int(cfg.get("window_days", 105)))
@@ -125,10 +127,10 @@ def archive(ctx: Ctx, limit: int | None = None, refresh: bool = False) -> None:
         pages = stored = 0
         reached = 0
         error = None
-        offset = 0
+        cursor: str | None = None
         seen: set[int] = set()
         while pages < max_pages:
-            r = substack.archive_page(ctx.client, host, offset, page_size, cookie)
+            r = substack.archive_page(ctx.client, host, cursor, page_size, cookie)
             ctx.bump("archive_requests")
             if r.status == 429 or r.status == 0:
                 error = f"http_{r.status}"
@@ -137,13 +139,14 @@ def archive(ctx: Ctx, limit: int | None = None, refresh: bool = False) -> None:
                 error = f"http_{r.status}"
                 break
             try:
-                posts = r.json()
+                parsed = substack.archive_posts(r.json())
             except ValueError:
                 error = "bad_json"
                 break
-            if not isinstance(posts, list):
+            if parsed is None:
                 error = "bad_shape"
                 break
+            posts, cursor = parsed
             pages += 1
             if not posts:
                 reached = 1   # ran off the end of the archive
@@ -165,7 +168,9 @@ def archive(ctx: Ctx, limit: int | None = None, refresh: bool = False) -> None:
             if all((p.get("post_date") or "") < start for p in posts if isinstance(p, dict)):
                 reached = 1
                 break
-            offset += len(posts)
+            if not cursor:
+                reached = 1   # the server reports no further page
+                break
         if error and error.startswith("http_429"):
             ctx.bump("archive_deferred")
             ctx.commit()

@@ -99,8 +99,9 @@ def _posts_from_pages(ctx: Ctx, refs: list[str], pub_id: int) -> list[dict[str, 
             page = json.loads(ctx.raw.get(ref))
         except Exception:
             continue
-        for p in page if isinstance(page, list) else []:
-            if isinstance(p, dict) and p.get("publication_id") == pub_id and p.get("id") is not None:
+        parsed = substack.archive_posts(page)
+        for p in parsed[0] if parsed else []:
+            if p.get("publication_id") == pub_id and p.get("id") is not None:
                 out[int(p["id"])] = {"title": p.get("title"), "subtitle": p.get("subtitle"), "description": p.get("description"),
                                      "type": p.get("type"), "post_date": p.get("post_date")}
     return sorted(out.values(), key=lambda p: p.get("post_date") or "", reverse=True)
@@ -122,15 +123,16 @@ def sample_dossier(ctx: Ctx, pub_id: int, max_posts: int) -> tuple[str, int]:
 def live_dossier(ctx: Ctx, host: str, pub_id: int, max_posts: int) -> tuple[str | None, int, str | None]:
     """Dossier for a publication outside the sample, from two requests: its newest archive page and the
     by-id record of its newest post (for the tagline and author bio). Returns (text, n_posts, error)."""
-    r = substack.archive_page(ctx.client, host, 0, max_posts, None)
+    r = substack.archive_page(ctx.client, host, None, max_posts, None)
     ctx.bump("validate_archive_requests")
     if not r.ok:
         return None, 0, f"archive_http_{r.status}"
     try:
-        page = r.json()
+        parsed = substack.archive_posts(r.json())
     except ValueError:
         return None, 0, "archive_bad_json"
-    if not isinstance(page, list) or not page:
+    page = parsed[0] if parsed else []
+    if not page:
         return None, 0, "archive_empty"
     ctx.store_raw(r)
     posts = [{"title": p.get("title"), "subtitle": p.get("subtitle"), "description": p.get("description"), "type": p.get("type"), "post_date": p.get("post_date")}

@@ -70,9 +70,24 @@ def category_page(client: Client, category_id: int | str, page: int) -> Response
     return client.get(f"https://substack.com/api/v1/category/public/{category_id}/all?page={page}")
 
 
-def archive_page(client: Client, host: str, offset: int, limit: int = 20, cookie: str | None = None) -> Response:
-    """A publication's archive, newest first. With a cookie each post carries the stored AI flags."""
-    return client.get(f"https://{host}/api/v1/archive?sort=new&search=&offset={offset}&limit={limit}", headers={"Cookie": cookie} if cookie else None)
+def archive_page(client: Client, host: str, cursor: str | None = None, limit: int = 50, cookie: str | None = None) -> Response:
+    """A publication's archive, newest first, paged by cursor. Substack dropped offset paging on 2026-11-05
+    (any offset above 0 returns [] while offset=0 still answers, so a crawl silently stops after one page);
+    its own archive page now sends `paging=cursor&cursor=<base64 {"post_date": ...}>` and gets back
+    {"posts": [...], "nextCursor": str | None}. limit is capped at 50 (400 above). With a cookie each post
+    carries the stored AI flags."""
+    url = f"https://{host}/api/v1/archive?sort=new&search=&limit={limit}&paging=cursor" + (f"&cursor={cursor}" if cursor else "")
+    return client.get(url, headers={"Cookie": cookie} if cookie else None)
+
+
+def archive_posts(page: Any) -> tuple[list[dict[str, Any]], str | None] | None:
+    """(posts, next cursor) from a decoded archive response: the cursor shape {"posts", "nextCursor"} or the
+    bare list the offset endpoint returned until 2026-11-05 (stored raw pages). None for any other shape."""
+    if isinstance(page, list):
+        return [p for p in page if isinstance(p, dict)], None
+    if isinstance(page, dict) and isinstance(page.get("posts"), list):
+        return [p for p in page["posts"] if isinstance(p, dict)], (page.get("nextCursor") or None)
+    return None
 
 
 def archive_post_fields(p: dict[str, Any], publication_id: int, fetched_at: str, raw_ref: str | None) -> dict[str, Any]:
