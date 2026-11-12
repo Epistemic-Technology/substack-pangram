@@ -70,6 +70,34 @@ def category_page(client: Client, category_id: int | str, page: int) -> Response
     return client.get(f"https://substack.com/api/v1/category/public/{category_id}/all?page={page}")
 
 
+def post_by_slug(client: Client, host: str, slug: str, cookie: str | None = None) -> Response:
+    """The full post record on its own host, body_html included (a paywall preview for posts the viewer
+    cannot read, with truncated_body_text set). With a cookie the AI-flag keys are present too."""
+    return client.get(f"https://{host}/api/v1/posts/{quote_plus(slug)}", headers={"Cookie": cookie} if cookie else None)
+
+
+def body_fields(pid: int, status: int, d: dict[str, Any] | None, run_id: int, raw_ref: str | None, fetched_at: str, error: str | None = None) -> dict[str, Any]:
+    from .text import html_to_text, word_count
+
+    d = d or {}
+    html = d.get("body_html") if isinstance(d.get("body_html"), str) else None
+    words = word_count(html_to_text(html)) if html else None
+    wc = _int(d.get("wordcount"))
+    # truncated_body_text is set on paid posts even when the full body is served, so truncation is judged by the
+    # word count alone: fewer than 80% of Substack's own count means a paywall preview.
+    truncated = None
+    if html is not None:
+        truncated = 1 if (wc and words is not None and words < 0.8 * wc) else 0
+    return {
+        "substack_post_id": pid, "fetched_at": fetched_at, "run_id": run_id, "http_status": status,
+        "body_chars": len(html) if html is not None else None, "body_words": words, "wordcount": wc, "truncated": truncated,
+        "reaction_count": _int(d.get("reaction_count")), "comment_count": _int(d.get("comment_count")), "restack_count": _int(d.get("restacks")),
+        "is_ai_generated_text": _flag(d["is_ai_generated_text"]) if "is_ai_generated_text" in d else None,
+        "is_ai_detection_disabled": _flag(d["is_ai_detection_disabled"]) if "is_ai_detection_disabled" in d else None,
+        "error": error, "raw_ref": raw_ref,
+    }
+
+
 def archive_page(client: Client, host: str, cursor: str | None = None, limit: int = 50, cookie: str | None = None) -> Response:
     """A publication's archive, newest first, paged by cursor. Substack dropped offset paging on 2026-11-05
     (any offset above 0 returns [] while offset=0 still answers, so a crawl silently stops after one page);

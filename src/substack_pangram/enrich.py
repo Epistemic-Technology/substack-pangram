@@ -103,7 +103,42 @@ def categories(ctx: Ctx, max_pages: int | None = None) -> None:
         log.info("category %s (%s): %d publications", c.get("name"), cid, len(seen))
 
 
-def archive(ctx: Ctx, limit: int | None = None, refresh: bool = False) -> None:
+def bodies(ctx: Ctx, limit: int | None = None, refresh: bool = False) -> None:
+    """Stage 5: the full record of every scanned post (detections.type = 'success'), body_html included, with
+    fresh engagement counts. One request per post on the publication's own host, with the cookie."""
+    sql = """SELECT p.substack_post_id, u.host, p.slug FROM posts p JOIN publications u ON u.substack_id=p.publication_id
+             JOIN detections d ON d.substack_post_id=p.substack_post_id AND d.type='success'
+             WHERE u.host IS NOT NULL AND p.slug IS NOT NULL""" + ("" if refresh else " AND p.substack_post_id NOT IN (SELECT substack_post_id FROM post_bodies WHERE error IS NULL)") + " ORDER BY p.substack_post_id"
+    rows = ctx.conn.execute(sql + (f" LIMIT {int(limit)}" if limit else "")).fetchall()
+    log.info("bodies for %d scanned posts", len(rows))
+    for row in rows:
+        pid, host, slug = int(row[0]), row[1], row[2]
+        r = substack.post_by_slug(ctx.client, host, slug, ctx.cookie)
+        ctx.bump("body_requests")
+        if r.status == 429 or r.status == 0:
+            ctx.bump(f"body_http_{r.status}")
+            ctx.commit()
+            continue   # left for the next run
+        d = None
+        error = None
+        if r.ok:
+            try:
+                d = r.json()
+            except ValueError:
+                error = "bad_json"
+            if d is not None and not isinstance(d, dict):
+                d, error = None, "bad_shape"
+        else:
+            error = f"http_{r.status}"
+        raw_ref = ctx.store_raw(r) if r.ok and d is not None else None
+        fields = substack.body_fields(pid, r.status, d, ctx.run_id, raw_ref, db.now(), error)
+        cols = list(fields)
+        ctx.conn.execute(f"INSERT OR REPLACE INTO post_bodies({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))})", [fields[c] for c in cols])
+        ctx.bump("body_error" if error else ("body_truncated" if fields["truncated"] else "body_ok"))
+        ctx.commit()
+
+
+def archive(ctx: Ctx, limit: int | None = None, refresh: bool = False, update: bool = False) -> None:
     """Page each sampled publication's archive back to cutoff - window_days, storing every post's metadata
     (and, with the cookie, its stored AI flags). Pinned posts can appear out of order, so the stop rule is
     'every post on the page is older than the window start', not 'the last one is'. Pages follow the server's
@@ -119,9 +154,16 @@ def archive(ctx: Ctx, limit: int | None = None, refresh: bool = False) -> None:
     st = cutoff - window
     start = st.strftime("%Y-%m-%dT%H:%M:%S.") + f"{st.microsecond // 1000:03d}Z"
     sql = """SELECT substack_id, host FROM publications WHERE host IS NOT NULL
-             AND substack_id IN (SELECT DISTINCT publication_id FROM posts WHERE post_date >= ?)""" + ("" if refresh else " AND archive_fetched_at IS NULL") + " ORDER BY substack_id"
+             AND substack_id IN (SELECT DISTINCT publication_id FROM posts WHERE post_date >= ?)"""
+    if update:
+        # Bring crawled archives up to date: newest pages again until one holds only posts already stored, which
+        # also refreshes the counts and AI flags of the recent posts on those pages.
+        sql += " AND archive_fetched_at IS NOT NULL AND (archive_updated_at IS NULL OR archive_updated_at < archive_fetched_at)"
+    elif not refresh:
+        sql += " AND archive_fetched_at IS NULL"
+    sql += " ORDER BY substack_id"
     rows = ctx.conn.execute(sql + (f" LIMIT {int(limit)}" if limit else ""), (ctx.cutoff,)).fetchall()
-    log.info("archives for %d publications back to %s", len(rows), start)
+    log.info("archives for %d publications back to %s%s", len(rows), start, " (update: newest pages only)" if update else "")
     for row in rows:
         sid, host = int(row[0]), row[1]
         pages = stored = 0
@@ -129,6 +171,8 @@ def archive(ctx: Ctx, limit: int | None = None, refresh: bool = False) -> None:
         error = None
         cursor: str | None = None
         seen: set[int] = set()
+        known: set[int] = {int(r[0]) for r in ctx.conn.execute("SELECT post_id FROM archive_posts WHERE publication_id=?", (sid,))} if update else set()
+        new = 0
         while pages < max_pages:
             r = substack.archive_page(ctx.client, host, cursor, page_size, cookie)
             ctx.bump("archive_requests")
@@ -164,7 +208,12 @@ def archive(ctx: Ctx, limit: int | None = None, refresh: bool = False) -> None:
                 cols = list(fields)
                 ctx.conn.execute(f"INSERT OR REPLACE INTO archive_posts({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))})", [fields[c] for c in cols])
                 stored += 1
+                if update and int(p["id"]) not in known:
+                    new += 1
             ctx.commit()
+            if update and ids <= known:
+                reached = 1   # this page held nothing new; everything older is already stored
+                break
             if all((p.get("post_date") or "") < start for p in posts if isinstance(p, dict)):
                 reached = 1
                 break
@@ -175,6 +224,17 @@ def archive(ctx: Ctx, limit: int | None = None, refresh: bool = False) -> None:
             ctx.bump("archive_deferred")
             ctx.commit()
             continue   # left unfetched for the next run
+        if update:
+            if error:
+                ctx.bump("archive_update_errors")
+                ctx.commit()
+                continue
+            ctx.conn.execute("UPDATE publications SET archive_updated_at=?, archive_posts=COALESCE(archive_posts, 0)+? WHERE substack_id=?", (db.now(), new, sid))
+            ctx.bump("archive_updated")
+            ctx.bump("archive_new_posts", new)
+            ctx.bump("archive_refreshed_posts", stored - new)
+            ctx.commit()
+            continue
         ctx.conn.execute("UPDATE publications SET archive_fetched_at=?, archive_pages=?, archive_posts=?, archive_reached_start=?, archive_error=? WHERE substack_id=?",
                          (db.now(), pages, stored, reached, error, sid))
         ctx.bump("archive_publications")

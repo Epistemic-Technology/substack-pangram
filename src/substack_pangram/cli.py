@@ -68,9 +68,10 @@ def screen(limit: int | None = None, wave: int | None = typer.Option(None, help=
 
 
 @app.command()
-def detect(limit: int | None = None, refresh: bool = typer.Option(False, help="Re-request posts that already have a result")) -> None:
+def detect(limit: int | None = None, refresh: bool = typer.Option(False, help="Re-request posts that already have a result"),
+           extra: bool = typer.Option(False, help="Scan the extra posts chosen by `extra` instead of the sampled posts")) -> None:
     """Stage 2: the stored Pangram result for every eligible post. Paced at settings.detect.interval_seconds."""
-    _run("detect", lambda ctx, limit=None, refresh=False: detect_mod.detect(ctx, limit, refresh), limit=limit, refresh=refresh)
+    _run("detect", detect_mod.detect, limit=limit, refresh=refresh, extra=extra)
 
 
 @app.command()
@@ -86,9 +87,21 @@ def categories(max_pages: int | None = None) -> None:
 
 
 @app.command()
-def archive(limit: int | None = None, refresh: bool = False) -> None:
+def archive(limit: int | None = None, refresh: bool = False, update: bool = typer.Option(False, help="Refetch newest pages of crawled archives until nothing new")) -> None:
     """Stage 3: each sampled publication's archive across the window either side of the cutoff (posting frequency)."""
-    _run("archive", lambda ctx, limit=None, refresh=False: enrich.archive(ctx, limit, refresh), limit=limit, refresh=refresh)
+    _run("archive", enrich.archive, limit=limit, refresh=refresh, update=update)
+
+
+@app.command()
+def bodies(limit: int | None = None, refresh: bool = False) -> None:
+    """Stage 5: full post records with body text for every scanned post."""
+    _run("bodies", enrich.bodies, limit=limit, refresh=refresh)
+
+
+@app.command()
+def extra(per_publication: int | None = None, min_recent: int | None = None, seed: int | None = None) -> None:
+    """Choose extra post-cutoff posts per sampled publication for detection (then run `detect --extra`)."""
+    _run("extra", detect_mod.pick_extra, per_publication=per_publication, min_recent=min_recent, seed=seed)
 
 
 @app.command()

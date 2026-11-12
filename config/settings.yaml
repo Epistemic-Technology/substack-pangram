@@ -75,6 +75,17 @@ classify:
   max_posts: 20
   validate_per_category: 10
   seed: 20261104
+extra:
+  # Stage 2b (added 2026-11-12): extra detection requests so publications can be bucketed by how consistently
+  # their posts are labelled. Candidates are post-cutoff free newsletter posts from the archive crawl with detection
+  # not disabled; publications with fewer than min_recent_posts candidates are skipped.
+  per_publication: 3
+  min_recent_posts: 3
+  seed: 20261112
+bodies:
+  # Stage 5 (added 2026-11-12): the full record of every scanned post, body_html included, for the text-feature
+  # comparison. Bodies stay in the raw store; the released data carries derived features only.
+  enabled: true
 archive:
   # Posting frequency before and after the Pangram cutoff: each sampled publication's archive is paged
   # newest-first back to `cutoff - window_days`. The "after" window is the same length (or to today if

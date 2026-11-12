@@ -166,6 +166,56 @@ CREATE TABLE IF NOT EXISTS detections (
   raw_ref TEXT
 );
 
+CREATE TABLE IF NOT EXISTS post_bodies (
+  -- Stage 5: the full post record (body_html included) for every scanned post, fetched after the census so the
+  -- engagement counts have had time to settle. The body itself stays in the raw store and is never exported.
+  substack_post_id INTEGER PRIMARY KEY REFERENCES posts(substack_post_id),
+  fetched_at TEXT NOT NULL,
+  run_id INTEGER REFERENCES runs(id),
+  http_status INTEGER,
+  body_chars INTEGER,           -- length of body_html
+  body_words INTEGER,           -- words in the extracted plain text
+  wordcount INTEGER,            -- Substack's own count, for comparison
+  truncated INTEGER,            -- 1 when the response carries a paywall preview rather than the full body
+  reaction_count INTEGER,       -- counts at this (later) fetch
+  comment_count INTEGER,
+  restack_count INTEGER,
+  is_ai_generated_text INTEGER,
+  is_ai_detection_disabled INTEGER,
+  error TEXT,
+  raw_ref TEXT
+);
+
+CREATE TABLE IF NOT EXISTS extra_detections (
+  -- Results for extra_scans posts, same columns as detections; kept apart because those posts are not census
+  -- population and detections references posts.
+  substack_post_id INTEGER PRIMARY KEY REFERENCES extra_scans(post_id),
+  fetched_at TEXT NOT NULL,
+  run_id INTEGER REFERENCES runs(id),
+  http_status INTEGER,
+  type TEXT,
+  header TEXT,
+  details TEXT,
+  fraction_ai REAL,
+  fraction_ai_assisted REAL,
+  fraction_human REAL,
+  can_disable INTEGER,
+  disclosure_text TEXT,
+  raw_ref TEXT
+);
+
+CREATE TABLE IF NOT EXISTS extra_scans (
+  -- Extra detection requests beyond the sampled post: up to settings.extra.per_publication post-cutoff newsletter
+  -- posts per sampled publication, drawn with a seed from its archive, so publications can be bucketed by how
+  -- consistently they are labelled. Results land in detections; these posts are not census population.
+  post_id INTEGER PRIMARY KEY,
+  publication_id INTEGER NOT NULL,
+  post_date TEXT,
+  seed INTEGER,
+  picked_at TEXT NOT NULL,
+  run_id INTEGER REFERENCES runs(id)
+);
+
 CREATE TABLE IF NOT EXISTS categories (
   id TEXT PRIMARY KEY,          -- integer ids plus the string 'podcast'
   name TEXT,
@@ -226,6 +276,7 @@ MIGRATIONS = [
     ("publications", "profile_subscriber_string", "TEXT"),      # subscriberCountString, e.g. "4.3K+ subscribers"
     ("publications", "profile_free_subscriber_floor", "INTEGER"),  # rough_num_free_subscribers_int: 10, 100, 1000, ... (a floor)
     ("publications", "profile_bio", "TEXT"),
+    ("publications", "archive_updated_at", "TEXT"),            # last `archive --update` pass (newest pages refetched)
 ]
 
 
@@ -282,7 +333,8 @@ def upsert_post(conn: sqlite3.Connection, fields: dict[str, Any]) -> None:
     _upsert(conn, "posts", "substack_post_id", fields)
 
 
-def set_detection(conn: sqlite3.Connection, fields: dict[str, Any]) -> None:
+def set_detection(conn: sqlite3.Connection, fields: dict[str, Any], table: str = "detections") -> None:
     """Detections are replaced wholesale: a re-request is a new observation of the stored result."""
+    assert table in ("detections", "extra_detections")
     cols = list(fields)
-    conn.execute(f"INSERT OR REPLACE INTO detections({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))})", [fields[c] for c in cols])
+    conn.execute(f"INSERT OR REPLACE INTO {table}({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))})", [fields[c] for c in cols])
