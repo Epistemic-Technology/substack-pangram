@@ -186,6 +186,52 @@ CREATE TABLE IF NOT EXISTS post_bodies (
   raw_ref TEXT
 );
 
+CREATE TABLE IF NOT EXISTS post_features (
+  -- Stage 6: programmatic text features of every scanned post with a full body (see features.py). One row per
+  -- post per feature-set version; rates are per 1,000 words unless named otherwise.
+  substack_post_id INTEGER NOT NULL REFERENCES posts(substack_post_id),
+  version TEXT NOT NULL,
+  computed_at TEXT NOT NULL,
+  language TEXT,
+  words INTEGER, sentences INTEGER, paragraphs INTEGER,
+  mean_sentence_words REAL, sd_sentence_words REAL, cv_sentence_words REAL,
+  mean_paragraph_words REAL, share_one_sentence_paragraphs REAL,
+  em_dash_per_k REAL, en_dash_per_k REAL, colon_per_k REAL, semicolon_per_k REAL, question_per_k REAL, exclamation_per_k REAL,
+  parenthesis_per_k REAL, quote_per_k REAL, numeral_per_k REAL,
+  bullets_per_k REAL, headings_per_k REAL, bold_per_k REAL, italic_per_k REAL, links_per_k REAL, blockquotes_per_k REAL, images INTEGER,
+  emoji_per_k REAL, tells_per_k REAL, tells_json TEXT, mattr REAL,
+  contractions_per_k REAL, first_person_per_k REAL, second_person_per_k REAL, conj_start_per_k REAL,
+  title_words INTEGER, title_colon INTEGER, title_number INTEGER, title_question INTEGER, title_caps_words INTEGER,
+  PRIMARY KEY (substack_post_id, version)
+);
+
+CREATE TABLE IF NOT EXISTS judge_sample (
+  -- Stage 7: the seeded subsample of scanned posts (per population) sent to the stylistic judges.
+  post_id INTEGER PRIMARY KEY REFERENCES posts(substack_post_id),
+  population TEXT NOT NULL,         -- human | ai | mixed
+  seed INTEGER,
+  picked_at TEXT NOT NULL,
+  run_id INTEGER REFERENCES runs(id)
+);
+
+CREATE TABLE IF NOT EXISTS judgements (
+  -- One row per post per judge: the rubric answers (docs/judge-rubric.md) as returned.
+  post_id INTEGER NOT NULL REFERENCES posts(substack_post_id),
+  judge TEXT NOT NULL,              -- claude | jev
+  model TEXT,
+  effort TEXT,
+  rhetorical_questions TEXT, contrastive_reframing TEXT, rule_of_three TEXT, opening TEXT, closing TEXT,
+  structure TEXT, personal_experience TEXT, signposting TEXT,
+  confidence_json TEXT,
+  prompt_hash TEXT,
+  input_words INTEGER,
+  request_id TEXT, input_tokens INTEGER, output_tokens INTEGER, stop_reason TEXT,
+  error TEXT,
+  created_at TEXT NOT NULL,
+  run_id INTEGER REFERENCES runs(id),
+  PRIMARY KEY (post_id, judge)
+);
+
 CREATE TABLE IF NOT EXISTS extra_detections (
   -- Results for extra_scans posts, same columns as detections; kept apart because those posts are not census
   -- population and detections references posts.

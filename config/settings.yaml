@@ -86,6 +86,19 @@ bodies:
   # Stage 5 (added 2026-11-12): the full record of every scanned post, body_html included, for the text-feature
   # comparison. Bodies stay in the raw store; the released data carries derived features only.
   enabled: true
+features:
+  # Stage 6: programmatic text features of every scanned post with a full body (features.py); bump the version
+  # when the feature set changes so rows are recomputed.
+  version: "1"
+judge:
+  # Stage 7: stylistic features judged by a model against docs/judge-rubric.md, on a seeded subsample per
+  # population (fully human, fully AI, mixed) of English posts of at least min_words words with full bodies.
+  model: claude-opus-5-5
+  effort: medium
+  per_population: 300
+  min_words: 200
+  max_words: 8000               # longer bodies are cut here with a note, to bound cost
+  seed: 20261112
 archive:
   # Posting frequency before and after the Pangram cutoff: each sampled publication's archive is paged
   # newest-first back to `cutoff - window_days`. The "after" window is the same length (or to today if

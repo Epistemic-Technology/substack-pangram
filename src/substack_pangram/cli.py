@@ -105,6 +105,20 @@ def extra(per_publication: int | None = None, min_recent: int | None = None, see
 
 
 @app.command()
+def features(limit: int | None = None, refresh: bool = False) -> None:
+    """Stage 6: programmatic text features for every scanned post with a full body (no requests)."""
+    from . import features as features_mod
+    _run("features", features_mod.features, limit=limit, refresh=refresh)
+
+
+@app.command()
+def judge(limit: int | None = None, refresh: bool = False, judge_name: str = typer.Option("claude", "--judge", help="claude | jev")) -> None:
+    """Stage 7: pick the judged subsample if not yet picked, then score it against docs/judge-rubric.md."""
+    from . import judge as judge_mod
+    _run("judge", judge_mod.judge, limit=limit, refresh=refresh, judge_name=judge_name)
+
+
+@app.command()
 def classify(limit: int | None = None, refresh: bool = typer.Option(False, help="Re-classify publications that already have a result")) -> None:
     """Stage 4: assign each sampled publication a Substack category with Claude (see settings.classify)."""
     _run("classify", lambda ctx, limit=None, refresh=False: classify_mod.classify(ctx, limit, refresh), limit=limit, refresh=refresh)
