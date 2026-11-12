@@ -18,3 +18,19 @@
 .caption { font-size: 13px; color: var(--theme-foreground-muted); margin: -6px 0 24px; }
 .cite { font-size: 13px; color: var(--theme-foreground-muted); margin: 12px 0 24px; }
 figure { margin: 0; }
+
+/* Comparisons page */
+.var-card { border: 1px solid var(--theme-foreground-faintest); border-radius: 8px; padding: 10px 14px 6px; margin: 12px 0 18px; }
+.var-card h4 { margin: 0 0 6px; font-size: 15px; }
+.var-body { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(300px, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 760px) { .var-body { grid-template-columns: 1fr; } }
+table.results { font-size: 12.5px; width: 100%; margin: 0; }
+table.results th { font-weight: 600; color: var(--theme-foreground-muted); }
+table.results td, table.results th { padding: 3px 6px; }
+.muted { color: var(--theme-foreground-muted); }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.status { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 10px; border: 1px solid; white-space: nowrap; }
+.status-discovery, .status-significant { border-color: var(--band-fully-human); color: var(--band-fully-human); }
+.status-borderline { border-color: var(--band-partially-ai); color: var(--band-partially-ai); }
+.status-none, .status-untested { border-color: var(--theme-foreground-faintest); color: var(--theme-foreground-muted); }
+.primary-tag { font-size: 11px; font-weight: 500; padding: 1px 7px; border-radius: 10px; background: var(--theme-foreground-faintest); margin-left: 4px; vertical-align: middle; }

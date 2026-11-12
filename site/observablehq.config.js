@@ -4,6 +4,7 @@ export default {
   title: "AI on Substack: a census",
   pages: [
     {name: "Overview", path: "/"},
+    {name: "Comparisons", path: "/comparisons"},
     {name: "By publication", path: "/publications"},
     {name: "Browse posts", path: "/posts"},
     {name: "Methods", path: "/methods"}

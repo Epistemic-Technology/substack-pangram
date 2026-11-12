@@ -276,8 +276,10 @@ def export(ctx: Ctx, out_dir: Path | None = None) -> dict:
         "requests": dict(Counter(r[0] for r in ctx.conn.execute("SELECT status FROM fetch_log"))),
         "request_total": ctx.conn.execute("SELECT COUNT(*) FROM fetch_log").fetchone()[0],
     }
+    from .compare import build as build_comparisons
     files = {"summary.json": summary, "posts.json": sorted(pop, key=lambda i: i["date"] or "", reverse=True),
-             "publications.json": sorted(pubs.values(), key=lambda u: -u["posts"]), "methods.json": methods}
+             "publications.json": sorted(pubs.values(), key=lambda u: -u["posts"]), "methods.json": methods,
+             "comparisons.json": build_comparisons(ctx)}
     for name, obj in files.items():
         (out_dir / name).write_text(json.dumps(obj, ensure_ascii=False, indent=0, default=str))
         log.info("wrote %s", out_dir / name)

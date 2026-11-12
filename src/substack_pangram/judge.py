@@ -35,8 +35,10 @@ QUESTIONS: dict[str, list[str]] = {
 }
 
 
-def population_of(fraction_human: float | None, fraction_ai: float | None) -> str | None:
-    b = band(fraction_ai, fraction_human)
+def population_of(det) -> str | None:
+    """human | ai | mixed from a detections row: the clean extremes (Fully Human-Written, Fully AI-assisted
+    text) and everything between."""
+    b = band(det)
     if b == "fully_human":
         return "human"
     if b == "fully_ai":
@@ -79,7 +81,7 @@ def pick_sample(ctx: Ctx, per_population: int, min_words: int, seed: int) -> Non
     if ctx.conn.execute("SELECT 1 FROM judge_sample LIMIT 1").fetchone():
         return
     rows = ctx.conn.execute("""
-        SELECT b.substack_post_id, d.fraction_human, d.fraction_ai FROM post_bodies b
+        SELECT b.substack_post_id, d.type, d.header, d.fraction_ai, d.fraction_ai_assisted, d.fraction_human FROM post_bodies b
         JOIN detections d ON d.substack_post_id=b.substack_post_id AND d.type='success'
         JOIN posts p ON p.substack_post_id=b.substack_post_id LEFT JOIN publications u ON u.substack_id=p.publication_id
         WHERE b.error IS NULL AND b.truncated=0 AND b.body_words >= ?
@@ -87,7 +89,7 @@ def pick_sample(ctx: Ctx, per_population: int, min_words: int, seed: int) -> Non
         ORDER BY b.substack_post_id""", (min_words,)).fetchall()
     pools: dict[str, list[int]] = {"human": [], "ai": [], "mixed": []}
     for r in rows:
-        pop = population_of(r["fraction_human"], r["fraction_ai"])
+        pop = population_of(r)
         if pop:
             pools[pop].append(int(r["substack_post_id"]))
     rng = random.Random(seed)
