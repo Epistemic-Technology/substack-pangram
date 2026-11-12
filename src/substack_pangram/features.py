@@ -153,4 +153,8 @@ def features(ctx: Ctx, limit: int | None = None, refresh: bool = False) -> None:
         cols = list(f)
         ctx.conn.execute(f"INSERT OR REPLACE INTO post_features({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))})", [f[c] for c in cols])
         ctx.bump("features_computed")
+        # Commit in batches: one transaction over thousands of posts holds the write lock for over a minute and
+        # starves the other stages (busy timeout is 60 s).
+        if ctx.counts.get("features_computed", 0) % 200 == 0:
+            ctx.commit()
     ctx.commit()
