@@ -6,7 +6,7 @@ title: Comparisons
 
 ```js
 import {statRow, pct} from "./components/charts.js";
-import {variableCard, categoricalCard, deltaSummary, agreementTable, categoryShareChart, strataSummary, forestPlot, badge, fmt, fmtP} from "./components/compare.js";
+import {variableCard, categoricalCard, deltaSummary, agreementTable, categoryShareChart, strataSummary, badge, fmt, fmtP} from "./components/compare.js";
 import {term} from "./components/glossary.js";
 const c = await FileAttachment("./data/comparisons.json").json();
 const POPS = ["human", "mixed", "ai"];
@@ -105,14 +105,7 @@ display(categoryShareChart(t.categories, {width: Math.min(width, 640), minPosts:
 display(strataSummary(c.post_level.variables, PL, {width}));
 ```
 
-<div class="caption">For every post-level variable, the overall human-versus-AI δ (hollow ring) beside the within-topic δ (black dot): Cliff's δ computed only over pairs of posts whose publications share a category, each category weighted by its number of pairs. Bars are 95% bootstrap intervals for the within-topic figure. Where the two dots sit close together, topic mix does not explain the effect. Exploratory, outside the correction family.</div>
-
-```js
-for (const v of primaries) display(forestPlot(v, {width: Math.min(width, 560)}));
-for (const v of c.post_level.variables.filter((x) => ["first_person_per_k", "title_words", "mattr", "exclamation_per_k"].includes(x.key))) display(forestPlot(v, {width: Math.min(width, 560)}));
-```
-
-<div class="caption">Per-category δ for the primary variables and the four largest text effects, for categories with at least ${t.strata_min} human and ${t.strata_min} AI posts. The dashed line is the pooled within-topic δ; bars are 95% bootstrap intervals; counts are human/AI posts.</div>
+<div class="caption">Every post-level variable's human-versus-AI δ recomputed with topic held fixed: Cliff's δ over pairs of posts whose publications share a category, each category weighted by its number of pairs, with 95% bootstrap intervals. Compare with the overall δ in the chart at the top of the page: where this value is much smaller, the overall difference was largely topic mix. Exploratory, outside the correction family.</div>
 
 ## Judged features
 

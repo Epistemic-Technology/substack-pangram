@@ -147,52 +147,27 @@ export function categoryShareChart(cats, {width = 640, minPosts = 30, key = "sha
   });
 }
 
-// Overall human-vs-AI delta beside the within-category (topic-adjusted) delta, one row per variable.
+// Within-topic human-vs-AI delta, one row per variable, in the same form as the category share charts.
 export function strataSummary(blocks, labels, {width = 640} = {}) {
   const rows = [];
   for (const blk of blocks) {
-    const pw = (blk.pairwise ?? []).find((p) => p.a === "human" && p.b === "ai" && p.delta != null);
     const st = blk.stratified;
-    if (!pw || !st || st.delta == null) continue;
-    rows.push({label: blk.label, overall: pw.delta, adjusted: st.delta, lo: st.delta_ci[0], hi: st.delta_ci[1], strata: st.n_strata, primary: blk.primary});
+    if (!st || st.delta == null) continue;
+    rows.push({label: blk.label, delta: st.delta, lo: st.delta_ci[0], hi: st.delta_ci[1], strata: st.n_strata, primary: blk.primary});
   }
   if (!rows.length) return html`<p class="caption">Nothing to show yet.</p>`;
-  rows.sort((x, y) => y.overall - x.overall);
-  const long = rows.flatMap((r) => [{label: r.label, kind: "Overall", delta: r.overall}, {label: r.label, kind: "Within topic", delta: r.adjusted}]);
+  rows.sort((x, y) => y.delta - x.delta);
   return Plot.plot({
-    width, height: 24 + 20 * rows.length, marginLeft: 290, marginRight: 20,
-    x: {label: `Cliff's δ, ${labels.human} vs ${labels.ai} →`, domain: [-1, 1], grid: true},
+    width, height: 30 + 20 * rows.length, marginLeft: 290, marginRight: 60,
+    x: {label: `Within-topic Cliff's δ, ${labels.human} vs ${labels.ai} →`, domain: [-1, 1], grid: true},
     y: {label: null, domain: rows.map((r) => r.label)},
-    color: {domain: ["Overall", "Within topic"], range: ["var(--theme-foreground-faintest)", "var(--theme-foreground)"], legend: true},
     marks: [
       Plot.ruleX([0]),
-      Plot.link(rows, {x1: "overall", x2: "adjusted", y: "label", stroke: "var(--theme-foreground-faintest)"}),
-      Plot.ruleY(rows, {x1: "lo", x2: "hi", y: "label", stroke: "var(--theme-foreground-faint)", strokeWidth: 1}),
-      Plot.dot(long.filter((d) => d.kind === "Overall"), {x: "delta", y: "label", fill: "var(--theme-background)", stroke: "var(--theme-foreground-faint)", strokeWidth: 1.5, r: 4, title: (d) => `${d.label}\n${d.kind}: δ = ${fmt(d.delta)}`}),
-      Plot.dot(long.filter((d) => d.kind === "Within topic"), {x: "delta", y: "label", fill: "var(--theme-foreground)", r: 4, title: (d) => `${d.label}\n${d.kind}: δ = ${fmt(d.delta)}`})
+      Plot.ruleY(rows, {x1: "lo", x2: "hi", y: "label", stroke: "var(--theme-foreground-faint)", strokeWidth: 1.5}),
+      Plot.dot(rows, {x: "delta", y: "label", fill: "var(--band-fully-ai)", r: 4, title: (d) => `${d.label}\nwithin-topic δ = ${fmt(d.delta)} (${fmt(d.lo)} to ${fmt(d.hi)})\n${d.strata} categories`}),
+      Plot.text(rows, {x: "hi", y: "label", text: (d) => `${d.strata} topics`, textAnchor: "start", dx: 6, fill: "var(--theme-foreground-muted)", fontSize: 10})
     ]
   });
-}
-
-// Human-vs-AI delta within each category that has enough posts in both groups.
-export function forestPlot(blk, {width = 520} = {}) {
-  const rows = (blk.per_category ?? []).filter((r) => r.delta != null).map((r) => ({...r, lo: r.delta_ci[0], hi: r.delta_ci[1]}));
-  if (!rows.length) return html`<p class="caption">No category has enough posts in both groups.</p>`;
-  const pooled = blk.stratified?.delta;
-  return html`<div class="var-card"><h4>${blk.label}${blk.primary ? html` <span class="primary-tag">primary</span>` : ""} <span class="muted">within-topic δ ${fmt(pooled)} (${fmt(blk.stratified?.delta_ci?.[0])} to ${fmt(blk.stratified?.delta_ci?.[1])}), ${blk.stratified?.n_strata} categories</span></h4>
-  ${Plot.plot({
-    width, height: 30 + 18 * rows.length, marginLeft: 170, marginRight: 70,
-    x: {label: "Cliff's δ, human vs AI →", domain: [-1, 1], grid: true},
-    y: {label: null, domain: rows.map((r) => r.stratum)},
-    marks: [
-      Plot.ruleX([0]),
-      pooled == null ? null : Plot.ruleX([pooled], {stroke: "var(--band-fully-ai)", strokeDasharray: "4 3"}),
-      Plot.ruleY(rows, {x1: "lo", x2: "hi", y: "stratum", stroke: "var(--theme-foreground-faintest)", strokeWidth: 1.5}),
-      Plot.dot(rows, {x: "delta", y: "stratum", r: 3.5, fill: "var(--theme-foreground)",
-        title: (d) => `${d.stratum}\nδ = ${fmt(d.delta)} (${fmt(d.lo)} to ${fmt(d.hi)})\n${d.n_a} human, ${d.n_b} AI posts`}),
-      Plot.text(rows, {x: 1, y: "stratum", text: (d) => `${d.n_a}/${d.n_b}`, textAnchor: "start", dx: 6, fill: "var(--theme-foreground-muted)", fontSize: 10})
-    ]
-  })}</div>`;
 }
 
 // Histogram, one facet per group, on shared bins from the export. Each bar is the share of that group's posts
