@@ -134,3 +134,35 @@ Substack exposes a publication's category only through the leaderboards (about 5
 ## Anonymisation before going public (requirement, 2026-11-04)
 
 The goal is to describe the platform, not to embarrass writers. Before the site or the data release goes public: no publication names, hosts, author names or handles, post titles or post URLs on the site or in the released files; the Browse posts and By publication pages become aggregate-only or show opaque ids; the released dataset carries hashed publication and post ids with a salt kept private. The classifier dossiers and raw store stay private. Not done yet; the tailnet preview still shows names.
+
+## Comparison analysis (stages 5 to 7, added 2026-11-12)
+
+Three post populations from Substack's labels (fully human, fully AI, mixed = the four labels between) and two
+publication bucketings (`bucket_flag` from the stored boolean flag on at least 5 post-cutoff archive posts;
+`bucket_scan` from fraction labels on at least 3 scanned posts, filled in by the `extra` stage: 3 extra detection
+requests per publication on free newsletter posts) are compared on length, engagement (posts at least 14 days old,
+per post and per 1,000 subscribers), programmatic text features, title features, model-judged rhetorical features,
+and publication posting rate, subscribers, age and paid share. Statistics (docs/statistics-primer.md): medians with
+bootstrap intervals, Kruskal-Wallis gate, pairwise Mann-Whitney with Cliff's delta, chi-square with Cramér's V,
+inverse-probability weights at the publication level; four pre-registered primary tests (word count, reactions,
+posting rate after, subscribers) at 5%, everything else Benjamini-Hochberg at 0.05 with discovery / borderline /
+none labels. Subscriber growth is deferred until profiles can be re-fetched (about February 2027).
+
+- `bodies` (stage 5): the full post record by slug for every scanned post; body_html stays in the raw store and is
+  never exported. Truncation is judged by body words < 0.8 x Substack's word count, not by `truncated_body_text`.
+- `features` (stage 6, features.py, versioned): 35 measures per full English body of 200+ words; fixed "AI tell"
+  vocabulary; rates per 1,000 words. Commits every 200 rows (one transaction over 5,000 rows starved the other
+  stages on 2026-11-12).
+- `judge` (stage 7, judge.py): docs/judge-rubric.md is the whole instruction set, fixed before scoring. Seeded
+  subsample of 300 posts per population. Reference judge Claude (claude-opus-5-5, medium effort, structured output,
+  about 2,300 input tokens a post). Second judge Jev (TypeSafe System One, jev-1.13.0, about 0.1 s and 3,000 tokens
+  a post at $0.042 per million): the rubric is parsed into typed choice questions; agreement with Claude is reported
+  per question and only questions at or above `judge.jev.min_agreement` (0.85) are extended to every eligible post
+  (`judge --judge jev --extend`), reported uncorrected as exploratory.
+- Results 2026-11-12 (5,172 scanned, 5,009 full bodies, 3,691 eligible English texts): all eight judged features
+  separate the populations, strongest contrastive reframing (Cramér's V 0.35), rule of three, personal experience.
+  Programmatic: human posts higher on first-person pronouns (delta +0.51), exclamation marks, parentheses,
+  contractions, sentence and paragraph length, reactions (+0.39); AI posts higher on title length (-0.41), MATTR,
+  headings, bold, colons. Em-dashes and the tell-word list are negligible. Jev agreement with Claude: structure
+  89%, personal experience 91%, the six counting questions 64 to 77%, with disagreements almost all one ordinal
+  step (Jev counts fewer instances) and agreement above 90% where Jev's confidence is 0.7 or more.
