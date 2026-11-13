@@ -13,7 +13,7 @@ log = logging.getLogger(__name__)
 def pick_extra(ctx: Ctx, per_publication: int | None = None, min_recent: int | None = None, seed: int | None = None) -> None:
     """Choose the extra posts to scan: for every sampled publication with at least `min_recent` post-cutoff
     free newsletter posts in its archive beyond those already scanned, `per_publication` of them at random (seeded),
-    skipping posts whose author disabled detection (paywalled posts are refused by the endpoint, as in the census). Idempotent: publications with picks are left alone."""
+    skipping posts whose author disabled detection (paywalled posts are refused by the endpoint, as in the survey). Idempotent: publications with picks are left alone."""
     import random
 
     cfg = ctx.settings.get("extra", default={}) or {}

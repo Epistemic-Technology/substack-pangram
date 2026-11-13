@@ -2,7 +2,7 @@
 title: Overview
 ---
 
-# AI on Substack: a census
+# AI on Substack: a survey
 
 What Substack's own AI detector reports across the platform. Since 21 July 2026 Substack has run every post through [Pangram](https://www.pangram.com/) and stored the result, which any logged-in reader can see with "Scan for AI text". This site reports those stored results for a random sample of all posts, not of bestsellers or of anyone's feed. Posts are linked, never reproduced.
 
@@ -103,5 +103,5 @@ display(statRow([
 
 <div class="caption">Each sampled publication's archive is paged back ${f.window_days} days before the cutoff; the after window is the same length or shorter if today comes first. A ratio above zero means the publication posted more often after Substack began scanning. Only publications whose archive crawl reached the window start are counted.</div>
 
-<p class="cite">Cite as: Mike Thicke, "AI on Substack: a census," 2026.</p>
+<p class="cite">Cite as: Mike Thicke, "AI on Substack: a survey," 2026.</p>
 <p class="cite license">The text, figures and data on this site are licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. The code is <a href="https://github.com/Epistemic-Technology/substack-pangram">open source</a> under the MIT license.</p>

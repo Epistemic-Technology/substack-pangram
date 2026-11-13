@@ -167,7 +167,7 @@ CREATE TABLE IF NOT EXISTS detections (
 );
 
 CREATE TABLE IF NOT EXISTS post_bodies (
-  -- Stage 5: the full post record (body_html included) for every scanned post, fetched after the census so the
+  -- Stage 5: the full post record (body_html included) for every scanned post, fetched after the survey so the
   -- engagement counts have had time to settle. The body itself stays in the raw store and is never exported.
   substack_post_id INTEGER PRIMARY KEY REFERENCES posts(substack_post_id),
   fetched_at TEXT NOT NULL,
@@ -233,7 +233,7 @@ CREATE TABLE IF NOT EXISTS judgements (
 );
 
 CREATE TABLE IF NOT EXISTS extra_detections (
-  -- Results for extra_scans posts, same columns as detections; kept apart because those posts are not census
+  -- Results for extra_scans posts, same columns as detections; kept apart because those posts are not survey
   -- population and detections references posts.
   substack_post_id INTEGER PRIMARY KEY REFERENCES extra_scans(post_id),
   fetched_at TEXT NOT NULL,
@@ -253,7 +253,7 @@ CREATE TABLE IF NOT EXISTS extra_detections (
 CREATE TABLE IF NOT EXISTS extra_scans (
   -- Extra detection requests beyond the sampled post: up to settings.extra.per_publication post-cutoff newsletter
   -- posts per sampled publication, drawn with a seed from its archive, so publications can be bucketed by how
-  -- consistently they are labelled. Results land in detections; these posts are not census population.
+  -- consistently they are labelled. Results land in detections; these posts are not survey population.
   post_id INTEGER PRIMARY KEY,
   publication_id INTEGER NOT NULL,
   post_date TEXT,

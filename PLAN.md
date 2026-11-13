@@ -1,4 +1,4 @@
-# AI on Substack: a random-sample census of Pangram results
+# AI on Substack: a random-sample survey of Pangram results
 
 Status: design agreed 2026-11-03; pipeline implemented and piloted the same day (wave 1: 300 ids). Wave 2 (20,000 ids, drawn 2026-11-03, all stages done 2026-11-04 16:23 EST, 25.7 h): 9,747 published, 3,644 in population; detection 2,587 scanned / 339 disabled / 331 gated / 220 too short / 200 video; 3,614 profiles; archives for 3,627 publications (22,316 pages, 337,668 archive posts); export: 25.9% fully AI, 41.4% any AI among 2,611 scanned. Wave 3 (20,000 ids, drawn 2026-11-04, duplicates rerolled, all stages done 2026-11-05 11:50 EST): 9,638 published; detection 2,561 scanned / 331 disabled; 3,378 profiles. Combined: 7,305 in population, 5,172 scanned, 26.5% fully AI, 49.7% any AI. The wave 3 archive crawl stopped after one page per publication because Substack dropped offset paging that morning (see section 6); fixed to cursor paging and refetched 2026-11-05 afternoon. Site not yet deployed.
 

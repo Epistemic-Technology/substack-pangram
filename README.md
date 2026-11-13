@@ -1,6 +1,6 @@
 # substack-pangram
 
-A random-sample census of what Substack's AI detector reports across the platform. Substack runs every
+A random-sample survey of what Substack's AI detector reports across the platform. Substack runs every
 post published since 21 July 2026 through Pangram and stores the result; this project draws post ids at
 random, screens them, collects the stored detection result for each eligible post, and publishes the
 aggregate picture with a companion site. See `PLAN.md` for the design and the verified endpoint behaviour.

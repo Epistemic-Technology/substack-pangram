@@ -1,1 +1,1 @@
-"""Random-sample census of Substack's Pangram AI-detection results."""
+"""Random-sample survey of Substack's Pangram AI-detection results."""

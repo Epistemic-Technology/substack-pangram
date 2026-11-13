@@ -11,7 +11,7 @@ from . import detect as detect_mod
 from . import enrich, export as export_mod, sample
 from .context import Ctx
 
-app = typer.Typer(help="Random-sample census of Substack's Pangram AI-detection results", no_args_is_help=True)
+app = typer.Typer(help="Random-sample survey of Substack's Pangram AI-detection results", no_args_is_help=True)
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 logging.getLogger("urllib3").setLevel(logging.WARNING)
 log = logging.getLogger("substack_pangram")
