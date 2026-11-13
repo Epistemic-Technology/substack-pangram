@@ -293,17 +293,17 @@ export function overlapTable(jac, groups, labels) {
   </table>`;
 }
 
-// Relative word clouds, side by side: words much commoner in fully human posts (green, left) and in fully AI
-// posts (red, right), each sized by the magnitude of its log2 rate ratio on one shared scale. Laid out with
+// Relative word clouds, stacked: words much commoner in fully human posts (green, top) and in fully AI posts
+// (red, below), each panel the full content width. Words are sized by rank within the panel. Laid out with
 // d3-cloud; the table under them is the accessible view with the exact rates.
-export function wordCloud(clouds, {width = 640, height = 440, perSide = 60} = {}) {
+export function wordCloud(clouds, {width = 640, height = 300, perSide = 60} = {}) {
   if (!clouds?.a_words?.length) return html`<p class="caption">No words pass the frequency floor yet.</p>`;
   const human = clouds.a_words.slice(0, perSide).map((d) => ({...d, side: "human"}));
   const ai = clouds.b_words.slice(0, perSide).map((d) => ({...d, side: "ai"}));
-  const w = Math.floor((width - 16) / 2);
+  const w = width;
   // Words are sized by their rank within the panel (the list is already sorted by ratio), so both clouds fill
   // their box however bunched the ratios are; the table carries the comparable numbers.
-  const maxSize = Math.max(22, w / 11);
+  const maxSize = Math.max(22, Math.min(w / 12, height / 6));
   const sizeOf = (i, n) => 10 + (maxSize - 10) * Math.sqrt((n - i) / n);
   const tip = (d) => `${d.word}\n${d.side === "human" ? "human" : "AI"} posts use it ${Math.pow(2, Math.abs(d.log2_ratio)).toFixed(1)}× as often\n${d.rate_a.toFixed(0)} vs ${d.rate_b.toFixed(0)} per million words (human vs AI)\nin ${(100 * d.share_a).toFixed(0)}% of human posts, ${(100 * d.share_b).toFixed(0)}% of AI posts`;
   const panel = (words, color, label) => {

@@ -63,6 +63,6 @@ th .term { font-weight: inherit; }
 #observablehq-sidebar #observablehq-toc .observablehq-secondary-link-active a { color: var(--theme-foreground); font-weight: 600; border-left-color: var(--theme-foreground); }
 
 /* Side-by-side relative word clouds. */
-.cloud-pair { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; margin: 8px 0 4px; }
-.cloud-panel { margin: 0; border: 1px solid var(--theme-foreground-faintest); border-radius: 8px; padding: 6px 8px 2px; box-sizing: border-box; max-width: 100%; }
+.cloud-pair { display: flex; flex-direction: column; gap: 12px; margin: 8px 0 4px; }
+.cloud-panel { margin: 0; border: 1px solid var(--theme-foreground-faintest); border-radius: 8px; padding: 6px 8px 2px; box-sizing: border-box; max-width: 100%; width: 100% !important; }
 .cloud-panel figcaption { font-size: 12px; font-weight: 600; color: var(--theme-foreground); margin-bottom: 2px; }
