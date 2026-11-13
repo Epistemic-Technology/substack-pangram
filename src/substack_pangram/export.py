@@ -281,9 +281,9 @@ def export(ctx: Ctx, out_dir: Path | None = None) -> dict:
         "request_total": ctx.conn.execute("SELECT COUNT(*) FROM fetch_log").fetchone()[0],
     }
     from .compare import build as build_comparisons
-    files = {"summary.json": summary, "posts.json": sorted(pop, key=lambda i: i["date"] or "", reverse=True),
-             "publications.json": sorted(pubs.values(), key=lambda u: -u["posts"]), "methods.json": methods,
-             "comparisons.json": build_comparisons(ctx)}
+    # posts.json and publications.json (per-post and per-publication records with titles, names and links) were
+    # dropped on 2026-11-13: the published study is anonymous, and the pages that used them are gone.
+    files = {"summary.json": summary, "methods.json": methods, "comparisons.json": build_comparisons(ctx)}
     for name, obj in files.items():
         (out_dir / name).write_text(json.dumps(obj, ensure_ascii=False, indent=0, default=str))
         log.info("wrote %s", out_dir / name)

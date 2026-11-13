@@ -12,8 +12,6 @@ export default {
       {name: "Topic", path: "/compare-topic"},
       {name: "Publications", path: "/compare-publications"}
     ]},
-    {name: "By publication", path: "/publications"},
-    {name: "Browse posts", path: "/posts"},
     {name: "Methods", path: "/methods"},
     {name: "Statistical glossary", path: "/glossary"}
   ],
@@ -23,7 +21,7 @@ export default {
   toc: {label: "On this page", show: true},
   sidebar: true,
   pager: false,
-  footer: "Data and code: github.com/Epistemic-Technology/substack-pangram. Posts are linked, never reproduced. Detection results are Substack's own, as served to readers; see Methods.",
+  footer: "Data and code: github.com/Epistemic-Technology/substack-pangram. No post or publication is named or linked: the study is anonymous by design. Detection results are Substack's own, as served to readers; see Methods.",
   search: false,
   style: "style.css"
 };

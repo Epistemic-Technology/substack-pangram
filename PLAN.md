@@ -205,4 +205,8 @@ none labels. Subscriber growth is deferred until profiles can be re-fetched (abo
   guide, at-a-glance δ chart) plus `compare-posts`, `compare-text`, `compare-judged`, `compare-topic`,
   `compare-publications`. The topic selector is a sticky bar on the two pages with post-level cards and is
   remembered in localStorage across pages. Framework's per-page table of contents is on ("On this page").
+- Anonymity (2026-11-13): the "By publication" and "Browse posts" pages and their data files (posts.json,
+  publications.json, which carried titles, names and links) are removed and no longer exported. The remaining
+  exports (summary, methods, comparisons) carry no post or publication identifiers; the leaderboard category
+  names and URLs in summary.json are Substack's public categories, not sampled publications.
 
