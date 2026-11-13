@@ -19,7 +19,7 @@ import numpy as np
 from scipy import stats
 
 from .context import Ctx
-from .judge import QUESTIONS, population_of
+from .judge import QUESTIONS, agreement as judge_agreement, population_of
 from .scope import band
 
 log = logging.getLogger(__name__)
@@ -381,6 +381,30 @@ def _build(ctx: Ctx) -> dict[str, Any]:
         judged.append(blk)
     judge_n = {g: sum(1 for r in jrows if r["population"] == g) for g in POPS}
 
+    # Second judge: agreement with the reference on the shared subsample, then the questions it reproduces well
+    # enough extended to every eligible post. Those tests repeat pre-registered questions on a larger set, so they
+    # are reported uncorrected and outside the family, as exploratory.
+    jev_cfg = (ctx.settings.get("judge", "jev", default={}) or {})
+    min_agree = float(jev_cfg.get("min_agreement", 0.85))
+    agree = judge_agreement(ctx.conn, "claude", "jev")
+    pop_of = {d["substack_post_id"]: d["population"] for d in posts}
+    erows = ctx.conn.execute("SELECT * FROM judgements WHERE judge='jev' AND error IS NULL").fetchall()
+    extended = []
+    for q, opts in QUESTIONS.items():
+        a = agree.get(q, {})
+        if not a.get("n") or a["agreement"] is None or a["agreement"] < min_agree:
+            continue
+        table = defaultdict(lambda: defaultdict(int))
+        for r in erows:
+            pop = pop_of.get(r["post_id"])
+            if pop:
+                table[pop][r[q]] += 1
+        blk = categorical_block(table, POPS, opts)
+        blk.update({"key": q, "label": q.replace("_", " ").capitalize(), "cats": opts, "scope": "judged_extended", "primary": False,
+                    "agreement": a["agreement"], "kappa": a["kappa"], "status": "exploratory" if "p" in blk else "untested"})
+        extended.append(blk)
+    extended_n = {g: sum(1 for r in erows if pop_of.get(r["post_id"]) == g) for g in POPS}
+
     # --- publication level, both bucketings
     def pub_level(bucket_key: str, groups: list[str]) -> dict[str, Any]:
         rows_all = [d for d in pubs if d.get(bucket_key)]
@@ -436,7 +460,10 @@ def _build(ctx: Ctx) -> dict[str, Any]:
                        "text_counts": {g: sum(1 for d in posts if d["population"] == g and d["has_text"]) for g in POPS},
                        "engagement_counts": {g: sum(1 for d in posts if d["population"] == g and d["engagement_ok"]) for g in POPS},
                        "variables": post_vars, "categorical": post_cats},
-        "judged": {"counts": judge_n, "variables": judged},
+        "judged": {"counts": judge_n, "variables": judged,
+                   "agreement": {q: {k: v for k, v in a.items() if k != "confusion"} for q, a in agree.items()},
+                   "confusion": {q: a["confusion"] for q, a in agree.items()},
+                   "min_agreement": min_agree, "extended": {"counts": extended_n, "variables": extended}},
         "publication_level": {"by_flag": pub_flag, "by_scan": pub_scan},
         "family": {"tests": len(family), "discoveries": statuses.count("discovery"), "borderline": statuses.count("borderline"), "none": statuses.count("none")},
         "primary": sorted(f"{k} ({lvl})" for k, lvl in PRIMARY),

@@ -6,7 +6,7 @@ title: Comparisons
 
 ```js
 import {statRow, pct} from "./components/charts.js";
-import {variableCard, categoricalCard, deltaSummary, badge, fmt, fmtP} from "./components/compare.js";
+import {variableCard, categoricalCard, deltaSummary, agreementTable, badge, fmt, fmtP} from "./components/compare.js";
 const c = await FileAttachment("./data/comparisons.json").json();
 const POPS = ["human", "mixed", "ai"];
 const PL = c.definitions.populations;
@@ -92,6 +92,25 @@ Eight features that need a reader rather than a script, scored by a model on a s
 if (jn.human + jn.mixed + jn.ai === 0) display(html`<p class="caption">The judged subsample has not been scored yet.</p>`);
 else for (const v of c.judged.variables) display(categoricalCard(v, POPS, PL, {width: Math.min(width, 520)}));
 ```
+
+### A second judge, and the full set
+
+```js
+display(agreementTable(c.judged.agreement, c.judged.min_agreement));
+```
+
+Scoring 900 posts with a frontier model is affordable; scoring every eligible post is not the best use of it. So the same rubric was given to a second, far cheaper judge, Jev, TypeSafe's typed decision model, which answers each question with a probability distribution over the options instead of generating text. It scored the same 900 posts first. The table shows how often it chose the same option as Claude on each question, with Cohen's κ (agreement beyond what the two judges' answer frequencies would produce by chance). Questions at or above ${(100 * c.judged.min_agreement).toFixed(0)}% agreement were then scored by Jev on every eligible post.
+
+```js
+const en = c.judged.extended.counts;
+if (!c.judged.extended.variables.length) display(html`<p class="caption">No question has been extended yet.</p>`);
+else {
+  display(statRow([["Posts scored by Jev", (en.human + en.mixed + en.ai).toLocaleString(), `${en.human.toLocaleString()} human, ${en.mixed.toLocaleString()} mixed, ${en.ai.toLocaleString()} AI`]]));
+  for (const v of c.judged.extended.variables) display(categoricalCard(v, POPS, PL, {width: Math.min(width, 520)}));
+}
+```
+
+<div class="caption">These repeat questions already tested above on the reference subsample, on a larger set and with a noisier judge, so they are reported uncorrected and outside the correction family. Read them as a check on the subsample, not as new findings.</div>
 
 ## Publications
 

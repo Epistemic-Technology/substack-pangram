@@ -112,10 +112,11 @@ def features(limit: int | None = None, refresh: bool = False) -> None:
 
 
 @app.command()
-def judge(limit: int | None = None, refresh: bool = False, judge_name: str = typer.Option("claude", "--judge", help="claude | jev")) -> None:
+def judge(limit: int | None = None, refresh: bool = False, judge_name: str = typer.Option("claude", "--judge", help="claude | jev"),
+          extend: bool = typer.Option(False, "--extend", help="jev only: score every eligible post, not just the subsample")) -> None:
     """Stage 7: pick the judged subsample if not yet picked, then score it against docs/judge-rubric.md."""
     from . import judge as judge_mod
-    _run("judge", judge_mod.judge, limit=limit, refresh=refresh, judge_name=judge_name)
+    _run("judge", judge_mod.judge, limit=limit, refresh=refresh, judge_name=judge_name, extend=extend)
 
 
 @app.command()

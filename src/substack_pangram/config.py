@@ -16,7 +16,7 @@ from dotenv import dotenv_values
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 CONFIG_DIR = PROJECT_ROOT / "config"
 CONFIG_FILES = ("settings.yaml",)
-CREDENTIAL_KEYS = ("COOKIES_STRING",)
+CREDENTIAL_KEYS = ("COOKIES_STRING", "TYPESAFE_API_KEY")
 
 
 def load_yaml(name: str) -> Any:

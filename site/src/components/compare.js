@@ -8,7 +8,7 @@ export const GROUP_COLORS = {
   never_ai: "var(--band-fully-human)", partial: "var(--band-partially-ai)", always_ai: "var(--band-fully-ai)"
 };
 
-const STATUS_LABELS = {discovery: "Discovery", borderline: "Borderline", significant: "Significant (primary)", none: "No difference detected", untested: "Not tested"};
+const STATUS_LABELS = {discovery: "Discovery", borderline: "Borderline", significant: "Significant (primary)", none: "No difference detected", untested: "Not tested", exploratory: "Exploratory (uncorrected)"};
 
 export const fmt = (x, d = 2) => x == null || Number.isNaN(x) ? "–" : Math.abs(x) >= 100 ? Math.round(x).toLocaleString() : Number(x).toFixed(d);
 export const fmtP = (p) => p == null ? "–" : p < 0.001 ? "<0.001" : p.toFixed(3);
@@ -112,4 +112,15 @@ export function deltaSummary(blocks, a, b, labels, {width = 640} = {}) {
       Plot.dot(rows, {x: "delta", y: "label", fill: (d) => colorOf(d.status), r: 4, title: (d) => `${d.label}\nδ = ${fmt(d.delta)} (${fmt(d.lo)} to ${fmt(d.hi)})\n${STATUS_LABELS[d.status]}`})
     ]
   });
+}
+
+// Per-question agreement between the cheap judge and the reference, on the posts both scored.
+export function agreementTable(agreement, minAgreement) {
+  const qs = Object.entries(agreement).filter(([, a]) => a.n);
+  if (!qs.length) return html`<p class="caption">The second judge has not scored the subsample yet.</p>`;
+  return html`<table class="results">
+    <thead><tr><th>Question</th><th>Posts</th><th>Agreement</th><th>Cohen's κ</th><th>Extended?</th></tr></thead>
+    <tbody>${qs.map(([q, a]) => html`<tr><td>${q.replace(/_/g, " ")}</td><td>${a.n.toLocaleString()}</td><td>${(100 * a.agreement).toFixed(1)}%</td><td>${fmt(a.kappa)}</td>
+      <td>${a.agreement >= minAgreement ? "yes" : html`<span class="muted">no, below ${(100 * minAgreement).toFixed(0)}%</span>`}</td></tr>`)}</tbody>
+  </table>`;
 }

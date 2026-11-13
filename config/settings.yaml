@@ -98,6 +98,14 @@ judge:
   per_population: 300
   min_words: 200
   max_words: 8000               # longer bodies are cut here with a note, to bound cost
+  jev:
+    # Second judge (TypeSafe Jev, a typed decision model; ~$0.04 per million tokens): run on the same subsample,
+    # scored for agreement with Claude per question, then extended to every eligible post. Credentials:
+    # TYPESAFE_API_KEY in the credentials env file.
+    model: jev-1.13.0             # pinned; jev-latest moves
+    base_url: https://api.typesafe.ai
+    timeout_seconds: 60
+    min_agreement: 0.85           # questions below this agreement with the reference are not extended
   seed: 20261112
 archive:
   # Posting frequency before and after the Pangram cutoff: each sampled publication's archive is paged
