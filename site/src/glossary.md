@@ -4,7 +4,7 @@ title: Statistical glossary
 
 # Statistical glossary
 
-Every statistical term used on this site, in the order a reader meets them: how a group is described, how uncertain a number is, how two groups are compared, how big a difference is, and what happens when many comparisons are made at once. Terms on the other pages are dotted-underlined: hover one for the short version, click it to land here. The full primer, with the reasoning behind each choice, is <a href="https://github.com/Epistemic-Technology/substack-pangram/blob/main/docs/statistics-primer.md">docs/statistics-primer.md</a> in the repository.
+Every statistical term used on this site, in the order a reader meets them: how a group is described, how uncertain a number is, how two groups are compared, how big a difference is, and what happens when many comparisons are made at once. Terms on the other pages are dotted-underlined: hover one for the short version, click it to land here.
 
 <div class="glossary">
 
