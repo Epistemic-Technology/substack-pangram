@@ -70,6 +70,12 @@
 "per_population": 300,
 "min_words": 200,
 "max_words": 8000,
+"jev": {
+"model": "jev-1.13.0",
+"base_url": "https://api.typesafe.ai",
+"timeout_seconds": 60,
+"min_agreement": 0.85
+},
 "seed": 20261112
 },
 "archive": {
@@ -80,7 +86,7 @@
 "use_cookie": true
 }
 },
-"config_hash": "90f1f8e73aa93fa6822e031376bec79011651259263914a2155af699c889d22a",
+"config_hash": "62ab4ef6786d728e2f6fd50774fabf4680376f6bcafaabce5d9a1cc880babf5e",
 "runs": [
 {
 "id": 1,
@@ -1023,18 +1029,58 @@
 "id": 87,
 "stage": "export",
 "started_at": "2026-11-12T23:38:09+00:00",
+"finished_at": "2026-11-12T23:38:46+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 88,
+"stage": "probe",
+"started_at": "2026-11-13T00:04:23+00:00",
+"finished_at": null,
+"status": "running",
+"counts": {}
+},
+{
+"id": 89,
+"stage": "judge",
+"started_at": "2026-11-13T00:04:36+00:00",
+"finished_at": "2026-11-13T00:05:53+00:00",
+"status": "ok",
+"counts": {
+"judged": 900,
+"judge_input_tokens": 2780051,
+"judge_output_tokens": 312378
+}
+},
+{
+"id": 90,
+"stage": "judge",
+"started_at": "2026-11-13T00:06:36+00:00",
+"finished_at": "2026-11-13T00:10:26+00:00",
+"status": "ok",
+"counts": {
+"judged": 2791,
+"judge_input_tokens": 8442614,
+"judge_output_tokens": 968298
+}
+},
+{
+"id": 91,
+"stage": "export",
+"started_at": "2026-11-13T00:10:26+00:00",
 "finished_at": null,
 "status": "running",
 "counts": {}
 }
 ],
 "requests": {
-"200": 81390,
-"404": 19450,
+"200": 81667,
+"404": 19452,
 "451": 1361,
-"0": 11,
-"400": 2694,
+"0": 12,
+"400": 3910,
 "403": 5
 },
-"request_total": 104911
+"request_total": 106407
 }
