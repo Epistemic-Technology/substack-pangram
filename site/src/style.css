@@ -66,3 +66,6 @@ th .term { font-weight: inherit; }
 .cloud-pair { display: flex; flex-direction: column; gap: 12px; margin: 8px 0 4px; }
 .cloud-panel { margin: 0; border: 1px solid var(--theme-foreground-faintest); border-radius: 8px; padding: 6px 8px 2px; box-sizing: border-box; max-width: 100%; width: 100% !important; }
 .cloud-panel figcaption { font-size: 12px; font-weight: 600; color: var(--theme-foreground); margin-bottom: 2px; }
+
+/* Fragment navigation focuses the target heading; no focus ring on headings (links inside them keep theirs). */
+h1[id]:focus, h2[id]:focus, h3[id]:focus, h4[id]:focus { outline: none; }
