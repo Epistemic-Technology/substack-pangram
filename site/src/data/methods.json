@@ -1117,9 +1117,15 @@
 "id": 97,
 "stage": "archive",
 "started_at": "2026-11-13T00:17:00+00:00",
-"finished_at": null,
-"status": "running",
-"counts": {}
+"finished_at": "2026-11-13T06:21:31+00:00",
+"status": "ok",
+"counts": {
+"archive_requests": 13745,
+"archive_updated": 6997,
+"archive_new_posts": 90551,
+"archive_refreshed_posts": 151516,
+"archive_update_errors": 25
+}
 },
 {
 "id": 98,
@@ -1133,18 +1139,27 @@
 "id": 99,
 "stage": "export",
 "started_at": "2026-11-13T00:45:58+00:00",
+"finished_at": "2026-11-13T00:49:06+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 100,
+"stage": "export",
+"started_at": "2026-11-13T06:21:32+00:00",
 "finished_at": null,
 "status": "running",
 "counts": {}
 }
 ],
 "requests": {
-"200": 83085,
-"404": 19452,
+"200": 98555,
+"404": 19475,
 "451": 1361,
-"0": 12,
+"0": 15,
 "400": 4095,
-"403": 5
+"403": 10,
+"429": 1
 },
-"request_total": 108010
+"request_total": 123512
 }
