@@ -26,7 +26,9 @@ from .text import html_to_text
 
 log = logging.getLogger(__name__)
 
-TOKEN_RE = re.compile(r"[a-z]+(?:'[a-z]+)?")
+# A run of letters, optional internal apostrophe, not glued to a digit or another letter run: "20th" and "1990s"
+# yield no token, "it's" (curly apostrophes normalised) is one token.
+TOKEN_RE = re.compile(r"(?<![a-z0-9'])[a-z]+(?:'[a-z]+)?(?![a-z0-9])")
 MATTR_LONG_WINDOW = 300
 TOP_K = 2000               # the group's commonest words, for the coverage share
 JACCARD_WORDS = 300        # vocabulary of the first N words, so overlap is not a length effect
@@ -37,7 +39,9 @@ CLOUD_MIN_DOCS = 10
 
 
 def tokenize(text: str) -> list[str]:
-    return TOKEN_RE.findall(text.lower())
+    """Single letters other than "a" and "i" are dropped: they come from abbreviations such as e.g. and from
+    initials, and say nothing about vocabulary."""
+    return [t for t in TOKEN_RE.findall(text.lower().replace("\u2019", "'").replace("\u02bc", "'")) if len(t) > 1 or t in ("a", "i")]
 
 
 def load_tokens(ctx: Ctx, posts: list[dict[str, Any]]) -> dict[int, list[str]]:

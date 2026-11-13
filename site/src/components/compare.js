@@ -301,12 +301,13 @@ export function wordCloud(clouds, {width = 640, height = 440, perSide = 60} = {}
   if (!clouds?.a_words?.length) return html`<p class="caption">No words pass the frequency floor yet.</p>`;
   const human = clouds.a_words.slice(0, perSide).map((d) => ({...d, side: "human"}));
   const ai = clouds.b_words.slice(0, perSide).map((d) => ({...d, side: "ai"}));
-  const mags = human.concat(ai).map((d) => Math.abs(d.log2_ratio));
   const w = Math.floor((width - 16) / 2);
-  const size = scaleSqrt().domain([Math.min(...mags), Math.max(...mags)]).range([10, Math.max(22, w / 11)]);
+  // Each panel has its own size scale, so both clouds fill their box; the table carries the comparable numbers.
+  const scaleFor = (words) => { const m = words.map((d) => Math.abs(d.log2_ratio)); return scaleSqrt().domain([Math.min(...m), Math.max(...m)]).range([10, Math.max(22, w / 11)]); };
   const tip = (d) => `${d.word}\n${d.side === "human" ? "human" : "AI"} posts use it ${Math.pow(2, Math.abs(d.log2_ratio)).toFixed(1)}× as often\n${d.rate_a.toFixed(0)} vs ${d.rate_b.toFixed(0)} per million words (human vs AI)\nin ${(100 * d.share_a).toFixed(0)}% of human posts, ${(100 * d.share_b).toFixed(0)}% of AI posts`;
   const panel = (words, color, label) => {
     let placed = [];
+    const size = scaleFor(words);
     cloud().size([w, height]).words(words.map((d) => ({...d, text: d.word, size: size(Math.abs(d.log2_ratio))})))
       .padding(1).rotate(0).font("sans-serif").fontSize((d) => d.size).random(() => 0.5).on("end", (out) => { placed = out; }).start();
     return html`<figure class="cloud-panel" style="width:${w}px">
