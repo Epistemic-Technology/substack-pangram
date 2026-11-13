@@ -20,7 +20,7 @@ const W = Math.min(width, 720);
 
 Three populations of scanned posts, from Substack's own labels: **fully human** (Fully Human-Written), **fully AI** (Fully AI-assisted text), and **mixed** (the four labels between). This page asks how they differ on what can be measured without reading the posts: length, engagement, punctuation, formatting, vocabulary, and, for a judged subsample, rhetorical habits. Then the same question for publications, grouped by how consistently their posts are flagged. A fourth, grey group is carried alongside: posts whose writer turned detection off, which have no label.
 
-Two cautions apply throughout. The label is Pangram's judgement, not ground truth, and the populations differ in topic and audience as well as authorship, so a difference is a correlation with the label, not an effect of AI. And for the text features there is a ${term("circularity")}: the detector may be reacting to the very feature being measured. The <a href="./methods">Methods</a> page describes the data; every statistical term here links to the <a href="./glossary">Statistical methods</a> page, and hovering one shows a short definition.
+Two cautions apply throughout. The label is Pangram's judgement, not ground truth, and the populations differ in topic and audience as well as authorship, so a difference is a correlation with the label, not an effect of AI. And for the text features there is a ${term("circularity")}: the detector may be reacting to the very feature being measured. The <a href="./methods">Methods</a> page describes the data; every statistical term here links to the <a href="./glossary">Statistical glossary</a>, and hovering one shows a short definition.
 
 ```js
 display(statRow([
@@ -184,13 +184,13 @@ display(statRow([
 ]));
 ```
 
-Publications are grouped by Substack's stored fully-AI flag on their recent posts: ${c.definitions.bucket_flag_rule.toLowerCase()} The flag fires only at 100% AI, so "never flagged" publications may still use AI below that line. Because publications entered the sample through a random post, prolific ones are over-represented; the bars and medians here are ${term("weighting", "weighted")} by 1/(posts after the cutoff), and tests are on the unweighted rows. The topic selector does not apply to this section.
+Publications are grouped by Substack's stored fully-AI flag on their recent posts: ${c.definitions.bucket_flag_rule.toLowerCase()} The flag fires only at 100% AI, so "never flagged" publications may still use AI below that line. "Before Pangram" and "after Pangram" mean before and after 21 July 2026, the day Substack's detection went live and the earliest date it will scan. Because publications entered the sample through a random post, prolific ones are over-represented; the bars and medians here are ${term("weighting", "weighted")} by 1/(posts after Pangram), and tests are on the unweighted rows. The topic selector does not apply to this section.
 
 ```js
 for (const v of pf.variables) display(histogramCard(v, BK, BL, {width: W, weighted: true}));
 ```
 
-<div class="caption">Posting rates are posts per week in the matched windows either side of the cutoff; the before-window figures cover publications that posted at least once before it. Age is days from the publication's creation to the cutoff.</div>
+<div class="caption">Posting rates are posts per week in matched 105-day windows either side of Pangram's arrival; the before-window figures cover publications that posted at least once before it. Age is days from the publication's creation to that day.</div>
 
 ### By scanned labels
 

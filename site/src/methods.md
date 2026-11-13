@@ -89,11 +89,3 @@ display(Inputs.table(c.per_category, {
 ```
 
 <div class="caption">Recall: of the publications Substack files under a category, the share the classifier also put there. Precision: of the publications the classifier put in a category, the share Substack agrees with. "Sampled pubs" is how many sampled publications the classifier assigned to the category.</div>
-
-## Replication
-
-The code is a small Python package (`substack-pangram`) with one subcommand per stage, each idempotent and recorded with the configuration hash. Configuration hash for this export: <code>${m.config_hash}</code>. Runs:
-
-```js
-display(Inputs.table(m.runs.map((r) => ({...r, counts: JSON.stringify(r.counts)})), {columns: ["id", "stage", "started_at", "finished_at", "status", "counts"], rows: 30}));
-```

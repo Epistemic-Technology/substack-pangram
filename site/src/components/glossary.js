@@ -1,5 +1,5 @@
 // Short definitions for the statistical terms used across the site. `term(key, label)` renders the label as a
-// link to the Statistical methods page with the short definition in a hover popup. The long explanations live
+// link to the Statistical glossary page with the short definition in a hover popup. The long explanations live
 // on that page (src/glossary.md); docs/statistics-primer.md in the repository is the full primer.
 import {html} from "npm:htl";
 
@@ -26,7 +26,7 @@ export const TERMS = {
   fishers_exact: {name: "Fisher's exact test", short: "The chi-square test's replacement for a two-by-two table with small expected counts."},
   kappa: {name: "Cohen's κ", short: "Agreement between two judges beyond what matching by chance would give: 0 is chance, 1 is perfect; above 0.6 is usually called substantial."},
   stratified_delta: {name: "Stratified Cliff's δ", short: "Cliff's δ computed only over pairs of posts whose publications share a topic, then pooled. It removes the part of a difference that comes from the groups writing about different things."},
-  weighting: {name: "Inverse-probability weighting", short: "A publication reached through a random post is more likely the more it posts. Weighting each by 1/(posts after the cutoff) describes publications rather than output."},
+  weighting: {name: "Inverse-probability weighting", short: "A publication reached through a random post is more likely the more it posts. Weighting each by 1/(posts after Pangram arrived) describes publications rather than output."},
   log_ratio: {name: "Log ratio", short: "The logarithm of after ÷ before: 0 is no change, +0.69 is a doubling, −0.69 a halving. Symmetric, unlike a percentage change."},
   log_axis: {name: "Logarithmic axis", short: "Equal steps are equal multiples (1, 10, 100), which keeps a few huge values from squashing the rest. Zero cannot sit on it, so zeros get a bar of their own."},
   logistic_regression: {name: "Logistic regression", short: "A model that turns a weighted sum of features into a probability of belonging to one group. The weights say which features push a post towards 'AI-like'."},

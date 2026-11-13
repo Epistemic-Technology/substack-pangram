@@ -8,7 +8,7 @@ export default {
     {name: "By publication", path: "/publications"},
     {name: "Browse posts", path: "/posts"},
     {name: "Methods", path: "/methods"},
-    {name: "Statistical methods", path: "/glossary"}
+    {name: "Statistical glossary", path: "/glossary"}
   ],
   head: '<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%23eb6834%22/></svg>">',
   root: "src",

@@ -1,8 +1,8 @@
 ---
-title: Statistical methods
+title: Statistical glossary
 ---
 
-# Statistical methods: a glossary
+# Statistical glossary
 
 ```js
 import {TERMS} from "./components/glossary.js";
@@ -89,13 +89,13 @@ Cliff's δ computed over pairs of posts whose publications share a topic, then p
 
 <h3 id="log_ratio">Log ratio</h3>
 
-Used for posting rates before and after the cutoff: the logarithm of after divided by before. Zero is no change, +0.69 is a doubling, −0.69 a halving. Unlike a percentage change it treats rises and falls symmetrically.
+Used for posting rates before and after Pangram arrived (21 July 2026, the earliest date Substack scans): the logarithm of after divided by before. Zero is no change, +0.69 is a doubling, −0.69 a halving. Unlike a percentage change it treats rises and falls symmetrically.
 
 ## Many tests at once
 
 <h3 id="primary">Primary test</h3>
 
-Four comparisons were fixed before any data were looked at: word count and reactions per post at the post level, posting rate after the cutoff and subscriber count at the publication level. Each was asked once, in advance, so each is reported at the 5% level with no adjustment. The label "significant (primary)" belongs only to these.
+Four comparisons were fixed before any data were looked at: word count and reactions per post at the post level, posting rate after Pangram arrived and subscriber count at the publication level. Each was asked once, in advance, so each is reported at the 5% level with no adjustment. The label "significant (primary)" belongs only to these.
 
 <h3 id="bh">Benjamini-Hochberg adjustment</h3>
 
@@ -127,7 +127,7 @@ Agreement between two judges beyond what matching by chance would give, used to 
 
 <h3 id="weighting">Inverse-probability weighting</h3>
 
-Publications enter the sample through a random post, so a publication that posts ten times a week is ten times as likely to appear as one that posts weekly. Unweighted figures therefore describe output ("the typical sampled post comes from a publication that…"); weighting each publication by 1/(its posts after the cutoff) describes publications. Both are shown; tests are on the unweighted rows.
+Publications enter the sample through a random post, so a publication that posts ten times a week is ten times as likely to appear as one that posts weekly. Unweighted figures therefore describe output ("the typical sampled post comes from a publication that…"); weighting each publication by 1/(its posts after Pangram arrived) describes publications. Both are shown; tests are on the unweighted rows.
 
 ## The resemblance score
 

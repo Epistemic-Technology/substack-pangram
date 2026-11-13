@@ -83,13 +83,13 @@ POST_CATS: list[dict[str, Any]] = [
     {"key": "title_question", "label": "Title is a question", "scope": "titles", "cats": ["no", "yes"]},
 ]
 PUB_VARS: list[dict[str, Any]] = [
-    {"key": "rate_after", "label": "Posts per week after the cutoff", "log": True},
-    {"key": "rate_before", "label": "Posts per week before the cutoff", "scope": "existing", "log": True},
+    {"key": "rate_after", "label": "Posts per week after Pangram", "log": True},
+    {"key": "rate_before", "label": "Posts per week before Pangram", "scope": "existing", "log": True},
     {"key": "log_ratio", "label": "Log ratio of posting rate, after / before", "scope": "existing"},
     {"key": "subscribers", "label": "Subscribers", "scope": "subs", "log": True},
     {"key": "median_reactions", "label": "Median reactions per post", "log": True},
     {"key": "reactions_per_k_subs", "label": "Median reactions per 1,000 subscribers", "scope": "subs", "log": True},
-    {"key": "age_days", "label": "Publication age at the cutoff (days)", "log": True},
+    {"key": "age_days", "label": "Publication age when Pangram arrived (days)", "log": True},
     {"key": "paid_share", "label": "Share of posts paywalled"},
 ]
 
@@ -726,8 +726,8 @@ def _build(ctx: Ctx) -> dict[str, Any]:
         "definitions": {
             "populations": POP_LABELS, "buckets_flag": BUCKET_LABELS, "buckets_scan": SCAN_LABELS,
             "population_rule": "human = Fully Human-Written; ai = Fully AI-assisted text; mixed = the four labels between.",
-            "bucket_flag_rule": "Publications with at least 5 post-cutoff archive posts, all carrying Substack's stored fully-AI flag: never = none flagged, always = all flagged, sometimes = otherwise.",
-            "bucket_scan_rule": "Publications with at least 3 scanned post-cutoff posts (the sampled post plus extra scans): never_ai = all Fully Human-Written, always_ai = all Fully AI-assisted text, partial = otherwise.",
+            "bucket_flag_rule": "Publications with at least 5 archive posts from after Pangram arrived, all carrying Substack's stored fully-AI flag: never = none flagged, always = all flagged, sometimes = otherwise.",
+            "bucket_scan_rule": "Publications with at least 3 scanned posts from after Pangram arrived (the sampled post plus extra scans): never_ai = all Fully Human-Written, always_ai = all Fully AI-assisted text, partial = otherwise.",
             "text_scope": f"English posts with a full body of at least {TEXT_MIN_WORDS} words.",
             "engagement_scope": f"Posts at least {ENGAGEMENT_MIN_AGE_DAYS} days old when their counts were refreshed.",
             "alpha": ALPHA, "bootstrap_median": B_MEDIAN, "bootstrap_delta": B_DELTA,

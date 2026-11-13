@@ -192,6 +192,6 @@ none labels. Subscriber growth is deferred until profiles can be re-fetched (abo
 - Topic facets (2026-11-13): every post-level variable carries `by_category` blocks (same bins, own medians,
   pairwise with 100 bootstrap resamples, status exploratory) for the categories with 30+ scanned posts; the
   Comparisons page has a topic selector that redraws every post-level card.
-- Glossary (2026-11-13): `site/src/glossary.md` ("Statistical methods") with anchored entries;
+- Glossary (2026-11-13): `site/src/glossary.md` ("Statistical glossary") with anchored entries;
   `components/glossary.js` `term(key, label)` renders dotted links with a hover definition, used in result
   tables and page prose.
