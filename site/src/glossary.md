@@ -25,13 +25,9 @@ Sort a group's values and take the middle one. Half the posts are below it, half
 
 The values one quarter and three quarters of the way up the sorted list. The range between them holds the middle half of the group. "345 to 1,110 words" for human posts says half of them fall in that range, and it is a better picture of a group than a single number.
 
-<h3 id="quantile_curve">Quantile curve</h3>
-
-The plot on the main Comparisons page. For every share of posts from 0% to 100%, it shows the value that share sits at or below: the 50% point is the median, the 25% and 75% points are the quartiles, and the ends are the extremes. One curve carries the whole distribution. Where a group's curve runs to the right of another's, that group is larger at that quantile; curves that cross mean the groups differ in shape, not just level.
-
 <h3 id="histogram">Histogram</h3>
 
-The plot on the histograms page. Values are counted into bins along the axis and each bin's bar shows how many posts fell in it. Here bar height is the share of the group rather than the raw count, so a group of 1,370 posts and one of 2,600 read on the same vertical scale. The bins are shared across groups, so bars line up. A bar at the far left labelled 0 holds the posts that score exactly zero, so the first real bin is not swamped by them. The axis stops at the 95th percentile of all posts together for rates and the 99th for counts, and the translucent right-most bar absorbs everything beyond, so that one extreme post does not flatten the rest; its tooltip gives the count.
+The plot on every comparison card. Values are counted into bins along the axis and each bin's bar shows how many posts fell in it. Here bar height is the share of the group rather than the raw count, so a group of 1,370 posts and one of 2,600 read on the same vertical scale. The bins are shared across groups, so bars line up. A bar at the far left labelled 0 holds the posts that score exactly zero, so the first real bin is not swamped by them. The axis stops at the 95th percentile of all posts together for rates and the 99th for counts, and the translucent right-most bar absorbs everything beyond, so that one extreme post does not flatten the rest; its tooltip gives the count.
 
 <h3 id="log_axis">Logarithmic axis</h3>
 

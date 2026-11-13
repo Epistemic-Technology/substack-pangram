@@ -174,11 +174,11 @@ none labels. Subscriber growth is deferred until profiles can be re-fetched (abo
   pairs (compare.py `stratified_delta`, `per_stratum`; primer section 9b). Exploratory, outside the BH family.
   Business/Technology/Finance are majority fully-AI posts; Literature/Art/Humor under 11%. Sentence-level
   features keep their effect within topic; formatting features roughly halve; word count vanishes.
-- Histograms page (added 2026-11-13): `site/src/comparisons-histograms.md` repeats every numeric test as
-  per-group histograms on shared bins from the export (`compare.py _histogram`: counts on a log axis with 24
+- Histograms (added 2026-11-13, merged into the single Comparisons page the same day; the quantile-curve
+  cards are gone): every numeric test drawn as per-group histograms on shared bins from the export (`compare.py _histogram`: counts on a log axis with 24
   log-spaced integer bins to the pooled 99th percentile; rates on a linear axis with 40 bins to the pooled 95th
-  percentile; zeros as a separate bar whenever they are 1%+ of values; the overflow bar drawn translucent). The
-  quantile-curve page is kept as is.
+  percentile; zeros as a separate bar whenever they are 1%+ of values, clamped to the non-zero scale with the
+  share in the row label; the overflow bar drawn translucent).
 - Public posts only (2026-11-13): population restricted to `audience = everyone` (scope.py `in_population`).
   664 paywalled/subscriber-only posts since the cutoff are listed as out of scope; the Paywall comparison was
   empty by construction and is gone. Shares among scanned posts unchanged.
@@ -190,7 +190,7 @@ none labels. Subscriber growth is deferred until profiles can be re-fetched (abo
   (`compare.py looks_like`). All exploratory.
 - Topic facets (2026-11-13): every post-level variable carries `by_category` blocks (same bins, own medians,
   pairwise with 100 bootstrap resamples, status exploratory) for the categories with 30+ scanned posts; the
-  histograms page has a topic selector that redraws every card.
+  Comparisons page has a topic selector that redraws every post-level card.
 - Glossary (2026-11-13): `site/src/glossary.md` ("Statistical methods") with anchored entries;
   `components/glossary.js` `term(key, label)` renders dotted links with a hover definition, used in result
   tables and page prose.

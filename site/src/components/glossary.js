@@ -6,7 +6,6 @@ import {html} from "npm:htl";
 export const TERMS = {
   median: {name: "Median", short: "The middle value: half the posts are below it, half above. Unlike the mean it is not dragged around by a few huge posts."},
   quartiles: {name: "Quartiles", short: "The values a quarter and three-quarters of the way up the sorted list. Together with the median they say where the middle half of a group sits."},
-  quantile_curve: {name: "Quantile curve", short: "For each share of posts from 0 to 100%, the value that share sits at or below. The whole distribution in one line; a curve further right is larger throughout."},
   histogram: {name: "Histogram", short: "Posts counted into bins along the axis; bar height here is the share of the group in that bin, so groups of different size read on the same scale. Zeros get their own bar; the translucent last bar holds the tail beyond the 95th (rates) or 99th (counts) percentile."},
   bootstrap: {name: "Bootstrap", short: "Resample the posts with replacement a thousand times, recompute the statistic each time, and take the middle 95% of the results as the interval."},
   confidence_interval: {name: "95% confidence interval", short: "A range that would cover the true value in 95% of repeated samples. Wide means the data cannot pin the value down."},

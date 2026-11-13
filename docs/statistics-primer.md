@@ -192,7 +192,7 @@ the group is self-selected.
 
 ## 9d. Facets on shared bins
 
-The histograms page can redraw every variable for one publication category. The bins are fixed once, from all
+The Comparisons page can redraw every post-level variable for one publication category. The bins are fixed once, from all
 posts, so a facet sits on the same axes as the whole and the eye can compare them. Within a facet the medians
 and pairwise tests are recomputed on that category's posts, with fewer bootstrap resamples (100) and the
 status "exploratory": each is a repeat of an already-asked question on a subset, and across 28 categories and

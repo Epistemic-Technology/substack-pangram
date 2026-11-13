@@ -5,7 +5,6 @@ export default {
   pages: [
     {name: "Overview", path: "/"},
     {name: "Comparisons", path: "/comparisons"},
-    {name: "Comparisons: histograms", path: "/comparisons-histograms"},
     {name: "By publication", path: "/publications"},
     {name: "Browse posts", path: "/posts"},
     {name: "Methods", path: "/methods"},

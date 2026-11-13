@@ -1,4 +1,5 @@
-// Charts and tables for the Comparisons page. Data shape: see src/substack_pangram/compare.py.
+// Charts and tables for the Comparisons page (histogram cards, category charts, judge tables). Data shape: see
+// src/substack_pangram/compare.py.
 import * as Plot from "npm:@observablehq/plot";
 import {html} from "npm:htl";
 import {term} from "./glossary.js";
@@ -16,32 +17,6 @@ const STATUS_LABELS = {discovery: "Discovery", borderline: "Borderline", signifi
 export const fmt = (x, d = 2) => x == null || Number.isNaN(x) ? "–" : Math.abs(x) >= 100 ? Math.round(x).toLocaleString() : Number(x).toFixed(d);
 export const fmtP = (p) => p == null ? "–" : p < 0.001 ? "<0.001" : p.toFixed(3);
 export const badge = (status) => html`<span class="status status-${status}">${STATUS_LABELS[status] ?? status}</span>`;
-
-// Quantile curves: for each group, the value at every quantile from 0 to 1. Reads like an ECDF turned on its
-// side; a curve further right is larger at that quantile. Symlog handles the many zeros in count data.
-export function quantilePlot(block, groups, labels, {width = 420, height = 220} = {}) {
-  const rows = [];
-  for (const g of groups) {
-    const q = block.quantiles?.[g];
-    if (!q) continue;
-    q.forEach((v, i) => rows.push({group: labels[g], value: v, quantile: i / (q.length - 1)}));
-  }
-  if (!rows.length) return html`<p class="caption">No data yet.</p>`;
-  const domain = groups.map((g) => labels[g]);
-  const range = groups.map((g) => GROUP_COLORS[g]);
-  return Plot.plot({
-    width, height, marginLeft: 44, marginRight: 12,
-    x: block.log
-      ? {label: block.label, type: "symlog", grid: true, ticks: [0, 1, 10, 100, 1000, 10000, 100000].filter((t) => t <= 2 * Math.max(...rows.map((r) => r.value))), tickFormat: "~s"}
-      : {label: block.label, grid: true},
-    y: {label: "Share of posts at or below ↑", domain: [0, 1], tickFormat: ".0%"},
-    color: {domain, range, legend: true},
-    marks: [
-      Plot.lineY(rows, {x: "value", y: "quantile", stroke: "group", strokeWidth: 2, curve: "step-after"}),
-      Plot.tip(rows, Plot.pointer({x: "value", y: "quantile", stroke: "group", title: (d) => `${d.group}\n${(100 * d.quantile).toFixed(0)}th percentile: ${fmt(d.value)}`}))
-    ]
-  });
-}
 
 // Medians (with bootstrap intervals) per group, then the pairwise tests.
 export function resultTable(block, groups, labels, {weighted = false} = {}) {
@@ -65,18 +40,6 @@ export function resultTable(block, groups, labels, {weighted = false} = {}) {
     <thead><tr><th>Pair</th><th>${term("cliffs_delta", "Cliff's δ")} (95% CI)</th><th>${term("prob_superiority", "P(a > b)")}</th><th>${term("p_value", "p")}${hasAdj ? html` / ${term("bh", "adjusted")}` : ""}</th></tr></thead>
     <tbody>${pairs.map(row)}</tbody>
   </table>`;
-}
-
-// One variable: plot on the left, table on the right.
-export function variableCard(block, groups, labels, opts = {}) {
-  const gate = block.kw_p == null ? "" : html`<span class="muted">Kruskal-Wallis p ${fmtP(block.kw_p)}</span>`;
-  return html`<div class="var-card">
-    <h4>${block.label} ${block.primary ? html`<span class="primary-tag">primary</span>` : ""} ${gate}</h4>
-    <div class="var-body">
-      <div>${quantilePlot(block, groups, labels, opts)}</div>
-      <div>${resultTable(block, groups, labels, opts)}</div>
-    </div>
-  </div>`;
 }
 
 // Stacked bars of category shares per group, with the test underneath.
