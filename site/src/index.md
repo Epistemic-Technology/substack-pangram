@@ -4,7 +4,7 @@ title: Overview
 
 # AI on Substack: a survey
 
-What Substack's own AI detector reports across the platform. Since 21 July 2026 Substack has run every post through [Pangram](https://www.pangram.com/) and stored the result, which any logged-in reader can see with "Scan for AI text". This site reports those stored results for a random sample of all posts, not of bestsellers or of anyone's feed. No post or publication is named or linked.
+What Substack's own AI detector reports across the platform. Since 21 July 2026 Substack has run every post through [Pangram](https://www.pangram.com/) and stored the result, which any logged-in reader can see with "Scan for AI text". This site reports those stored results for a random sample of all posts.
 
 ```js
 import {statRow, pct, ci, bandBars, fractionHistogram, outcomeBars, BAND_LABELS} from "./components/charts.js";
