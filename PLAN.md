@@ -77,9 +77,12 @@ About six hours of polite traffic in all, spread across stages that can run on s
 
 ## 4. Analysis population and outcomes
 
-Population: frame ids that resolved to a published post dated at or after `cutoff`
-(2026-07-21T15:30:00.000Z). Each has exactly one outcome: scanned, disabled, gated, unsupported,
-too_short, not_eligible (should be empty), pending, error. Bands among scanned posts are Substack's own labels.
+Population: frame ids that resolved to a published, public (`audience = everyone`) post dated at or after
+`cutoff` (2026-07-21T15:30:00.000Z). Paywalled and subscriber-only posts were an outcome ("gated") until
+2026-11-13 and are now out of scope: the result is never served to a non-subscriber, so they were only ever a
+gap (8.7% of posts since the cutoff), and the study is of what readers can see. Each post in the population
+has exactly one outcome: scanned, disabled, gated (now only stray 403s), unsupported, too_short,
+not_eligible (should be empty), pending, error. Bands among scanned posts are Substack's own labels.
 Headline estimates carry Wilson 95% intervals. Breakdowns: month, post type, audience, language,
 subscriber magnitude, bestseller tier, leaderboard category (ranked tier only).
 
@@ -171,3 +174,22 @@ none labels. Subscriber growth is deferred until profiles can be re-fetched (abo
   pairs (compare.py `stratified_delta`, `per_stratum`; primer section 9b). Exploratory, outside the BH family.
   Business/Technology/Finance are majority fully-AI posts; Literature/Art/Humor under 11%. Sentence-level
   features keep their effect within topic; formatting features roughly halve; word count vanishes.
+- Histograms page (added 2026-11-13): `site/src/comparisons-histograms.md` repeats every numeric test as
+  per-group histograms on shared bins from the export (`compare.py _histogram`: 24 bins, log-spaced for log
+  variables with zeros as a separate bar, pooled 99th percentile as the last bin; integer bins for counts). The
+  quantile-curve page is kept as is.
+- Public posts only (2026-11-13): population restricted to `audience = everyone` (scope.py `in_population`).
+  664 paywalled/subscriber-only posts since the cutoff are listed as out of scope; the Paywall comparison was
+  empty by construction and is gone. Shares among scanned posts unchanged.
+- Detection-off group (2026-11-13): posts whose writer disabled detection (672 public) get bodies and features
+  (enrich.bodies now includes `detections.type = 'disabled'`), appear as a grey fourth row on every post-level
+  histogram with uncorrected pairwise comparisons against each labelled group (`EXTRA_GROUPS`,
+  `extra_pairwise`), are scored by Jev on the extended questions, and are placed by a resemblance score: an
+  L2 logistic regression on the text features, human vs fully AI, 5-fold out-of-fold for the labelled groups
+  (`compare.py looks_like`). All exploratory.
+- Topic facets (2026-11-13): every post-level variable carries `by_category` blocks (same bins, own medians,
+  pairwise with 100 bootstrap resamples, status exploratory) for the categories with 30+ scanned posts; the
+  histograms page has a topic selector that redraws every card.
+- Glossary (2026-11-13): `site/src/glossary.md` ("Statistical methods") with anchored entries;
+  `components/glossary.js` `term(key, label)` renders dotted links with a hover definition, used in result
+  tables and page prose.

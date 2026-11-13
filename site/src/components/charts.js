@@ -5,7 +5,7 @@ import {html} from "npm:htl";
 export const BAND_ORDER = ["fully_ai", "ai_assisted", "partially_ai", "mostly_human", "human", "fully_human"];
 export const BAND_LABELS = {fully_ai: "Fully AI", ai_assisted: "AI-assisted", partially_ai: "Partially AI", mostly_human: "Mostly human", human: "Human-written", fully_human: "Fully human"};
 export const BAND_COLORS = ["var(--band-fully-ai)", "var(--band-ai-assisted)", "var(--band-partially-ai)", "var(--band-mostly-human)", "var(--band-human)", "var(--band-fully-human)"];
-export const OUTCOME_LABELS = {scanned: "Scanned", disabled: "Detection disabled by writer", gated: "Paid or subscriber-only", unsupported: "Podcast or video", too_short: "Too short to score", not_eligible: "Not eligible", pending: "Not yet requested", error: "Error"};
+export const OUTCOME_LABELS = {scanned: "Scanned", disabled: "Detection disabled by writer", gated: "Paid or subscriber-only", unsupported: "Podcast or video", too_short: "Too short to score", not_eligible: "Not eligible", paywalled: "Paywalled (out of scope)", pending: "Not yet requested", error: "Error"};
 
 export const pct = (p, d = 0) => p == null ? "–" : `${(100 * p).toFixed(d)}%`;
 export const ci = (s, d = 0) => s && s.n ? `${pct(s.p, d)} (${pct(s.lo, d)}–${pct(s.hi, d)}, n=${s.n.toLocaleString()})` : "–";

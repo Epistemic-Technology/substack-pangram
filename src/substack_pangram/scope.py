@@ -7,6 +7,7 @@ Outcome of a post in the frame, from the stored flags and the detection row:
   unsupported    podcast or video post: not scanned
   too_short      "Not enough text": Pangram declined to score the post
   not_eligible   published before the cutoff instant (should not occur for in-population posts)
+  paywalled      dated after the cutoff but not public: outside the population, listed for completeness
   pending        no detection row yet
   error          anything else (transport failure, unknown response type)
 """
@@ -27,10 +28,26 @@ BAND_ORDER = ["fully_ai", "ai_assisted", "partially_ai", "mostly_human", "human"
 ANY_AI_BANDS = ("fully_ai", "ai_assisted", "partially_ai", "mostly_human", "human")
 
 
+PUBLIC_AUDIENCE = "everyone"
+
+
+def is_public(post: dict[str, Any] | Any) -> bool:
+    """Readable without a subscription. Substack's ``audience`` is ``everyone`` for public posts; ``only_free``,
+    ``only_paid``, ``only_subscribers`` and ``founding`` are gated for a non-subscriber. A missing value counts as
+    public so that rows without the field are not dropped."""
+    try:
+        a = post["audience"]
+    except (KeyError, IndexError, TypeError):
+        a = None
+    return a is None or a == PUBLIC_AUDIENCE
+
+
 def in_population(post: dict[str, Any] | Any, cutoff: str) -> bool:
-    """Published, dated at or after the cutoff instant."""
+    """Public, published, dated at or after the cutoff instant. Paywalled and subscriber-only posts are recorded
+    but out of scope (since 2026-11-13): the detection result is not served to a non-subscriber, so they can only
+    ever be a gap, and the study is of what readers can see."""
     d = post["post_date"] if post is not None else None
-    return bool(d) and d >= cutoff
+    return bool(d) and d >= cutoff and is_public(post)
 
 
 def outcome(post: dict[str, Any] | Any, det: dict[str, Any] | Any | None) -> str:

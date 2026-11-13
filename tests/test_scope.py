@@ -16,6 +16,12 @@ def test_population_is_cutoff_instant():
     assert not in_population({"post_date": None}, CUTOFF)
 
 
+def test_population_is_public_posts_only():
+    assert in_population({"post_date": "2026-08-01T00:00:00.000Z", "audience": "everyone"}, CUTOFF)
+    for a in ("only_paid", "only_subscribers", "founding", "only_free"):
+        assert not in_population({"post_date": "2026-08-01T00:00:00.000Z", "audience": a}, CUTOFF)
+
+
 def test_outcomes_from_live_response_shapes():
     assert outcome({}, None) == "pending"
     assert outcome({}, det(type="success", header="Partially AI-assisted text", fraction_ai=0.62)) == "scanned"

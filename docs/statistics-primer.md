@@ -169,6 +169,35 @@ classifier's judgement (64% exact agreement with Substack's own placement on a b
 The AI share by category uses the same categories and a Wilson interval per category; one chi-square test of
 population by category asks whether the mix of labels differs across categories at all.
 
+## 9c. A group without a label, and a resemblance score
+
+Posts whose writers turned detection off have no Pangram label, so they cannot join the human, mixed or AI
+populations. They are interesting precisely because the label is missing: do they look like the posts that
+were labelled AI, or like the human ones? Two things are done with them, both exploratory.
+
+First, they are carried as a fourth group on every post-level variable: the same summaries and histogram row,
+and Cliff's delta against each labelled group with an uncorrected Mann-Whitney p. These comparisons are not
+in the pre-registered family, because the group was added after the first results were seen.
+
+Second, all the text features are combined into one score. A logistic regression is fitted to separate fully
+human from fully AI posts: each feature is log-transformed (rates) or taken as is (ratios), standardised to
+mean 0 and spread 1, and the model learns a weight per feature; the weighted sum, squashed to 0 to 1, is the
+probability the model assigns to "AI". A small L2 penalty keeps the weights stable. The labelled posts are
+scored out-of-fold (five folds, so no post is scored by a model that saw it), and the AUC on those scores says
+how separable the two groups are on surface features at all. Mixed and detection-off posts are then scored by
+the model fitted on every labelled post, and the histogram of their scores is read against the two labelled
+rows. A detection-off row shaped like the AI row says those posts resemble AI posts on the surface. It is a
+resemblance score, not a detector: it inherits the circularity of the feature comparisons (section 13), and
+the group is self-selected.
+
+## 9d. Facets on shared bins
+
+The histograms page can redraw every variable for one publication category. The bins are fixed once, from all
+posts, so a facet sits on the same axes as the whole and the eye can compare them. Within a facet the medians
+and pairwise tests are recomputed on that category's posts, with fewer bootstrap resamples (100) and the
+status "exploratory": each is a repeat of an already-asked question on a subset, and across 28 categories and
+30 variables there are far too many to correct. Facets are for looking, not for testing.
+
 ## 10. Many tests at once: the multiple-comparisons problem and Benjamini-Hochberg
 
 If you run twenty tests on data where nothing is going on, you expect one of them to come out
@@ -248,4 +277,6 @@ records every choice above so the analysis can be rerun or disputed line by line
 | Before versus after within a publication | Log ratio of rates | Median log ratio, share up and down |
 | Publication-level statistics | Inverse-probability weights | Weighted and unweighted side by side |
 | Effect with topic held fixed | Stratified Cliff's delta (within-category pairs) | Within-topic delta beside the overall one, per-category forest plot |
+| Does an unlabelled group look human or AI? | Logistic resemblance score on text features, out-of-fold | Score histogram per group, AUC, coefficients; exploratory |
+| One topic at a time | Facets on shared bins | Per-category histograms and medians; exploratory |
 | Many tests | Benjamini-Hochberg FDR at 0.05 | Discovery, borderline, or no difference |

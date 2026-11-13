@@ -1,11 +1,13 @@
 // Charts and tables for the Comparisons page. Data shape: see src/substack_pangram/compare.py.
 import * as Plot from "npm:@observablehq/plot";
 import {html} from "npm:htl";
+import {term} from "./glossary.js";
 
 export const GROUP_COLORS = {
   human: "var(--band-fully-human)", mixed: "var(--band-partially-ai)", ai: "var(--band-fully-ai)",
   never: "var(--band-fully-human)", sometimes: "var(--band-partially-ai)", always: "var(--band-fully-ai)",
-  never_ai: "var(--band-fully-human)", partial: "var(--band-partially-ai)", always_ai: "var(--band-fully-ai)"
+  never_ai: "var(--band-fully-human)", partial: "var(--band-partially-ai)", always_ai: "var(--band-fully-ai)",
+  disabled: "var(--theme-foreground-muted)"
 };
 
 const STATUS_LABELS = {discovery: "Discovery", borderline: "Borderline", significant: "Significant (primary)", none: "No difference detected", untested: "Not tested", exploratory: "Exploratory (uncorrected)"};
@@ -50,14 +52,17 @@ export function resultTable(block, groups, labels, {weighted = false} = {}) {
     const c = weighted && x.weighted_ci ? x.weighted_ci : x.ci;
     return html`${fmt(m)}${c ? html` <span class="muted">(${fmt(c[0])}–${fmt(c[1])})</span>` : ""}`;
   };
+  const pairs = (block.pairwise ?? []).concat(block.extra_pairwise ?? []);
+  const hasAdj = pairs.some((pw) => pw.p_adj != null);
+  const row = (pw) => html`<tr><td>${labels[pw.a]} vs ${labels[pw.b]}</td>
+      <td>${pw.delta == null ? "–" : html`${fmt(pw.delta)} <span class="muted">(${fmt(pw.delta_ci?.[0])} to ${fmt(pw.delta_ci?.[1])})</span>`}</td>
+      <td>${pw.prob_a_gt_b == null ? "–" : `${(100 * pw.prob_a_gt_b).toFixed(0)}%`}</td>
+      <td>${fmtP(pw.p)}${hasAdj ? ` / ${fmtP(pw.p_adj)}` : ""} ${badge(pw.status)}</td></tr>`;
   return html`<table class="results">
     <thead><tr><th>Group</th><th>n</th><th>${weighted ? "Weighted median" : "Median"} (95% CI)</th><th>Quartiles</th></tr></thead>
     <tbody>${groups.map((g) => html`<tr><td><span class="swatch" style="background:${GROUP_COLORS[g]}"></span>${labels[g]}</td><td>${(s[g]?.n ?? 0).toLocaleString()}</td><td>${med(g)}</td><td class="muted">${s[g]?.n ? `${fmt(s[g].q1)} – ${fmt(s[g].q3)}` : "–"}</td></tr>`)}</tbody>
-    <thead><tr><th>Pair</th><th>Cliff's δ (95% CI)</th><th>P(a &gt; b)</th><th>p ${block.primary ? "" : "/ adjusted"}</th></tr></thead>
-    <tbody>${(block.pairwise ?? []).map((pw) => html`<tr><td>${labels[pw.a]} vs ${labels[pw.b]}</td>
-      <td>${pw.delta == null ? "–" : html`${fmt(pw.delta)} <span class="muted">(${fmt(pw.delta_ci?.[0])} to ${fmt(pw.delta_ci?.[1])})</span>`}</td>
-      <td>${pw.prob_a_gt_b == null ? "–" : `${(100 * pw.prob_a_gt_b).toFixed(0)}%`}</td>
-      <td>${fmtP(pw.p)}${block.primary ? "" : ` / ${fmtP(pw.p_adj)}`} ${badge(pw.status)}</td></tr>`)}</tbody>
+    <thead><tr><th>Pair</th><th>${term("cliffs_delta", "Cliff's δ")} (95% CI)</th><th>${term("prob_superiority", "P(a > b)")}</th><th>${term("p_value", "p")}${hasAdj ? html` / ${term("bh", "adjusted")}` : ""}</th></tr></thead>
+    <tbody>${pairs.map(row)}</tbody>
   </table>`;
 }
 
@@ -185,4 +190,107 @@ export function forestPlot(blk, {width = 520} = {}) {
       Plot.text(rows, {x: 1, y: "stratum", text: (d) => `${d.n_a}/${d.n_b}`, textAnchor: "start", dx: 6, fill: "var(--theme-foreground-muted)", fontSize: 10})
     ]
   })}</div>`;
+}
+
+// Histogram, one facet per group, on shared bins from the export. Each bar is the share of that group's posts
+// in the bin, so facets with different n read on the same scale. Log variables get log-spaced bins with the
+// zeros drawn as one extra bar at the left edge; the last bin absorbs everything above the pooled 99th
+// percentile. A rule marks the group median.
+export function histogramPlot(block, groups, labels, {width = 640, weighted = false, facetHeight = 84} = {}) {
+  const h = block.histogram;
+  if (!h) return html`<p class="caption">No data yet.</p>`;
+  const edges = h.edges, nb = edges.length - 1, ratio = edges[1] / edges[0];
+  const useW = weighted && h.weighted;
+  const anyZeros = h.log && groups.some((g) => (useW ? h.weighted[g]?.zeros : h.zeros[g]) > 0);
+  const zeroBin = anyZeros ? {x1: edges[0] / ratio, x2: edges[0]} : null;
+  const rows = [], meds = [];
+  for (const g of groups) {
+    const counts = h.counts[g] ?? [];
+    const n = counts.reduce((a, b) => a + b, 0) + (h.zeros[g] ?? 0);
+    if (!n) continue;
+    const shares = useW && h.weighted[g] ? h.weighted[g].shares : counts.map((c) => c / n);
+    counts.forEach((c, i) => rows.push({group: labels[g], g, x1: edges[i], x2: edges[i + 1], share: shares[i], count: c, last: i === nb - 1, overflow: h.overflow[g] ?? 0}));
+    if (zeroBin) rows.push({group: labels[g], g, ...zeroBin, share: useW && h.weighted[g] ? h.weighted[g].zeros : (h.zeros[g] ?? 0) / n, count: h.zeros[g] ?? 0, zero: true});
+    const s = block.summary?.[g];
+    const m = useW && s?.weighted_median != null ? s.weighted_median : s?.median;
+    if (m != null) meds.push({group: labels[g], g, median: m, x: h.log && m <= 0 ? Math.sqrt(zeroBin ? zeroBin.x1 * zeroBin.x2 : edges[0]) : Math.min(m, h.clip)});
+  }
+  if (!rows.length) return html`<p class="caption">No data yet.</p>`;
+  const domain = groups.map((g) => labels[g]);
+  const range = groups.map((g) => GROUP_COLORS[g]);
+  const lo = zeroBin ? zeroBin.x1 : edges[0], hi = edges[nb];
+  let x;
+  if (h.log) {
+    const ticks = [];
+    for (let e = Math.ceil(Math.log10(edges[0])); 10 ** e <= hi; e++) for (const m of (Math.log10(hi / edges[0]) < 2.5 ? [1, 2, 5] : [1])) if (10 ** e * m >= edges[0] && 10 ** e * m <= hi) ticks.push(10 ** e * m);
+    x = {type: "log", domain: [lo, hi], label: block.label, ticks, tickFormat: d3format, grid: true};
+  } else {
+    x = {domain: [lo, hi], label: block.label, grid: true};
+  }
+  const fv = (v) => h.integer ? Math.round(v).toLocaleString() : fmt(v);
+  // Median labels sit to the right of the rule unless the rule is in the right third, where the facet label lives.
+  const frac = (v) => h.log ? Math.log(v / lo) / Math.log(hi / lo) : (v - lo) / (hi - lo);
+  const right = (v) => frac(v) > 0.66;
+  const fmtRange = (d) => d.zero ? "exactly 0" : d.last && d.overflow ? `${fv(d.x1)} and above` : h.integer ? (d.x2 - d.x1 <= 1 ? fv(d.x1) : `${fv(d.x1)} – ${fv(d.x2 - 1)}`) : `${fv(d.x1)} – ${fv(d.x2)}`;
+  // Plot leaves the first tick of a log axis unlabelled, so the zero bin's label is drawn as a text mark under the last facet.
+  const zeroLabel = zeroBin ? [Plot.text([{x: Math.sqrt(zeroBin.x1 * zeroBin.x2), group: domain[domain.length - 1]}], {x: "x", fy: "group", frameAnchor: "bottom", dy: 16, text: () => "0", fontSize: 10, fill: "currentColor"})] : [];
+  return Plot.plot({
+    width, height: 30 + facetHeight * domain.length + 30, marginLeft: 44, marginRight: 70, marginBottom: 34,
+    x, y: {label: useW ? "Weighted share ↑" : "Share of group ↑", tickFormat: ".0%", grid: true, nice: true},
+    fy: {domain, label: null, axis: null, padding: 0.12},
+    color: {domain, range},
+    marks: [
+      Plot.rectY(rows, {x1: "x1", x2: "x2", y: "share", fy: "group", fill: "group", inset: 1, rx: 2,
+        title: (d) => `${d.group}\n${fmtRange(d)}: ${(100 * d.share).toFixed(1)}% (${d.count.toLocaleString()} posts${d.last && d.overflow ? `, ${d.overflow} above ${fmt(d.x2)}` : ""})`}),
+      Plot.ruleX(meds, {x: "x", fy: "group", stroke: "var(--theme-foreground)", strokeWidth: 1.5}),
+      Plot.text(meds, {x: "x", fy: "group", frameAnchor: "top", dy: 2, dx: (d) => right(d.x) ? -4 : 4, textAnchor: (d) => right(d.x) ? "end" : "start", text: (d) => `median ${h.integer && Number.isInteger(d.median) ? d.median.toLocaleString() : h.integer ? d.median.toFixed(1) : fmt(d.median)}`, fill: "var(--theme-foreground)", fontSize: 11}),
+      Plot.text(domain.map((d) => ({group: d})), {fy: "group", frameAnchor: "top-right", dy: 2, text: "group", fill: "var(--theme-foreground-muted)", fontSize: 11}),
+      Plot.ruleY([0]),
+      ...zeroLabel
+    ]
+  });
+}
+
+const d3format = (d) => d >= 1000 ? `${Math.round(d / 1000)}k` : d >= 1 ? String(Math.round(d)) : String(+d.toPrecision(1));
+
+// The same variable restricted to one publication category: the facet's counts on the whole's bins, its own
+// medians and (exploratory) pairwise results, everything else inherited from the overall block.
+export function facetBlock(block, category) {
+  const cb = block.by_category?.[category];
+  if (!cb) return null;
+  return {...block, summary: cb.summary, histogram: cb.histogram ? {...block.histogram, ...cb.histogram} : null,
+    pairwise: cb.pairwise, extra_pairwise: cb.extra_pairwise, kw_p: cb.kw_p, facet: category, primary: false};
+}
+
+// The resemblance score: a logistic model on the text features, trained on fully human against fully AI. The
+// histogram of its out-of-fold score per group, the table, and the coefficients that drive it.
+export function looksLikeCard(ll, groups, labels, varLabels, {width = 640} = {}) {
+  if (!ll?.histogram) return html`<p class="caption">Not enough posts with text features to fit the model yet.</p>`;
+  const coefs = ll.coefficients.slice(0, 12).map((d) => ({label: varLabels[d.key] ?? d.key, coef: d.coef}));
+  const coefPlot = Plot.plot({
+    width, height: 20 + 18 * coefs.length + 30, marginLeft: 300, marginRight: 20,
+    x: {label: "Standardised coefficient (positive = more AI-like) →", grid: true},
+    y: {label: null, domain: coefs.map((d) => d.label)},
+    marks: [Plot.ruleX([0]), Plot.barX(coefs, {x: "coef", y: "label", fill: (d) => d.coef > 0 ? GROUP_COLORS.ai : GROUP_COLORS.human, inset: 1, rx: 2, title: (d) => `${d.label}: ${fmt(d.coef, 3)}`})]
+  });
+  return html`<div class="var-card">
+    <h4>${ll.label} <span class="muted">${term("auc", "AUC")} ${fmt(ll.auc, 3)}, accuracy ${(100 * ll.accuracy).toFixed(1)}%, ${ll.folds}-fold ${term("cross_validation", "cross-validation")}</span></h4>
+    <div class="var-stack">
+      <div>${histogramPlot(ll, groups, labels, {width})}</div>
+      <div>${resultTable(ll, groups, labels)}</div>
+      <div>${coefPlot}</div>
+    </div>
+  </div>`;
+}
+
+// One variable as a histogram card: the plot at full width, the same result table underneath.
+export function histogramCard(block, groups, labels, opts = {}) {
+  const gate = block.kw_p == null ? "" : html`<span class="muted">${term("kruskal_wallis", "Kruskal-Wallis")} p ${fmtP(block.kw_p)}</span>`;
+  return html`<div class="var-card">
+    <h4>${block.label}${block.facet ? html` <span class="muted">· ${block.facet}</span>` : ""} ${block.primary ? html`<span class="primary-tag">primary</span>` : ""} ${gate}</h4>
+    <div class="var-stack">
+      <div>${histogramPlot(block, groups, labels, opts)}</div>
+      <div>${resultTable(block, groups, labels, opts)}</div>
+    </div>
+  </div>`;
 }

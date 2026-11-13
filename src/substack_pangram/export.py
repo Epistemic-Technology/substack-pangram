@@ -11,7 +11,7 @@ from pathlib import Path
 from .config import PROJECT_ROOT
 from .context import Ctx
 from .db import now
-from .scope import ANY_AI_BANDS, BAND_KEYS, BAND_ORDER, SUBS_TIERS, band, in_population, outcome, subs_tier, wilson, window_stats  # noqa: F401
+from .scope import ANY_AI_BANDS, BAND_KEYS, BAND_ORDER, SUBS_TIERS, band, in_population, is_public, outcome, subs_tier, wilson, window_stats  # noqa: F401
 
 log = logging.getLogger(__name__)
 
@@ -129,7 +129,7 @@ def export(ctx: Ctx, out_dir: Path | None = None) -> dict:
     for p in posts:
         pop = in_population(p, cutoff)
         d = dets.get(int(p["substack_post_id"]))
-        oc = outcome(p, d) if pop else "not_eligible"
+        oc = outcome(p, d) if pop else ("paywalled" if (p["post_date"] or "") >= cutoff and not is_public(p) else "not_eligible")
         cat = cats.get(int(p["publication_id"])) if p["publication_id"] is not None else None
         items.append({
             "id": int(p["substack_post_id"]), "title": p["title"], "url": p["canonical_url"], "date": p["post_date"],
@@ -153,6 +153,7 @@ def export(ctx: Ctx, out_dir: Path | None = None) -> dict:
             "label": d["header"] if d else None, "has_disclosure": 1 if (d and d["disclosure_text"]) else 0,
         })
     pop = [i for i in items if i["in_population"]]
+    since_cutoff = [i for i in items if (i["date"] or "") >= cutoff]
     scanned = [i for i in pop if i["outcome"] == "scanned"]
     bands = Counter(i["band"] for i in scanned)
     hist = Counter((min(int((i["fraction_ai"] or 0) * 10), 9), i["band"]) for i in scanned)
@@ -165,6 +166,10 @@ def export(ctx: Ctx, out_dir: Path | None = None) -> dict:
         "frame": {"drawn": sum(frame.values()), **{k: frame.get(k, 0) for k in ("pending", "published", "missing", "blocked", "error")}},
         "published": len(items),
         "population": len(pop),
+        "since_cutoff": len(since_cutoff),
+        "paywalled": sum(1 for i in since_cutoff if i["outcome"] == "paywalled"),
+        "paywalled_by_audience": dict(Counter(i["audience"] for i in since_cutoff if i["outcome"] == "paywalled")),
+        "population_rule": "Public posts (audience = everyone) dated at or after the cutoff instant. Paywalled and subscriber-only posts are out of scope.",
         "outcomes": {k: sum(1 for i in pop if i["outcome"] == k) for k in OUTCOMES},
         "outcome_shares": {k: _share(sum(1 for i in pop if i["outcome"] == k), len(pop)) for k in OUTCOMES},
         "scanned": len(scanned),
@@ -177,7 +182,6 @@ def export(ctx: Ctx, out_dir: Path | None = None) -> dict:
         "stored_flag_vs_band": [{"stored_flag": sf, "band": b, "count": c} for (sf, b), c in sorted(stored.items(), key=lambda kv: str(kv[0]))],
         "by_month": _breakdown(pop, "month"),
         "by_type": _breakdown(pop, "type"),
-        "by_audience": _breakdown(pop, "audience"),
         "by_language": _breakdown(pop, "language", min_n=5),
         "by_subs_tier": sorted(_breakdown(pop, "subs_tier"), key=lambda o: SUBS_TIERS.index(o["group"]) if o["group"] in SUBS_TIERS else 99),
         "by_category": _breakdown(pop, "category", min_n=3),

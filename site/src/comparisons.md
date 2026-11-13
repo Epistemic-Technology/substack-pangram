@@ -7,6 +7,7 @@ title: Comparisons
 ```js
 import {statRow, pct} from "./components/charts.js";
 import {variableCard, categoricalCard, deltaSummary, agreementTable, categoryShareChart, strataSummary, forestPlot, badge, fmt, fmtP} from "./components/compare.js";
+import {term} from "./components/glossary.js";
 const c = await FileAttachment("./data/comparisons.json").json();
 const POPS = ["human", "mixed", "ai"];
 const PL = c.definitions.populations;
@@ -27,7 +28,7 @@ display(statRow([
 ]));
 ```
 
-**Reading the results.** Every comparison reports the median per group with a bootstrap interval, then each pair of groups with Cliff's δ, the probability that a random post from the first group exceeds one from the second, and a p-value from the Mann-Whitney U test. Four tests were fixed in advance as primary (${c.primary.join(", ")}) and are reported at the 5% level; every other test is adjusted with Benjamini-Hochberg across all ${c.family.tests} secondary tests. ${badge("discovery")} means the adjusted p-value is below 0.05 and the effect-size interval excludes zero. ${badge("borderline")} means the raw p-value is below 0.05 but the adjusted one is not: a pattern that is there in the sample and that a hundred tests would also throw up by chance now and then. ${badge("none")} is an absence of evidence at this sample size, not evidence of absence.
+**Reading the results.** Every comparison reports the ${term("median")} per group with a ${term("bootstrap")} interval, then each pair of groups with ${term("cliffs_delta", "Cliff's δ")}, the ${term("prob_superiority", "probability")} that a random post from the first group exceeds one from the second, and a ${term("p_value", "p-value")} from the ${term("mann_whitney", "Mann-Whitney U test")}. Four tests were fixed in advance as ${term("primary")} (${c.primary.join(", ")}) and are reported at the 5% level; every other test is adjusted with ${term("bh", "Benjamini-Hochberg")} across all ${c.family.tests} secondary tests. Every term links to the <a href="./glossary">Statistical methods</a> page; hover for a short definition. ${badge("discovery")} means the adjusted p-value is below 0.05 and the effect-size interval excludes zero. ${badge("borderline")} means the raw p-value is below 0.05 but the adjusted one is not: a pattern that is there in the sample and that a hundred tests would also throw up by chance now and then. ${badge("none")} is an absence of evidence at this sample size, not evidence of absence.
 
 ## At a glance: fully human versus fully AI
 
@@ -68,12 +69,6 @@ for (const v of byScope("text")) display(variableCard(v, POPS, PL, {width: Math.
 ```js
 for (const v of byScope("titles")) display(variableCard(v, POPS, PL, {width: Math.min(width, 520)}));
 for (const v of c.post_level.categorical.filter((v) => v.scope === "titles")) display(categoricalCard(v, POPS, PL, {width: Math.min(width, 520)}));
-```
-
-## Paywall
-
-```js
-for (const v of c.post_level.categorical.filter((v) => v.scope === "all")) display(categoricalCard(v, POPS, PL, {width: Math.min(width, 520)}));
 ```
 
 ## Topic

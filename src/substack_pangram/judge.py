@@ -272,9 +272,9 @@ def judge(ctx: Ctx, limit: int | None = None, refresh: bool = False, judge_name:
     phash = prompt_hash()
     if extend:
         sql = """SELECT b.substack_post_id AS post_id, b.raw_ref, p.title FROM post_bodies b
-                 JOIN detections d ON d.substack_post_id=b.substack_post_id AND d.type='success'
+                 JOIN detections d ON d.substack_post_id=b.substack_post_id AND d.type IN ('success', 'disabled')
                  JOIN posts p ON p.substack_post_id=b.substack_post_id LEFT JOIN publications u ON u.substack_id=p.publication_id
-                 WHERE b.error IS NULL AND b.truncated=0 AND b.body_words >= ?
+                 WHERE b.error IS NULL AND b.truncated=0 AND b.body_words >= ? AND p.audience = 'everyone'
                    AND COALESCE(NULLIF(p.language, ''), NULLIF(u.language, ''), 'en') = 'en'"""
         params: tuple = (min_words,)
     else:

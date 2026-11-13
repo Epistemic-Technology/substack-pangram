@@ -31,11 +31,13 @@ display(html`<ul>${s.waves.map((w) => html`<li>Wave ${w.id} (${w.created_at.slic
 | Blocked (HTTP 451) | ${s.frame.blocked.toLocaleString()} |
 | Error | ${s.frame.error.toLocaleString()} |
 | Still pending | ${s.frame.pending.toLocaleString()} |
-| Published since the cutoff (the population) | ${s.population.toLocaleString()} |
+| Published since the cutoff | ${s.since_cutoff.toLocaleString()} |
+| Of which paywalled or subscriber-only (out of scope) | ${s.paywalled.toLocaleString()} |
+| Public and since the cutoff (the population) | ${s.population.toLocaleString()} |
 
 ## Outcomes
 
-For each post in the population the detection endpoint returns one of: a result with three fractions (AI, AI-assisted, human) and Substack's label; "AI detection unavailable" when the writer has disabled it for that post; "Subscription required" for paid, subscriber-only and founding posts, which only answer to subscribers; "not supported" for podcasts and videos; "Not enough text" for posts too short for Pangram to score. Bands on this site are Substack's labels, not thresholds chosen here. The reader-facing badge and the stored boolean on the post object fire only at a fraction of exactly 1.0.
+The population is public posts: Substack's `audience` field is `everyone`. Paid, subscriber-only and founding posts answer "Subscription required" to a non-subscriber, so they could only ever be a gap; they are recorded, counted above, and left out of every figure on this site (a change made on 2026-11-13; before that they were an outcome of their own, which changed no share among scanned posts). For each post in the population the detection endpoint returns one of: a result with three fractions (AI, AI-assisted, human) and Substack's label; "AI detection unavailable" when the writer has disabled it for that post; "not supported" for podcasts and videos; "Not enough text" for posts too short for Pangram to score. Bands on this site are Substack's labels, not thresholds chosen here. The reader-facing badge and the stored boolean on the post object fire only at a fraction of exactly 1.0.
 
 ## Politeness
 

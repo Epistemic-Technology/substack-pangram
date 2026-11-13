@@ -11,7 +11,7 @@ from __future__ import annotations
 import json
 import logging
 import math
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime, timedelta
 from typing import Any
 
@@ -25,7 +25,11 @@ from .scope import band
 log = logging.getLogger(__name__)
 
 POPS = ["human", "mixed", "ai"]
-POP_LABELS = {"human": "Fully human", "mixed": "Mixed", "ai": "Fully AI"}
+POP_LABELS = {"human": "Fully human", "mixed": "Mixed", "ai": "Fully AI", "disabled": "Detection off"}
+# Posts whose writer turned detection off: no label, so not a population, but carried alongside on every post-level
+# variable (summary, histogram, and uncorrected pairwise comparisons against the labelled groups) since 2026-11-13.
+EXTRA_GROUPS = ["disabled"]
+B_DELTA_CAT = 100         # bootstrap resamples for the per-category (faceted) pairwise deltas
 BUCKETS = ["never", "sometimes", "always"]
 BUCKET_LABELS = {"never": "Never flagged", "sometimes": "Sometimes flagged", "always": "Always flagged"}
 SCAN_BUCKETS = ["never_ai", "partial", "always_ai"]
@@ -77,7 +81,6 @@ POST_CATS: list[dict[str, Any]] = [
     {"key": "title_colon", "label": "Title contains a colon", "scope": "titles", "cats": ["no", "yes"]},
     {"key": "title_number", "label": "Title contains a number", "scope": "titles", "cats": ["no", "yes"]},
     {"key": "title_question", "label": "Title is a question", "scope": "titles", "cats": ["no", "yes"]},
-    {"key": "audience", "label": "Paywall", "scope": "all", "cats": ["everyone", "only_paid", "founding"]},
 ]
 PUB_VARS: list[dict[str, Any]] = [
     {"key": "rate_after", "label": "Posts per week after the cutoff", "log": True},
@@ -135,13 +138,13 @@ def cliffs_delta(a: np.ndarray, b: np.ndarray) -> float:
     return float(2 * u / (a.size * b.size) - 1)
 
 
-def _pairwise(a: np.ndarray, b: np.ndarray, rng: np.random.Generator) -> dict[str, Any]:
+def _pairwise(a: np.ndarray, b: np.ndarray, rng: np.random.Generator, b_delta: int = B_DELTA) -> dict[str, Any]:
     if a.size < 3 or b.size < 3:
         return {"n_a": int(a.size), "n_b": int(b.size)}
     res = stats.mannwhitneyu(a, b, alternative="two-sided")
     delta = float(2 * res.statistic / (a.size * b.size) - 1)
     ds = []
-    for _ in range(B_DELTA):
+    for _ in range(b_delta):
         ds.append(cliffs_delta(a[rng.integers(0, a.size, a.size)], b[rng.integers(0, b.size, b.size)]))
     ds = np.array(ds)
     return {"n_a": int(a.size), "n_b": int(b.size), "p": float(res.pvalue), "delta": delta,
@@ -182,12 +185,88 @@ def per_stratum(by_stratum: dict[str, tuple[np.ndarray, np.ndarray]], rng: np.ra
     return out
 
 
-def numeric_block(values: dict[str, list[float]], groups: list[str], rng: np.random.Generator, weights: dict[str, list[float]] | None = None) -> dict[str, Any]:
-    arrays = {g: _clean(values.get(g, [])) for g in groups}
-    warr = {g: _clean(weights.get(g, [])) for g in groups} if weights else {}
+HIST_BINS = 24
+
+
+def _histogram(arrays: dict[str, np.ndarray], log: bool, warr: dict[str, np.ndarray] | None = None, bins: int = HIST_BINS, clip_q: float = 0.99,
+               edges: list[float] | None = None, pool: list[str] | None = None) -> dict[str, Any] | None:
+    """Shared-bin histogram across groups. Values above the pooled 99th percentile are lumped into the last bin
+    (reported as ``overflow``) so a few extreme posts do not flatten the rest. For log variables the bins are
+    log-spaced over the positive values and zeros are counted separately, since they cannot sit on a log axis.
+    ``edges`` reuses bins from another histogram (a facet on the same axes as the whole); ``pool`` names the
+    groups whose values choose the bins (the labelled populations, not the extra groups)."""
+    pooled_groups = pool or list(arrays)
+    pooled = np.concatenate([arrays[g] for g in pooled_groups if arrays[g].size]) if any(arrays[g].size for g in pooled_groups) else np.array([])
+    if edges is not None:
+        edges = np.asarray(edges, dtype=float)
+        integer = bool(np.all(np.equal(np.mod(edges, 1), 0))) and bool(np.all(np.equal(np.mod(pooled, 1), 0))) if pooled.size else True
+        hi = float(edges[-1])
+        bins = len(edges) - 1
+        out: dict[str, Any] = {"edges": [float(e) for e in edges], "log": log, "integer": integer, "clip": hi, "counts": {}, "zeros": {}, "overflow": {}}
+        if warr:
+            out["weighted"] = {}
+        _hist_fill(out, arrays, edges, log, hi, bins, warr)
+        return out
+    if pooled.size < 10:
+        return None
+    hi = float(np.quantile(pooled, clip_q))
+    integer = bool(np.all(np.equal(np.mod(pooled, 1), 0)))
+    if log:
+        pos = pooled[pooled > 0]
+        if pos.size < 10:
+            return None
+        lo = float(pos.min())
+        hi = max(hi, lo * 10)
+        edges = np.geomspace(lo, hi, bins + 1)
+        if integer:
+            # Counts: no bin narrower than one unit, so small values are not spread over empty fractional bins.
+            edges = np.unique(np.ceil(edges))
+            hi = float(edges[-1])
+    else:
+        lo = float(pooled.min())
+        if hi <= lo:
+            return None
+        edges = np.linspace(lo, hi, bins + 1)
+    bins = len(edges) - 1
+    out = {"edges": [float(e) for e in edges], "log": log, "integer": integer, "clip": hi, "counts": {}, "zeros": {}, "overflow": {}}
+    if warr:
+        out["weighted"] = {}
+    _hist_fill(out, arrays, edges, log, hi, bins, warr)
+    return out
+
+
+def _hist_fill(out: dict[str, Any], arrays: dict[str, np.ndarray], edges: np.ndarray, log: bool, hi: float, bins: int, warr: dict[str, np.ndarray] | None) -> None:
+    for g, a in arrays.items():
+        if not a.size:
+            out["counts"][g] = [0] * bins
+            out["zeros"][g] = 0
+            out["overflow"][g] = 0
+            continue
+        body = a[a > 0] if log else a
+        out["zeros"][g] = int((a <= 0).sum()) if log else 0
+        out["overflow"][g] = int((body > hi).sum())
+        clipped = np.minimum(body, hi)
+        out["counts"][g] = [int(c) for c in np.histogram(clipped, bins=edges)[0]]
+        if warr and warr.get(g) is not None and warr[g].size == a.size:
+            w = warr[g][a > 0] if log else warr[g]
+            wc = np.histogram(clipped, bins=edges, weights=w)[0]
+            tot = float(warr[g].sum()) or 1.0
+            out["weighted"][g] = {"shares": [float(c) / tot for c in wc], "zeros": float(warr[g][a <= 0].sum()) / tot if log else 0.0}
+
+
+def numeric_block(values: dict[str, list[float]], groups: list[str], rng: np.random.Generator, weights: dict[str, list[float]] | None = None, log: bool = False,
+                  extra_groups: list[str] | None = None, edges: list[float] | None = None, b_delta: int = B_DELTA, exploratory: bool = False) -> dict[str, Any]:
+    """Summaries and tests for one variable. ``groups`` are compared pairwise (and gated by Kruskal-Wallis);
+    ``extra_groups`` get a summary, a histogram row and uncorrected comparisons against each group, but no place
+    in the test family. ``exploratory`` marks every pairwise result as such (facets, out-of-family repeats)."""
+    extra_groups = extra_groups or []
+    all_groups = groups + extra_groups
+    arrays = {g: _clean(values.get(g, [])) for g in all_groups}
+    warr = {g: _clean(weights.get(g, [])) for g in all_groups} if weights else {}
     out: dict[str, Any] = {
-        "summary": {g: _median_ci(arrays[g], rng, warr.get(g) if weights else None) for g in groups},
-        "quantiles": {g: _quantiles(arrays[g]) for g in groups},
+        "summary": {g: _median_ci(arrays[g], rng, warr.get(g) if weights else None) for g in all_groups},
+        "quantiles": {g: _quantiles(arrays[g]) for g in all_groups},
+        "histogram": _histogram(arrays, log, warr or None, edges=edges, pool=groups),
     }
     present = [g for g in groups if arrays[g].size >= 3]
     if len(present) >= 3:
@@ -197,10 +276,20 @@ def numeric_block(values: dict[str, list[float]], groups: list[str], rng: np.ran
     pairs = []
     for i, g1 in enumerate(groups):
         for g2 in groups[i + 1:]:
-            pw = _pairwise(arrays[g1], arrays[g2], rng)
+            pw = _pairwise(arrays[g1], arrays[g2], rng, b_delta)
             pw.update({"a": g1, "b": g2})
+            if exploratory:
+                pw["status"] = "exploratory" if "p" in pw else "untested"
             pairs.append(pw)
     out["pairwise"] = pairs
+    extra = []
+    for e in extra_groups:
+        for g in groups:
+            pw = _pairwise(arrays[e], arrays[g], rng, b_delta)
+            pw.update({"a": e, "b": g, "status": "exploratory" if "p" in pw else "untested"})
+            extra.append(pw)
+    if extra_groups:
+        out["extra_pairwise"] = extra
     return out
 
 
@@ -261,16 +350,19 @@ def _post_rows(ctx: Ctx, version: str) -> list[dict[str, Any]]:
                k.category_name AS category, k.confidence AS category_confidence,
                f.*
         FROM posts p JOIN frame fr ON fr.post_id=p.substack_post_id
-        JOIN detections d ON d.substack_post_id=p.substack_post_id AND d.type='success'
+        JOIN detections d ON d.substack_post_id=p.substack_post_id AND d.type IN ('success', 'disabled')
         LEFT JOIN publications u ON u.substack_id=p.publication_id
         LEFT JOIN classifications k ON k.publication_id=p.publication_id AND k.kind='sample' AND k.error IS NULL
         LEFT JOIN post_bodies b ON b.substack_post_id=p.substack_post_id AND b.error IS NULL
         LEFT JOIN post_features f ON f.substack_post_id=p.substack_post_id AND f.version=?
-        WHERE p.post_date >= ?""", (version, ctx.cutoff)).fetchall()
+        WHERE p.post_date >= ? AND p.audience = 'everyone'""", (version, ctx.cutoff)).fetchall()
     out = []
     for r in rows:
         d = dict(r)
-        d["population"] = population_of({"type": d["d_type"], "header": d["header"], "fraction_ai": d["fraction_ai"], "fraction_ai_assisted": d["fraction_ai_assisted"], "fraction_human": d["fraction_human"]})
+        if d["d_type"] == "disabled":
+            d["population"] = "disabled"
+        else:
+            d["population"] = population_of({"type": d["d_type"], "header": d["header"], "fraction_ai": d["fraction_ai"], "fraction_ai_assisted": d["fraction_ai_assisted"], "fraction_human": d["fraction_human"]})
         if d["population"] is None:
             continue
         d["english"] = d["language"] == "en"
@@ -355,6 +447,88 @@ def _pub_rows(ctx: Ctx) -> list[dict[str, Any]]:
 
 # ----------------------------------------------------------------------------------------------- build
 
+def _logistic_fit(X: np.ndarray, y: np.ndarray, l2: float = 1.0, iters: int = 50) -> np.ndarray:
+    """L2-regularised logistic regression by Newton's method; X already standardised, intercept added here."""
+    Xb = np.hstack([np.ones((X.shape[0], 1)), X])
+    w = np.zeros(Xb.shape[1])
+    reg = np.full(Xb.shape[1], l2)
+    reg[0] = 0.0
+    for _ in range(iters):
+        p = 1 / (1 + np.exp(-Xb @ w))
+        g = Xb.T @ (p - y) + reg * w
+        h = (Xb * (p * (1 - p))[:, None]).T @ Xb + np.diag(reg)
+        step = np.linalg.solve(h, g)
+        w -= step
+        if np.abs(step).max() < 1e-8:
+            break
+    return w
+
+
+def _auc(scores: np.ndarray, y: np.ndarray) -> float | None:
+    pos, neg = scores[y == 1], scores[y == 0]
+    if not pos.size or not neg.size:
+        return None
+    return float(stats.mannwhitneyu(pos, neg, alternative="two-sided").statistic / (pos.size * neg.size))
+
+
+def looks_like(posts: list[dict[str, Any]], rng: np.random.Generator, folds: int = 5) -> dict[str, Any]:
+    """Does a post's surface look more like the fully human or the fully AI posts? A logistic model on the text
+    features, trained on those two labelled groups, scored out-of-fold for them and by the full model for every
+    other group (mixed, detection off). Exploratory: a resemblance score, not a detector, and circular in the same
+    way as the feature comparisons (Pangram may react to these very features)."""
+    keys = [v["key"] for v in POST_VARS if v["scope"] == "text"]
+    raw_keys = {"mattr", "cv_sentence_words", "share_one_sentence_paragraphs"}
+    rows = [d for d in posts if d["has_text"] and all(d.get(k) is not None for k in keys)]
+    groups = POPS + EXTRA_GROUPS
+    counts = {g: sum(1 for d in rows if d["population"] == g) for g in groups}
+    if counts["human"] < 50 or counts["ai"] < 50:
+        return {"features": keys, "counts": counts}
+    X = np.array([[d[k] if k in raw_keys else math.log1p(max(d[k], 0)) for k in keys] for d in rows], dtype=float)
+    pop = np.array([d["population"] for d in rows])
+    train = np.isin(pop, ["human", "ai"])
+    mu, sd = X[train].mean(axis=0), X[train].std(axis=0)
+    sd[sd == 0] = 1.0
+    Z = (X - mu) / sd
+    y = (pop == "ai").astype(float)
+    score = np.full(len(rows), np.nan)
+    # Out-of-fold scores for the training groups.
+    idx = np.flatnonzero(train)
+    perm = rng.permutation(idx)
+    for f in range(folds):
+        test = perm[f::folds]
+        fit = np.setdiff1d(idx, test)
+        w = _logistic_fit(Z[fit], y[fit])
+        score[test] = 1 / (1 + np.exp(-(np.hstack([np.ones((test.size, 1)), Z[test]]) @ w)))
+    w = _logistic_fit(Z[train], y[train])
+    rest = np.flatnonzero(~train)
+    if rest.size:
+        score[rest] = 1 / (1 + np.exp(-(np.hstack([np.ones((rest.size, 1)), Z[rest]]) @ w)))
+    by = {g: score[pop == g] for g in groups}
+    edges = np.linspace(0, 1, 21)
+    hist = {"edges": [float(e) for e in edges], "log": False, "integer": False, "clip": 1.0,
+            "counts": {g: [int(c) for c in np.histogram(by[g], bins=edges)[0]] for g in groups}, "zeros": {g: 0 for g in groups}, "overflow": {g: 0 for g in groups}}
+    summary = {}
+    for g in groups:
+        a = by[g]
+        if not a.size:
+            summary[g] = {"n": 0}
+            continue
+        s = _median_ci(a, rng)
+        s["share_ai_side"] = float((a > 0.5).mean())
+        summary[g] = s
+    pairs = []
+    for g1, g2 in (("human", "ai"), ("disabled", "human"), ("disabled", "ai"), ("disabled", "mixed"), ("mixed", "human"), ("mixed", "ai")):
+        if by[g1].size >= 3 and by[g2].size >= 3:
+            pw = _pairwise(by[g1], by[g2], rng)
+            pw.update({"a": g1, "b": g2, "status": "exploratory"})
+            pairs.append(pw)
+    coefs = sorted(({"key": k, "coef": float(c)} for k, c in zip(keys, w[1:])), key=lambda d: -abs(d["coef"]))
+    return {"features": keys, "counts": counts, "auc": _auc(score[train], y[train]),
+            "accuracy": float(((score[train] > 0.5) == (y[train] == 1)).mean()), "folds": folds, "l2": 1.0,
+            "histogram": hist, "summary": summary, "pairwise": pairs, "coefficients": coefs, "label": "Resemblance to fully-AI posts (model score)",
+            "key": "looks_like", "scope": "text", "primary": False}
+
+
 def _no_nan(obj: Any) -> Any:
     """NaN (from a test on constant data) is not JSON; it becomes null."""
     if isinstance(obj, float):
@@ -378,16 +552,27 @@ def _build(ctx: Ctx) -> dict[str, Any]:
     family: list[tuple[dict[str, Any], str]] = []   # (pairwise/categorical dict, key) for BH
 
     # --- post level
+    labelled = [d for d in posts if d["population"] in POPS]
+    cat_counts = Counter(d["category"] for d in labelled if d["category"])
+    big_cats = sorted(c for c, n in cat_counts.items() if n >= CATEGORY_MIN_POSTS)
     post_vars = []
     for v in POST_VARS:
         rows = [d for d in posts if _in_scope(d, v["scope"]) and d.get(v["key"]) is not None]
-        values = {g: [d[v["key"]] for d in rows if d["population"] == g] for g in POPS}
-        blk = numeric_block(values, POPS, rng)
+        values = {g: [d[v["key"]] for d in rows if d["population"] == g] for g in POPS + EXTRA_GROUPS}
+        blk = numeric_block(values, POPS, rng, log=bool(v.get("log")), extra_groups=EXTRA_GROUPS)
         blk.update({k: v[k] for k in v})
         blk["primary"] = (v["key"], "post") in PRIMARY
         for pw in blk["pairwise"]:
             if "p" in pw and not blk["primary"]:
                 family.append((pw, v["key"]))
+        # Facets: the same variable within each large publication category, on the same bins (exploratory).
+        edges = blk["histogram"]["edges"] if blk.get("histogram") else None
+        blk["by_category"] = {}
+        for cat in big_cats:
+            cv = {g: [d[v["key"]] for d in rows if d["category"] == cat and d["population"] == g] for g in POPS + EXTRA_GROUPS}
+            cb = numeric_block(cv, POPS, rng, log=bool(v.get("log")), extra_groups=EXTRA_GROUPS, edges=edges, b_delta=B_DELTA_CAT, exploratory=True)
+            cb.pop("quantiles", None)
+            blk["by_category"][cat] = cb
         # Holding topic fixed: human vs AI within each publication category (exploratory, outside the family).
         by_cat: dict[str, tuple[np.ndarray, np.ndarray]] = {}
         for cat in sorted({d["category"] for d in rows if d["category"]}):
@@ -431,7 +616,7 @@ def _build(ctx: Ctx) -> dict[str, Any]:
     jev_cfg = (ctx.settings.get("judge", "jev", default={}) or {})
     min_agree = float(jev_cfg.get("min_agreement", 0.85))
     agree = judge_agreement(ctx.conn, "claude", "jev")
-    pop_of = {d["substack_post_id"]: d["population"] for d in posts}
+    pop_of = {d["substack_post_id"]: d["population"] for d in posts}   # labelled groups and the detection-off group
     erows = ctx.conn.execute("SELECT * FROM judgements WHERE judge='jev' AND error IS NULL").fetchall()
     extended = []
     for q, opts in QUESTIONS.items():
@@ -444,14 +629,18 @@ def _build(ctx: Ctx) -> dict[str, Any]:
             if pop:
                 table[pop][r[q]] += 1
         blk = categorical_block(table, POPS, opts)
+        for e in EXTRA_GROUPS:   # shown beside the labelled groups; the test above is over the labelled groups only
+            tot = max(sum(table[e].values()), 1)
+            blk["table"][e] = {c: int(table[e].get(c, 0)) for c in opts}
+            blk["shares"][e] = {c: table[e].get(c, 0) / tot for c in opts}
         blk.update({"key": q, "label": q.replace("_", " ").capitalize(), "cats": opts, "scope": "judged_extended", "primary": False,
                     "agreement": a["agreement"], "kappa": a["kappa"], "status": "exploratory" if "p" in blk else "untested"})
         extended.append(blk)
-    extended_n = {g: sum(1 for r in erows if pop_of.get(r["post_id"]) == g) for g in POPS}
+    extended_n = {g: sum(1 for r in erows if pop_of.get(r["post_id"]) == g) for g in POPS + EXTRA_GROUPS}
 
     # --- topic: AI share by publication category (post level, uniform sampling so shares need no weights)
     from .scope import wilson
-    cat_rows = [d for d in posts if d["category"]]
+    cat_rows = [d for d in labelled if d["category"]]
     cats_all = sorted({d["category"] for d in cat_rows})
     topic_cats = []
     for cat in cats_all:
@@ -483,7 +672,7 @@ def _build(ctx: Ctx) -> dict[str, Any]:
             rows = [d for d in rows_all if d.get(v["key"]) is not None and (scope != "existing" or d["before"] > 0) and (scope != "subs" or d["subscribers"])]
             values = {g: [d[v["key"]] for d in rows if d[bucket_key] == g] for g in groups}
             weights = {g: [d["weight"] for d in rows if d[bucket_key] == g] for g in groups}
-            blk = numeric_block(values, groups, rng, weights)
+            blk = numeric_block(values, groups, rng, weights, log=bool(v.get("log")))
             blk.update({k: v[k] for k in v})
             blk["primary"] = (v["key"], "publication") in PRIMARY and bucket_key == "bucket_flag"
             for pw in blk["pairwise"]:
@@ -525,10 +714,12 @@ def _build(ctx: Ctx) -> dict[str, Any]:
             "engagement_scope": f"Posts at least {ENGAGEMENT_MIN_AGE_DAYS} days old when their counts were refreshed.",
             "alpha": ALPHA, "bootstrap_median": B_MEDIAN, "bootstrap_delta": B_DELTA,
         },
-        "post_level": {"counts": {g: sum(1 for d in posts if d["population"] == g) for g in POPS},
-                       "text_counts": {g: sum(1 for d in posts if d["population"] == g and d["has_text"]) for g in POPS},
-                       "engagement_counts": {g: sum(1 for d in posts if d["population"] == g and d["engagement_ok"]) for g in POPS},
+        "post_level": {"counts": {g: sum(1 for d in posts if d["population"] == g) for g in POPS + EXTRA_GROUPS},
+                       "text_counts": {g: sum(1 for d in posts if d["population"] == g and d["has_text"]) for g in POPS + EXTRA_GROUPS},
+                       "engagement_counts": {g: sum(1 for d in posts if d["population"] == g and d["engagement_ok"]) for g in POPS + EXTRA_GROUPS},
+                       "extra_groups": EXTRA_GROUPS, "categories": big_cats, "category_min_posts": CATEGORY_MIN_POSTS,
                        "variables": post_vars, "categorical": post_cats},
+        "looks_like": looks_like(posts, rng),
         "topic": topic,
         "judged": {"counts": judge_n, "variables": judged,
                    "agreement": {q: {k: v for k, v in a.items() if k != "confusion"} for q, a in agree.items()},

@@ -1147,19 +1147,94 @@
 "id": 100,
 "stage": "export",
 "started_at": "2026-11-13T06:21:32+00:00",
+"finished_at": "2026-11-13T06:24:37+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 101,
+"stage": "export",
+"started_at": "2026-11-13T13:20:01+00:00",
+"finished_at": "2026-11-13T13:23:10+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 102,
+"stage": "export",
+"started_at": "2026-11-13T14:14:55+00:00",
+"finished_at": "2026-11-13T14:18:05+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 103,
+"stage": "export",
+"started_at": "2026-11-13T14:20:56+00:00",
+"finished_at": "2026-11-13T14:24:04+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 104,
+"stage": "bodies",
+"started_at": "2026-11-13T15:06:27+00:00",
+"finished_at": "2026-11-13T15:23:48+00:00",
+"status": "ok",
+"counts": {
+"body_requests": 702,
+"body_ok": 663,
+"body_error": 32,
+"body_truncated": 7
+}
+},
+{
+"id": 105,
+"stage": "export",
+"started_at": "2026-11-13T15:06:27+00:00",
+"finished_at": "2026-11-13T15:09:40+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 106,
+"stage": "features",
+"started_at": "2026-11-13T15:23:48+00:00",
+"finished_at": "2026-11-13T15:23:59+00:00",
+"status": "ok",
+"counts": {
+"features_computed": 663
+}
+},
+{
+"id": 107,
+"stage": "judge",
+"started_at": "2026-11-13T15:24:19+00:00",
+"finished_at": "2026-11-13T15:25:01+00:00",
+"status": "ok",
+"counts": {
+"judged": 506,
+"judge_input_tokens": 1720638,
+"judge_output_tokens": 175951
+}
+},
+{
+"id": 108,
+"stage": "export",
+"started_at": "2026-11-13T15:25:01+00:00",
 "finished_at": null,
 "status": "running",
 "counts": {}
 }
 ],
 "requests": {
-"200": 98555,
-"404": 19475,
+"200": 104466,
+"404": 19520,
 "451": 1361,
 "0": 15,
 "400": 4095,
-"403": 10,
+"403": 12,
 "429": 1
 },
-"request_total": 123512
+"request_total": 129470
 }

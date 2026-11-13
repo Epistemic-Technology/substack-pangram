@@ -15,7 +15,7 @@ const s = await FileAttachment("./data/summary.json").json();
 
 ```js
 display(statRow([
-  ["Posts in the sample", s.population.toLocaleString(), `published since ${s.cutoff.slice(0, 10)}; ${s.frame.drawn.toLocaleString()} ids drawn`],
+  ["Posts in the sample", s.population.toLocaleString(), `public posts since ${s.cutoff.slice(0, 10)}; ${s.frame.drawn.toLocaleString()} ids drawn`],
   ["Scanned", s.scanned.toLocaleString(), `${pct(s.outcome_shares.scanned.p)} of the sample has a result`],
   ["Fully AI", pct(s.fully_ai.p, 1), "of scanned posts, Substack's own label"],
   ["Any AI", pct(s.any_ai.p, 1), "fully, AI-assisted or partially AI-assisted"]
@@ -28,7 +28,7 @@ display(statRow([
 display(outcomeBars(s, {width: Math.min(width, 720)}));
 ```
 
-<div class="caption">Every post in the sample falls into one outcome. Writers can turn detection off per post; paid posts only return a result to paying subscribers; podcasts and videos are not scanned. The sampling design and the exact endpoint behaviour are on the <a href="./methods">Methods</a> page.</div>
+<div class="caption">Every post in the sample falls into one outcome. Writers can turn detection off per post; podcasts and videos are not scanned. Paywalled and subscriber-only posts (${s.paywalled.toLocaleString()} of the ${s.since_cutoff.toLocaleString()} posts dated since the cutoff, ${pct(s.paywalled / s.since_cutoff, 1)}) return no result to a non-subscriber and are outside the sample. The sampling design and the exact endpoint behaviour are on the <a href="./methods">Methods</a> page.</div>
 
 ## What the scanned posts look like
 

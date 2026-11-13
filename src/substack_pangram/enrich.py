@@ -104,13 +104,15 @@ def categories(ctx: Ctx, max_pages: int | None = None) -> None:
 
 
 def bodies(ctx: Ctx, limit: int | None = None, refresh: bool = False) -> None:
-    """Stage 5: the full record of every scanned post (detections.type = 'success'), body_html included, with
-    fresh engagement counts. One request per post on the publication's own host, with the cookie."""
+    """Stage 5: the full record of every public post that was scanned (detections.type = 'success') or whose
+    writer disabled detection ('disabled', added 2026-11-13 so that group can be compared on the same features),
+    body_html included, with fresh engagement counts. One request per post on the publication's own host, with
+    the cookie."""
     sql = """SELECT p.substack_post_id, u.host, p.slug FROM posts p JOIN publications u ON u.substack_id=p.publication_id
-             JOIN detections d ON d.substack_post_id=p.substack_post_id AND d.type='success'
-             WHERE u.host IS NOT NULL AND p.slug IS NOT NULL""" + ("" if refresh else " AND p.substack_post_id NOT IN (SELECT substack_post_id FROM post_bodies WHERE error IS NULL)") + " ORDER BY p.substack_post_id"
+             JOIN detections d ON d.substack_post_id=p.substack_post_id AND d.type IN ('success', 'disabled')
+             WHERE u.host IS NOT NULL AND p.slug IS NOT NULL AND p.audience = 'everyone'""" + ("" if refresh else " AND p.substack_post_id NOT IN (SELECT substack_post_id FROM post_bodies WHERE error IS NULL)") + " ORDER BY p.substack_post_id"
     rows = ctx.conn.execute(sql + (f" LIMIT {int(limit)}" if limit else "")).fetchall()
-    log.info("bodies for %d scanned posts", len(rows))
+    log.info("bodies for %d scanned or detection-disabled posts", len(rows))
     for row in rows:
         pid, host, slug = int(row[0]), row[1], row[2]
         r = substack.post_by_slug(ctx.client, host, slug, ctx.cookie)
