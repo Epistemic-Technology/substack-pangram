@@ -98,11 +98,11 @@ def body_fields(pid: int, status: int, d: dict[str, Any] | None, run_id: int, ra
     }
 
 
-def archive_page(client: Client, host: str, cursor: str | None = None, limit: int = 50, cookie: str | None = None) -> Response:
+def archive_page(client: Client, host: str, cursor: str | None = None, limit: int = 25, cookie: str | None = None) -> Response:
     """A publication's archive, newest first, paged by cursor. Substack dropped offset paging on 2026-11-05
     (any offset above 0 returns [] while offset=0 still answers, so a crawl silently stops after one page);
     its own archive page now sends `paging=cursor&cursor=<base64 {"post_date": ...}>` and gets back
-    {"posts": [...], "nextCursor": str | None}. limit is capped at 50 (400 above). With a cookie each post
+    {"posts": [...], "nextCursor": str | None}. limit is capped at 25 since 2026-11-12 (50 before; 400 "Invalid value" above the cap). With a cookie each post
     carries the stored AI flags."""
     url = f"https://{host}/api/v1/archive?sort=new&search=&limit={limit}&paging=cursor" + (f"&cursor={cursor}" if cursor else "")
     return client.get(url, headers={"Cookie": cookie} if cookie else None)

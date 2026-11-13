@@ -14,7 +14,7 @@ def test_archive_page_uses_cursor_paging():
     c = FakeClient()
     substack.archive_page(c, "x.substack.com", None, 50, None)
     substack.archive_page(c, "x.substack.com", "abc=", 50, "sid=1")
-    assert c.calls[0][0] == "https://x.substack.com/api/v1/archive?sort=new&search=&limit=50&paging=cursor"
+    assert c.calls[0][0] == "https://x.substack.com/api/v1/archive?sort=new&search=&limit=25&paging=cursor"
     assert c.calls[0][1] is None
     assert c.calls[1][0].endswith("&paging=cursor&cursor=abc=")
     assert c.calls[1][1] == {"Cookie": "sid=1"}

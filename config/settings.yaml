@@ -113,6 +113,6 @@ archive:
   # shorter), so rates are comparable. With the cookie, every archived post carries the stored flags.
   enabled: true
   window_days: 105
-  page_size: 50                  # the endpoint's maximum; cursor paging since 2026-11-05 (offsets return [] now)
+  page_size: 25                  # the endpoint's maximum since 2026-11-12 (50 until then; 400 "Invalid value" above); cursor paging since 2026-11-05
   max_pages: 200                 # a publication posting 95 times a day would exceed this; recorded as incomplete
   use_cookie: true
