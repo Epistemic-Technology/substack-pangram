@@ -29,8 +29,7 @@ display(statRow([
   ["Fully human posts", c.post_level.counts.human.toLocaleString(), `${c.post_level.text_counts.human.toLocaleString()} with full English text`],
   ["Mixed posts", c.post_level.counts.mixed.toLocaleString(), `${c.post_level.text_counts.mixed.toLocaleString()} with full English text`],
   ["Fully AI posts", c.post_level.counts.ai.toLocaleString(), `${c.post_level.text_counts.ai.toLocaleString()} with full English text`],
-  ["Detection off", c.post_level.counts.disabled.toLocaleString(), `${c.post_level.text_counts.disabled.toLocaleString()} with full English text`],
-  ["Secondary tests", c.family.tests.toLocaleString(), `${c.family.discoveries} discoveries, ${c.family.borderline} borderline`]
+  ["Detection off", c.post_level.counts.disabled.toLocaleString(), `${c.post_level.text_counts.disabled.toLocaleString()} with full English text`]
 ]));
 ```
 
