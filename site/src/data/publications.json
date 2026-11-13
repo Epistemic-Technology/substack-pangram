@@ -576,7 +576,7 @@
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
-"flagged_after": 174
+"flagged_after": 179
 }
 },
 {
@@ -2185,7 +2185,7 @@
 "median_comments_before": 1,
 "median_comments_after": 1,
 "complete": true,
-"flagged_after": 63
+"flagged_after": 65
 }
 },
 {
@@ -2222,7 +2222,7 @@
 "median_comments_before": 1,
 "median_comments_after": 1,
 "complete": true,
-"flagged_after": 35
+"flagged_after": 37
 }
 },
 {
@@ -10729,7 +10729,7 @@
 "median_reactions_before": 14,
 "median_reactions_after": 12,
 "median_comments_before": 26,
-"median_comments_after": 19,
+"median_comments_after": 20,
 "complete": true,
 "flagged_after": 0
 }
@@ -11874,7 +11874,7 @@
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
-"flagged_after": 42
+"flagged_after": 46
 }
 },
 {
@@ -14759,7 +14759,7 @@
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
-"flagged_after": 35
+"flagged_after": 48
 }
 },
 {
@@ -16586,7 +16586,7 @@
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
-"flagged_after": 18
+"flagged_after": 19
 }
 },
 {
@@ -17241,7 +17241,7 @@
 "median_wordcount_before": 1605,
 "median_wordcount_after": 1869,
 "median_reactions_before": 36,
-"median_reactions_after": 32,
+"median_reactions_after": 33,
 "median_comments_before": 14,
 "median_comments_after": 15,
 "complete": true,
@@ -20492,7 +20492,7 @@
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
-"flagged_after": 22
+"flagged_after": 24
 }
 },
 {
@@ -23822,7 +23822,7 @@
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
-"flagged_after": 4
+"flagged_after": 6
 }
 },
 {
@@ -23934,9 +23934,9 @@
 "median_wordcount_before": 2462,
 "median_wordcount_after": 2562,
 "median_reactions_before": 29,
-"median_reactions_after": 31,
+"median_reactions_after": 33,
 "median_comments_before": 18,
-"median_comments_after": 21,
+"median_comments_after": 22,
 "complete": true,
 "flagged_after": 0
 }
@@ -27654,7 +27654,7 @@
 "median_reactions_before": 42,
 "median_reactions_after": 51,
 "median_comments_before": 48,
-"median_comments_after": 53,
+"median_comments_after": 54,
 "complete": true,
 "flagged_after": 0
 }
@@ -121744,7 +121744,7 @@
 "rate_after": 0.06666666666666667,
 "log_ratio": 0.0,
 "median_wordcount_before": 1950,
-"median_wordcount_after": 1577,
+"median_wordcount_after": 1619,
 "median_reactions_before": 30,
 "median_reactions_after": 13,
 "median_comments_before": 3,
@@ -211105,7 +211105,7 @@
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
-"flagged_after": 5
+"flagged_after": 6
 }
 },
 {
@@ -239716,9 +239716,9 @@
 "median_wordcount_before": 204,
 "median_wordcount_after": 1170,
 "median_reactions_before": 3,
-"median_reactions_after": 5,
+"median_reactions_after": 6,
 "median_comments_before": 0,
-"median_comments_after": 1,
+"median_comments_after": 2,
 "complete": true,
 "flagged_after": 0
 }
@@ -246962,7 +246962,7 @@
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
-"flagged_after": 58
+"flagged_after": 63
 }
 },
 {
@@ -250498,7 +250498,7 @@
 "median_wordcount_before": 2532,
 "median_wordcount_after": 1542,
 "median_reactions_before": 4,
-"median_reactions_after": 13,
+"median_reactions_after": 14,
 "median_comments_before": 0,
 "median_comments_after": 5,
 "complete": true,
@@ -256549,7 +256549,7 @@
 "median_wordcount_before": 797,
 "median_wordcount_after": 722,
 "median_reactions_before": 37,
-"median_reactions_after": 33,
+"median_reactions_after": 34,
 "median_comments_before": 10,
 "median_comments_after": 9,
 "complete": true,
@@ -257174,12 +257174,12 @@
 "any_ai": 0,
 "freq": {
 "before": 39,
-"after": 36,
+"after": 35,
 "weeks_before": 15.0,
 "weeks_after": 15.0,
 "rate_before": 2.6,
-"rate_after": 2.4,
-"log_ratio": -0.07847161544149532,
+"rate_after": 2.3333333333333335,
+"log_ratio": -0.10605957196032421,
 "median_wordcount_before": 1282,
 "median_wordcount_after": 1200,
 "median_reactions_before": 2,
@@ -257331,7 +257331,7 @@
 "median_wordcount_before": 1249,
 "median_wordcount_after": 1269,
 "median_reactions_before": 52,
-"median_reactions_after": 41,
+"median_reactions_after": 42,
 "median_comments_before": 4,
 "median_comments_after": 3,
 "complete": true,
@@ -257368,7 +257368,7 @@
 "median_wordcount_before": 1019,
 "median_wordcount_after": 1704,
 "median_reactions_before": 6,
-"median_reactions_after": 10,
+"median_reactions_after": 13,
 "median_comments_before": 4,
 "median_comments_after": 2,
 "complete": true,
@@ -257594,7 +257594,7 @@
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
-"flagged_after": 2
+"flagged_after": 6
 }
 },
 {
@@ -258356,7 +258356,7 @@
 "median_wordcount_before": 1723,
 "median_wordcount_after": 1271,
 "median_reactions_before": 3,
-"median_reactions_after": 2,
+"median_reactions_after": 3,
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
@@ -259935,7 +259935,7 @@
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
-"flagged_after": 17
+"flagged_after": 19
 }
 },
 {
@@ -261864,7 +261864,7 @@
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
-"flagged_after": 4
+"flagged_after": 5
 }
 },
 {
@@ -263736,7 +263736,7 @@
 "median_wordcount_before": null,
 "median_wordcount_after": 2853,
 "median_reactions_before": null,
-"median_reactions_after": 20,
+"median_reactions_after": 21,
 "median_comments_before": null,
 "median_comments_after": 8,
 "complete": true,
@@ -266942,7 +266942,7 @@
 "median_comments_before": 3,
 "median_comments_after": 2,
 "complete": true,
-"flagged_after": 2
+"flagged_after": 3
 }
 },
 {
@@ -269078,7 +269078,7 @@
 "median_wordcount_before": 2592,
 "median_wordcount_after": 2925,
 "median_reactions_before": 15,
-"median_reactions_after": 12,
+"median_reactions_after": 13,
 "median_comments_before": 4,
 "median_comments_after": 4,
 "complete": true,
@@ -277156,7 +277156,7 @@
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
-"flagged_after": 14
+"flagged_after": 16
 }
 },
 {
@@ -278943,7 +278943,7 @@
 "median_wordcount_before": 950,
 "median_wordcount_after": 880,
 "median_reactions_before": 66,
-"median_reactions_after": 59,
+"median_reactions_after": 60,
 "median_comments_before": 5,
 "median_comments_after": 5,
 "complete": true,
@@ -280930,7 +280930,7 @@
 "median_wordcount_before": 1069,
 "median_wordcount_after": 1379,
 "median_reactions_before": 2,
-"median_reactions_after": 3,
+"median_reactions_after": 4,
 "median_comments_before": 0,
 "median_comments_after": 2,
 "complete": true,
@@ -281357,7 +281357,7 @@
 "log_ratio": 0.5877866649021191,
 "median_wordcount_before": 1536,
 "median_wordcount_after": 1558,
-"median_reactions_before": 18,
+"median_reactions_before": 21,
 "median_reactions_after": 10,
 "median_comments_before": 5,
 "median_comments_after": 2,
@@ -285987,7 +285987,7 @@
 "median_wordcount_before": 671,
 "median_wordcount_after": 628,
 "median_reactions_before": 26,
-"median_reactions_after": 36,
+"median_reactions_after": 37,
 "median_comments_before": 1,
 "median_comments_after": 4,
 "complete": true,
@@ -295688,7 +295688,7 @@
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
-"flagged_after": 1
+"flagged_after": 2
 }
 },
 {
@@ -296592,8 +296592,8 @@
 "log_ratio": 0.19105523676270922,
 "median_wordcount_before": 2290,
 "median_wordcount_after": 2370,
-"median_reactions_before": 46,
-"median_reactions_after": 52,
+"median_reactions_before": 47,
+"median_reactions_after": 53,
 "median_comments_before": 10,
 "median_comments_after": 9,
 "complete": true,
@@ -299959,7 +299959,7 @@
 "median_wordcount_before": 767,
 "median_wordcount_after": 703,
 "median_reactions_before": 15,
-"median_reactions_after": 12,
+"median_reactions_after": 13,
 "median_comments_before": 1,
 "median_comments_after": 1,
 "complete": true,
@@ -301867,7 +301867,7 @@
 "median_wordcount_before": 2165,
 "median_wordcount_after": 3750,
 "median_reactions_before": 139,
-"median_reactions_after": 80,
+"median_reactions_after": 81,
 "median_comments_before": 40,
 "median_comments_after": 31,
 "complete": true,
@@ -302371,7 +302371,7 @@
 "median_reactions_before": 19,
 "median_reactions_after": 23,
 "median_comments_before": 0,
-"median_comments_after": 0,
+"median_comments_after": 1,
 "complete": true,
 "flagged_after": 0
 }
@@ -305121,7 +305121,7 @@
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
-"flagged_after": 176
+"flagged_after": 185
 }
 },
 {
@@ -308156,7 +308156,7 @@
 "median_wordcount_before": 4025,
 "median_wordcount_after": 3605,
 "median_reactions_before": 53,
-"median_reactions_after": 29,
+"median_reactions_after": 30,
 "median_comments_before": 10,
 "median_comments_after": 5,
 "complete": true,
@@ -311474,7 +311474,7 @@
 "median_wordcount_before": 846,
 "median_wordcount_after": 616,
 "median_reactions_before": 13,
-"median_reactions_after": 13,
+"median_reactions_after": 14,
 "median_comments_before": 0,
 "median_comments_after": 1,
 "complete": true,
@@ -314108,7 +314108,7 @@
 "rate_before": 1.4,
 "rate_after": 0.6,
 "log_ratio": -0.8023464725249373,
-"median_wordcount_before": 721,
+"median_wordcount_before": 748,
 "median_wordcount_after": 567,
 "median_reactions_before": 0,
 "median_reactions_after": 0,
@@ -318216,7 +318216,7 @@
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
-"flagged_after": 12
+"flagged_after": 13
 }
 },
 {
@@ -320458,7 +320458,7 @@
 "median_wordcount_before": 1104,
 "median_wordcount_after": 968,
 "median_reactions_before": 24,
-"median_reactions_after": 24,
+"median_reactions_after": 25,
 "median_comments_before": 4,
 "median_comments_after": 3,
 "complete": true,
@@ -320532,7 +320532,7 @@
 "median_wordcount_before": 944,
 "median_wordcount_after": 843,
 "median_reactions_before": 5,
-"median_reactions_after": 3,
+"median_reactions_after": 4,
 "median_comments_before": 3,
 "median_comments_after": 1,
 "complete": true,
@@ -321913,7 +321913,7 @@
 "median_reactions_before": 29,
 "median_reactions_after": 25,
 "median_comments_before": 14,
-"median_comments_after": 9,
+"median_comments_after": 10,
 "complete": true,
 "flagged_after": 0
 }
@@ -323643,7 +323643,7 @@
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
-"flagged_after": 17
+"flagged_after": 18
 }
 },
 {
@@ -333822,7 +333822,7 @@
 "median_wordcount_before": 1645,
 "median_wordcount_after": 665,
 "median_reactions_before": 16,
-"median_reactions_after": 16,
+"median_reactions_after": 17,
 "median_comments_before": 2,
 "median_comments_after": 1,
 "complete": true,
@@ -335874,7 +335874,7 @@
 "median_reactions_before": 88,
 "median_reactions_after": 118,
 "median_comments_before": 17,
-"median_comments_after": 17,
+"median_comments_after": 18,
 "complete": true,
 "flagged_after": 0
 }
@@ -340918,7 +340918,7 @@
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
-"flagged_after": 6
+"flagged_after": 7
 }
 },
 {
@@ -347293,7 +347293,7 @@
 "median_wordcount_before": 330,
 "median_wordcount_after": 338,
 "median_reactions_before": 79,
-"median_reactions_after": 80,
+"median_reactions_after": 81,
 "median_comments_before": 5,
 "median_comments_after": 7,
 "complete": true,
@@ -352054,7 +352054,7 @@
 "median_wordcount_before": 245,
 "median_wordcount_after": 1842,
 "median_reactions_before": 6,
-"median_reactions_after": 9,
+"median_reactions_after": 10,
 "median_comments_before": 0,
 "median_comments_after": 1,
 "complete": true,
@@ -352947,7 +352947,7 @@
 "median_wordcount_before": 326,
 "median_wordcount_after": 338,
 "median_reactions_before": 5,
-"median_reactions_after": 3,
+"median_reactions_after": 4,
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
@@ -353939,7 +353939,7 @@
 "median_comments_before": 2,
 "median_comments_after": 1,
 "complete": true,
-"flagged_after": 4
+"flagged_after": 5
 }
 },
 {
@@ -355382,7 +355382,7 @@
 "median_wordcount_before": 1696,
 "median_wordcount_after": 1474,
 "median_reactions_before": 9,
-"median_reactions_after": 8,
+"median_reactions_after": 9,
 "median_comments_before": 2,
 "median_comments_after": 3,
 "complete": true,
@@ -355423,7 +355423,7 @@
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
-"flagged_after": 14
+"flagged_after": 16
 }
 },
 {
@@ -359778,7 +359778,7 @@
 "median_wordcount_before": 786,
 "median_wordcount_after": 893,
 "median_reactions_before": 10,
-"median_reactions_after": 8,
+"median_reactions_after": 11,
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
@@ -359852,7 +359852,7 @@
 "median_wordcount_before": null,
 "median_wordcount_after": 1894,
 "median_reactions_before": null,
-"median_reactions_after": 0,
+"median_reactions_after": 1,
 "median_comments_before": null,
 "median_comments_after": 0,
 "complete": true,
@@ -362361,7 +362361,7 @@
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
-"flagged_after": 128
+"flagged_after": 136
 }
 },
 {
@@ -366357,7 +366357,7 @@
 "median_wordcount_before": 705,
 "median_wordcount_after": 819,
 "median_reactions_before": 2,
-"median_reactions_after": 4,
+"median_reactions_after": 5,
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
@@ -366970,7 +366970,7 @@
 "median_wordcount_before": null,
 "median_wordcount_after": 1569,
 "median_reactions_before": null,
-"median_reactions_after": 9,
+"median_reactions_after": 11,
 "median_comments_before": null,
 "median_comments_after": 3,
 "complete": true,
@@ -368275,7 +368275,7 @@
 "median_wordcount_before": 1414,
 "median_wordcount_after": 1666,
 "median_reactions_before": 340,
-"median_reactions_after": 103,
+"median_reactions_after": 104,
 "median_comments_before": 11,
 "median_comments_after": 5,
 "complete": true,
@@ -375841,7 +375841,7 @@
 "median_wordcount_before": 2704,
 "median_wordcount_after": 1380,
 "median_reactions_before": 13,
-"median_reactions_after": 12,
+"median_reactions_after": 13,
 "median_comments_before": 9,
 "median_comments_after": 8,
 "complete": true,
@@ -379493,7 +379493,7 @@
 "median_wordcount_before": 1067,
 "median_wordcount_after": 1368,
 "median_reactions_before": 40,
-"median_reactions_after": 39,
+"median_reactions_after": 40,
 "median_comments_before": 2,
 "median_comments_after": 2,
 "complete": true,
@@ -379810,7 +379810,7 @@
 "median_wordcount_before": 2922,
 "median_wordcount_after": 2948,
 "median_reactions_before": 163,
-"median_reactions_after": 68,
+"median_reactions_after": 71,
 "median_comments_before": 24,
 "median_comments_after": 15,
 "complete": true,
@@ -382997,7 +382997,7 @@
 "median_wordcount_before": 2451,
 "median_wordcount_after": 2509,
 "median_reactions_before": 14,
-"median_reactions_after": 11,
+"median_reactions_after": 12,
 "median_comments_before": 8,
 "median_comments_after": 5,
 "complete": true,
@@ -385585,7 +385585,7 @@
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
-"flagged_after": 18
+"flagged_after": 22
 }
 },
 {
@@ -396709,7 +396709,7 @@
 "median_comments_before": null,
 "median_comments_after": 0,
 "complete": true,
-"flagged_after": 81
+"flagged_after": 87
 }
 },
 {
@@ -398338,7 +398338,7 @@
 "median_wordcount_before": 982,
 "median_wordcount_after": 922,
 "median_reactions_before": 13,
-"median_reactions_after": 10,
+"median_reactions_after": 11,
 "median_comments_before": 1,
 "median_comments_after": 0,
 "complete": true,
@@ -398902,7 +398902,7 @@
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
-"flagged_after": 188
+"flagged_after": 190
 }
 },
 {
@@ -400214,7 +400214,7 @@
 "median_wordcount_before": 1513,
 "median_wordcount_after": 1252,
 "median_reactions_before": 14,
-"median_reactions_after": 19,
+"median_reactions_after": 20,
 "median_comments_before": 3,
 "median_comments_after": 4,
 "complete": true,
@@ -402760,7 +402760,7 @@
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
-"flagged_after": 53
+"flagged_after": 57
 }
 },
 {
@@ -404833,7 +404833,7 @@
 "median_wordcount_before": 1090,
 "median_wordcount_after": 968,
 "median_reactions_before": 19,
-"median_reactions_after": 16,
+"median_reactions_after": 17,
 "median_comments_before": 14,
 "median_comments_after": 10,
 "complete": true,
@@ -409757,7 +409757,7 @@
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
-"flagged_after": 2
+"flagged_after": 1
 }
 },
 {
@@ -410049,7 +410049,7 @@
 "median_wordcount_before": 741,
 "median_wordcount_after": 1025,
 "median_reactions_before": 143,
-"median_reactions_after": 160,
+"median_reactions_after": 161,
 "median_comments_before": 33,
 "median_comments_after": 39,
 "complete": true,
@@ -417605,7 +417605,7 @@
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
-"flagged_after": 21
+"flagged_after": 25
 }
 },
 {
@@ -419143,7 +419143,7 @@
 "median_comments_before": 1,
 "median_comments_after": 1,
 "complete": true,
-"flagged_after": 5
+"flagged_after": 7
 }
 },
 {
@@ -431068,12 +431068,12 @@
 "any_ai": 0,
 "freq": {
 "before": 16,
-"after": 39,
+"after": 40,
 "weeks_before": 15.0,
 "weeks_after": 15.0,
 "rate_before": 1.0666666666666667,
-"rate_after": 2.6,
-"log_ratio": 0.8642115828292655,
+"rate_after": 2.6666666666666665,
+"log_ratio": 0.8890575814157962,
 "median_wordcount_before": 11139,
 "median_wordcount_after": 11352,
 "median_reactions_before": 0,
@@ -441351,7 +441351,7 @@
 "median_wordcount_before": 1461,
 "median_wordcount_after": 1244,
 "median_reactions_before": 17,
-"median_reactions_after": 16,
+"median_reactions_after": 17,
 "median_comments_before": 3,
 "median_comments_after": 10,
 "complete": true,
@@ -451396,7 +451396,7 @@
 "median_wordcount_before": 1770,
 "median_wordcount_after": 1894,
 "median_reactions_before": 57,
-"median_reactions_after": 65,
+"median_reactions_after": 67,
 "median_comments_before": 17,
 "median_comments_after": 15,
 "complete": true,
@@ -452888,7 +452888,7 @@
 "median_reactions_before": 4,
 "median_reactions_after": 4,
 "median_comments_before": 0,
-"median_comments_after": 1,
+"median_comments_after": 2,
 "complete": true,
 "flagged_after": 3
 }
@@ -452960,7 +452960,7 @@
 "median_wordcount_before": 2032,
 "median_wordcount_after": 2006,
 "median_reactions_before": 157,
-"median_reactions_after": 133,
+"median_reactions_after": 134,
 "median_comments_before": 9,
 "median_comments_after": 8,
 "complete": true,
@@ -455354,7 +455354,7 @@
 "median_wordcount_before": 810,
 "median_wordcount_after": 586,
 "median_reactions_before": 4,
-"median_reactions_after": 4,
+"median_reactions_after": 5,
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
@@ -467555,7 +467555,7 @@
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
-"flagged_after": 2
+"flagged_after": 1
 }
 },
 {
@@ -470822,7 +470822,7 @@
 "median_wordcount_before": 993,
 "median_wordcount_after": 1929,
 "median_reactions_before": 22,
-"median_reactions_after": 14,
+"median_reactions_after": 15,
 "median_comments_before": 12,
 "median_comments_after": 5,
 "complete": true,
@@ -476867,9 +476867,9 @@
 "median_wordcount_before": null,
 "median_wordcount_after": 2052,
 "median_reactions_before": null,
-"median_reactions_after": 8,
+"median_reactions_after": 9,
 "median_comments_before": null,
-"median_comments_after": 4,
+"median_comments_after": 6,
 "complete": true,
 "flagged_after": 0
 }
@@ -477204,7 +477204,7 @@
 "median_comments_before": 0,
 "median_comments_after": 0,
 "complete": true,
-"flagged_after": 7
+"flagged_after": 8
 }
 },
 {
@@ -479099,7 +479099,7 @@
 "median_reactions_before": null,
 "median_reactions_after": 2,
 "median_comments_before": null,
-"median_comments_after": 0,
+"median_comments_after": 1,
 "complete": true,
 "flagged_after": 0
 }
@@ -482654,9 +482654,9 @@
 "median_wordcount_before": 522,
 "median_wordcount_after": 401,
 "median_reactions_before": 9,
-"median_reactions_after": 1,
+"median_reactions_after": 2,
 "median_comments_before": 9,
-"median_comments_after": 7,
+"median_comments_after": 8,
 "complete": true,
 "flagged_after": 0
 }

@@ -81,12 +81,12 @@
 "archive": {
 "enabled": true,
 "window_days": 105,
-"page_size": 50,
+"page_size": 25,
 "max_pages": 200,
 "use_cookie": true
 }
 },
-"config_hash": "62ab4ef6786d728e2f6fd50774fabf4680376f6bcafaabce5d9a1cc880babf5e",
+"config_hash": "1f21f9bdf29c42a8397c7bab72fb1a4973bfddc9fbb384759eafa9c977adf65f",
 "runs": [
 {
 "id": 1,
@@ -1069,18 +1069,82 @@
 "id": 91,
 "stage": "export",
 "started_at": "2026-11-13T00:10:26+00:00",
+"finished_at": "2026-11-13T00:11:03+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 92,
+"stage": "probe",
+"started_at": "2026-11-13T00:15:36+00:00",
+"finished_at": null,
+"status": "running",
+"counts": {}
+},
+{
+"id": 93,
+"stage": "probe",
+"started_at": "2026-11-13T00:15:43+00:00",
+"finished_at": null,
+"status": "running",
+"counts": {}
+},
+{
+"id": 94,
+"stage": "probe",
+"started_at": "2026-11-13T00:15:51+00:00",
+"finished_at": null,
+"status": "running",
+"counts": {}
+},
+{
+"id": 95,
+"stage": "probe",
+"started_at": "2026-11-13T00:15:57+00:00",
+"finished_at": null,
+"status": "running",
+"counts": {}
+},
+{
+"id": 96,
+"stage": "probe",
+"started_at": "2026-11-13T00:16:28+00:00",
+"finished_at": null,
+"status": "running",
+"counts": {}
+},
+{
+"id": 97,
+"stage": "archive",
+"started_at": "2026-11-13T00:17:00+00:00",
+"finished_at": null,
+"status": "running",
+"counts": {}
+},
+{
+"id": 98,
+"stage": "probe",
+"started_at": "2026-11-13T00:42:18+00:00",
+"finished_at": null,
+"status": "running",
+"counts": {}
+},
+{
+"id": 99,
+"stage": "export",
+"started_at": "2026-11-13T00:45:58+00:00",
 "finished_at": null,
 "status": "running",
 "counts": {}
 }
 ],
 "requests": {
-"200": 81667,
+"200": 83085,
 "404": 19452,
 "451": 1361,
 "0": 12,
-"400": 3910,
+"400": 4095,
 "403": 5
 },
-"request_total": 106407
+"request_total": 108010
 }

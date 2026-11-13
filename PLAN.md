@@ -166,3 +166,8 @@ none labels. Subscriber growth is deferred until profiles can be re-fetched (abo
   headings, bold, colons. Em-dashes and the tell-word list are negligible. Jev agreement with Claude: structure
   89%, personal experience 91%, the six counting questions 64 to 77%, with disagreements almost all one ordinal
   step (Jev counts fewer instances) and agreement above 90% where Jev's confidence is 0.7 or more.
+- Topic (added 2026-11-12 evening): AI share by classifier category (Wilson intervals, chi-square of label by
+  category) and every post-level human-vs-AI effect recomputed as a stratified Cliff's delta over within-category
+  pairs (compare.py `stratified_delta`, `per_stratum`; primer section 9b). Exploratory, outside the BH family.
+  Business/Technology/Finance are majority fully-AI posts; Literature/Art/Humor under 11%. Sentence-level
+  features keep their effect within topic; formatting features roughly halve; word count vanishes.

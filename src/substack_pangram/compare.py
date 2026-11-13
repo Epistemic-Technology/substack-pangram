@@ -35,6 +35,8 @@ B_MEDIAN = 1000
 B_DELTA = 300
 ENGAGEMENT_MIN_AGE_DAYS = 14
 TEXT_MIN_WORDS = 200
+STRATA_MIN = 20           # posts per group a category needs to count as a stratum of its own
+CATEGORY_MIN_POSTS = 30   # posts a category needs to appear in the share-by-category table and test
 
 # Pre-registered primary tests (variable key, level). Reported at ALPHA uncorrected; everything else is BH.
 PRIMARY = {("wordcount", "post"), ("reactions", "post"), ("rate_after", "publication"), ("subscribers", "publication")}
@@ -147,6 +149,39 @@ def _pairwise(a: np.ndarray, b: np.ndarray, rng: np.random.Generator) -> dict[st
             "prob_a_gt_b": (delta + 1) / 2}
 
 
+def stratified_delta(by_stratum: dict[str, tuple[np.ndarray, np.ndarray]], rng: np.random.Generator, min_n: int = 5) -> dict[str, Any]:
+    """Cliff's delta over within-stratum pairs only: each stratum's delta weighted by its number of (a, b) pairs.
+    Comparing posts only with posts on the same topic removes the part of the overall delta that comes from the
+    two groups having different topic mixes. Bootstrap resamples within each stratum."""
+    strata = {k: (a, b) for k, (a, b) in by_stratum.items() if a.size >= min_n and b.size >= min_n}
+    if not strata:
+        return {"n_strata": 0}
+    w = {k: a.size * b.size for k, (a, b) in strata.items()}
+    tot = sum(w.values())
+    delta = sum(w[k] * cliffs_delta(a, b) for k, (a, b) in strata.items()) / tot
+    ds = []
+    for _ in range(B_DELTA):
+        acc = 0.0
+        for k, (a, b) in strata.items():
+            acc += w[k] * cliffs_delta(a[rng.integers(0, a.size, a.size)], b[rng.integers(0, b.size, b.size)])
+        ds.append(acc / tot)
+    ds = np.array(ds)
+    n_a, n_b = sum(a.size for a, _ in strata.values()), sum(b.size for _, b in strata.values())
+    return {"n_strata": len(strata), "n_a": int(n_a), "n_b": int(n_b), "delta": float(delta),
+            "delta_ci": [float(np.quantile(ds, 0.025)), float(np.quantile(ds, 0.975))], "prob_a_gt_b": (delta + 1) / 2}
+
+
+def per_stratum(by_stratum: dict[str, tuple[np.ndarray, np.ndarray]], rng: np.random.Generator, min_n: int) -> list[dict[str, Any]]:
+    out = []
+    for k, (a, b) in by_stratum.items():
+        if a.size >= min_n and b.size >= min_n:
+            pw = _pairwise(a, b, rng)
+            pw["stratum"] = k
+            out.append(pw)
+    out.sort(key=lambda d: -(d["n_a"] + d["n_b"]))
+    return out
+
+
 def numeric_block(values: dict[str, list[float]], groups: list[str], rng: np.random.Generator, weights: dict[str, list[float]] | None = None) -> dict[str, Any]:
     arrays = {g: _clean(values.get(g, [])) for g in groups}
     warr = {g: _clean(weights.get(g, [])) for g in groups} if weights else {}
@@ -223,10 +258,12 @@ def _post_rows(ctx: Ctx, version: str) -> list[dict[str, Any]]:
                u.profile_subscriber_count AS subscribers,
                d.type AS d_type, d.header, d.fraction_ai, d.fraction_ai_assisted, d.fraction_human,
                b.fetched_at AS body_fetched_at, b.truncated, b.reaction_count AS b_reactions, b.comment_count AS b_comments, b.restack_count AS b_restacks, b.body_words,
+               k.category_name AS category, k.confidence AS category_confidence,
                f.*
         FROM posts p JOIN frame fr ON fr.post_id=p.substack_post_id
         JOIN detections d ON d.substack_post_id=p.substack_post_id AND d.type='success'
         LEFT JOIN publications u ON u.substack_id=p.publication_id
+        LEFT JOIN classifications k ON k.publication_id=p.publication_id AND k.kind='sample' AND k.error IS NULL
         LEFT JOIN post_bodies b ON b.substack_post_id=p.substack_post_id AND b.error IS NULL
         LEFT JOIN post_features f ON f.substack_post_id=p.substack_post_id AND f.version=?
         WHERE p.post_date >= ?""", (version, ctx.cutoff)).fetchall()
@@ -351,6 +388,13 @@ def _build(ctx: Ctx) -> dict[str, Any]:
         for pw in blk["pairwise"]:
             if "p" in pw and not blk["primary"]:
                 family.append((pw, v["key"]))
+        # Holding topic fixed: human vs AI within each publication category (exploratory, outside the family).
+        by_cat: dict[str, tuple[np.ndarray, np.ndarray]] = {}
+        for cat in sorted({d["category"] for d in rows if d["category"]}):
+            by_cat[cat] = (_clean([d[v["key"]] for d in rows if d["category"] == cat and d["population"] == "human"]),
+                           _clean([d[v["key"]] for d in rows if d["category"] == cat and d["population"] == "ai"]))
+        blk["stratified"] = stratified_delta(by_cat, rng)
+        blk["per_category"] = per_stratum(by_cat, rng, STRATA_MIN)
         post_vars.append(blk)
     post_cats = []
     for c in POST_CATS:
@@ -404,6 +448,31 @@ def _build(ctx: Ctx) -> dict[str, Any]:
                     "agreement": a["agreement"], "kappa": a["kappa"], "status": "exploratory" if "p" in blk else "untested"})
         extended.append(blk)
     extended_n = {g: sum(1 for r in erows if pop_of.get(r["post_id"]) == g) for g in POPS}
+
+    # --- topic: AI share by publication category (post level, uniform sampling so shares need no weights)
+    from .scope import wilson
+    cat_rows = [d for d in posts if d["category"]]
+    cats_all = sorted({d["category"] for d in cat_rows})
+    topic_cats = []
+    for cat in cats_all:
+        ds = [d for d in cat_rows if d["category"] == cat]
+        n = len(ds)
+        k_ai = sum(1 for d in ds if d["population"] == "ai")
+        k_any = sum(1 for d in ds if d["population"] != "human")
+        lo_ai, hi_ai = wilson(k_ai, n)
+        lo_any, hi_any = wilson(k_any, n)
+        topic_cats.append({"category": cat, "n": n, "fully_ai": k_ai, "any_ai": k_any, "share_fully_ai": k_ai / n, "ci_fully_ai": [lo_ai, hi_ai],
+                           "share_any_ai": k_any / n, "ci_any_ai": [lo_any, hi_any], "publications": len({d["publication_id"] for d in ds}),
+                           "mean_confidence": float(np.mean([d["category_confidence"] or 0 for d in ds]))})
+    big = [c for c in topic_cats if c["n"] >= CATEGORY_MIN_POSTS]
+    topic_test: dict[str, Any] = {}
+    if len(big) >= 2:
+        m = np.array([[c["n"] - c["any_ai"], c["any_ai"] - c["fully_ai"], c["fully_ai"]] for c in big], dtype=float)
+        chi2, pval, _, _ = stats.chi2_contingency(m)
+        topic_test = {"chi2": float(chi2), "p": float(pval), "cramers_v": float(math.sqrt(chi2 / (m.sum() * (min(m.shape) - 1)))), "categories": len(big), "status": "exploratory"}
+    topic = {"categories": topic_cats, "test": topic_test, "min_posts": CATEGORY_MIN_POSTS, "strata_min": STRATA_MIN,
+             "coverage": len(cat_rows) / max(len(posts), 1), "posts_with_category": len(cat_rows),
+             "classifier_note": "Categories are the classifier's (claude-opus-5-5 at low effort), 64% exact / 81% top-two agreement with Substack's leaderboard placement on a blind check."}
 
     # --- publication level, both bucketings
     def pub_level(bucket_key: str, groups: list[str]) -> dict[str, Any]:
@@ -460,6 +529,7 @@ def _build(ctx: Ctx) -> dict[str, Any]:
                        "text_counts": {g: sum(1 for d in posts if d["population"] == g and d["has_text"]) for g in POPS},
                        "engagement_counts": {g: sum(1 for d in posts if d["population"] == g and d["engagement_ok"]) for g in POPS},
                        "variables": post_vars, "categorical": post_cats},
+        "topic": topic,
         "judged": {"counts": judge_n, "variables": judged,
                    "agreement": {q: {k: v for k, v in a.items() if k != "confusion"} for q, a in agree.items()},
                    "confusion": {q: a["confusion"] for q, a in agree.items()},

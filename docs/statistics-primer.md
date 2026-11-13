@@ -144,6 +144,31 @@ themselves were sampled uniformly.
 Weighting reduces the effective sample size, so weighted intervals are wider. The bootstrap handles
 this naturally: resample publications, recompute the weighted statistic, repeat.
 
+## 9b. Holding topic fixed: stratified effect sizes
+
+The populations differ in topic as well as authorship. If AI-labelled posts cluster in Business and human ones in
+Literature, part of any difference in, say, exclamation marks is a difference between business writing and
+literary writing. Stratification is the simplest way to separate the two. Each post carries its publication's
+category (33 Substack leaderboard categories, assigned by the classifier). Within each category, compute Cliff's
+delta between human and AI posts; then combine the categories, weighting each by its number of human-AI pairs.
+The result is a Cliff's delta computed only over pairs of posts on the same topic: the within-topic delta.
+
+Reading it against the overall delta:
+
+- Within-topic close to overall: the effect is not explained by topic mix.
+- Within-topic much smaller than overall: a good part of the overall difference was topic.
+- Within-topic larger than overall: topic mix was masking the effect (Simpson's paradox in mild form).
+
+Categories with fewer than five posts in either group contribute almost no pairs and are dropped from the pooled
+figure; the per-category plots show only categories with at least twenty posts in each group. The bootstrap
+interval resamples within each category. These comparisons are exploratory and sit outside the correction
+family: they re-ask questions already tested above, with topic held fixed, and the category itself is a
+classifier's judgement (64% exact agreement with Substack's own placement on a blind check), so a stratum is
+"posts the classifier put in Business", not "business posts".
+
+The AI share by category uses the same categories and a Wilson interval per category; one chi-square test of
+population by category asks whether the mix of labels differs across categories at all.
+
 ## 10. Many tests at once: the multiple-comparisons problem and Benjamini-Hochberg
 
 If you run twenty tests on data where nothing is going on, you expect one of them to come out
@@ -222,4 +247,5 @@ records every choice above so the analysis can be rerun or disputed line by line
 | Categories by group | Chi-square, Fisher's exact | p-value, Cramér's V |
 | Before versus after within a publication | Log ratio of rates | Median log ratio, share up and down |
 | Publication-level statistics | Inverse-probability weights | Weighted and unweighted side by side |
+| Effect with topic held fixed | Stratified Cliff's delta (within-category pairs) | Within-topic delta beside the overall one, per-category forest plot |
 | Many tests | Benjamini-Hochberg FDR at 0.05 | Discovery, borderline, or no difference |

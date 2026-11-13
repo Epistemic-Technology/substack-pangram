@@ -6,7 +6,7 @@ title: Comparisons
 
 ```js
 import {statRow, pct} from "./components/charts.js";
-import {variableCard, categoricalCard, deltaSummary, agreementTable, badge, fmt, fmtP} from "./components/compare.js";
+import {variableCard, categoricalCard, deltaSummary, agreementTable, categoryShareChart, strataSummary, forestPlot, badge, fmt, fmtP} from "./components/compare.js";
 const c = await FileAttachment("./data/comparisons.json").json();
 const POPS = ["human", "mixed", "ai"];
 const PL = c.definitions.populations;
@@ -75,6 +75,49 @@ for (const v of c.post_level.categorical.filter((v) => v.scope === "titles")) di
 ```js
 for (const v of c.post_level.categorical.filter((v) => v.scope === "all")) display(categoricalCard(v, POPS, PL, {width: Math.min(width, 520)}));
 ```
+
+## Topic
+
+```js
+const t = c.topic;
+const bigCats = t.categories.filter((d) => d.n >= t.min_posts);
+display(statRow([
+  ["Posts with a category", t.posts_with_category.toLocaleString(), `${pct(t.coverage)} of scanned posts`],
+  ["Categories with 30+ posts", bigCats.length.toLocaleString(), `of ${t.categories.length}`],
+  ["Label mix differs by category", t.test.p == null ? "–" : `p ${fmtP(t.test.p)}`, t.test.cramers_v == null ? "" : `Cramér's V ${fmt(t.test.cramers_v)}`]
+]));
+```
+
+The populations differ in what they write about as well as how. Each publication carries a category from the classifier described on the <a href="./methods">Methods</a> page (one of Substack's 33 leaderboard categories; 64% exact and 81% top-two agreement with Substack's own placement on a blind check), so a stratum below is "publications the classifier put in Business", not a ground-truth topic.
+
+### Share of posts labelled AI, by category
+
+```js
+display(categoryShareChart(t.categories, {width: Math.min(width, 640), minPosts: t.min_posts}));
+```
+
+<div class="caption">Share of scanned posts labelled Fully AI-assisted text, with 95% Wilson intervals, for categories with at least ${t.min_posts} posts. Posts were sampled uniformly, so these are shares of posts, not of publications.</div>
+
+```js
+display(categoryShareChart(t.categories, {width: Math.min(width, 640), minPosts: t.min_posts, key: "share_any_ai", ciKey: "ci_any_ai", label: "Share of posts with any AI label →"}));
+```
+
+<div class="caption">The same, for any label other than Fully Human-Written.</div>
+
+### Holding topic fixed
+
+```js
+display(strataSummary(c.post_level.variables, PL, {width}));
+```
+
+<div class="caption">For every post-level variable, the overall human-versus-AI δ (grey) beside the within-topic δ (black): Cliff's δ computed only over pairs of posts whose publications share a category, each category weighted by its number of pairs. Bars are 95% bootstrap intervals for the within-topic figure. Where the two dots sit close together, topic mix does not explain the effect. Exploratory, outside the correction family.</div>
+
+```js
+for (const v of primaries) display(forestPlot(v, {width: Math.min(width, 560)}));
+for (const v of c.post_level.variables.filter((x) => ["first_person_per_k", "title_words", "mattr", "exclamation_per_k"].includes(x.key))) display(forestPlot(v, {width: Math.min(width, 560)}));
+```
+
+<div class="caption">Per-category δ for the primary variables and the four largest text effects, for categories with at least ${t.strata_min} human and ${t.strata_min} AI posts. The dashed line is the pooled within-topic δ; counts are human/AI posts. A dark point has an interval that excludes zero.</div>
 
 ## Judged features
 
