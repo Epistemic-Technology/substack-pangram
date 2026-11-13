@@ -4,7 +4,6 @@ import * as Plot from "npm:@observablehq/plot";
 import {html, svg} from "npm:htl";
 import {term} from "./glossary.js";
 import {ticks as d3ticks} from "npm:d3-array";
-import {scaleSqrt} from "npm:d3-scale";
 import cloud from "npm:d3-cloud@1.2.7";
 
 export const GROUP_COLORS = {
@@ -302,14 +301,18 @@ export function wordCloud(clouds, {width = 640, height = 440, perSide = 60} = {}
   const human = clouds.a_words.slice(0, perSide).map((d) => ({...d, side: "human"}));
   const ai = clouds.b_words.slice(0, perSide).map((d) => ({...d, side: "ai"}));
   const w = Math.floor((width - 16) / 2);
-  // Each panel has its own size scale, so both clouds fill their box; the table carries the comparable numbers.
-  const scaleFor = (words) => { const m = words.map((d) => Math.abs(d.log2_ratio)); return scaleSqrt().domain([Math.min(...m), Math.max(...m)]).range([10, Math.max(22, w / 11)]); };
+  // Words are sized by their rank within the panel (the list is already sorted by ratio), so both clouds fill
+  // their box however bunched the ratios are; the table carries the comparable numbers.
+  const maxSize = Math.max(22, w / 11);
+  const sizeOf = (i, n) => 10 + (maxSize - 10) * Math.sqrt((n - i) / n);
   const tip = (d) => `${d.word}\n${d.side === "human" ? "human" : "AI"} posts use it ${Math.pow(2, Math.abs(d.log2_ratio)).toFixed(1)}× as often\n${d.rate_a.toFixed(0)} vs ${d.rate_b.toFixed(0)} per million words (human vs AI)\nin ${(100 * d.share_a).toFixed(0)}% of human posts, ${(100 * d.share_b).toFixed(0)}% of AI posts`;
   const panel = (words, color, label) => {
+    // d3-cloud drops words it cannot place; shrink the whole panel until every word fits.
     let placed = [];
-    const size = scaleFor(words);
-    cloud().size([w, height]).words(words.map((d) => ({...d, text: d.word, size: size(Math.abs(d.log2_ratio))})))
-      .padding(1).rotate(0).font("sans-serif").fontSize((d) => d.size).random(() => 0.5).on("end", (out) => { placed = out; }).start();
+    for (let shrink = 1; shrink > 0.5 && placed.length < words.length; shrink *= 0.92) {
+      cloud().size([w, height]).words(words.map((d, i) => ({...d, text: d.word, size: sizeOf(i, words.length) * shrink})))
+        .padding(1).rotate(0).font("sans-serif").fontSize((d) => d.size).random(() => 0.5).on("end", (out) => { placed = out; }).start();
+    }
     return html`<figure class="cloud-panel" style="width:${w}px">
       <figcaption><span class="swatch" style="background:${color}"></span>${label}</figcaption>
       <svg viewBox="0 0 ${w} ${height}" width="${w}" height="${height}" style="max-width:100%;height:auto;font-family:sans-serif">
