@@ -26,7 +26,7 @@ import {dock} from "./components/sidebar.js";
 const saved = localStorage.getItem("sp-topic");
 const topicInput = Inputs.select(["All topics", ...c.post_level.categories], {label: "Topic", value: c.post_level.categories.includes(saved) ? saved : "All topics"});
 topicInput.addEventListener("input", () => localStorage.setItem("sp-topic", topicInput.value));
-const leftover = dock(html`<div class="dock-topic">${topicInput}<div class="muted sticky-note">redraws every card on this page; remembered across pages</div></div>`, {key: "topic"});
+const leftover = dock(html`<div class="dock-topic">${topicInput}</div>`, {key: "topic"});
 if (leftover) display(leftover);
 const topic = Generators.input(topicInput);
 ```
