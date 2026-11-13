@@ -45,3 +45,18 @@ table.results td, table.results th { padding: 3px 6px; }
 th .term { font-weight: inherit; }
 .glossary h3 { margin-top: 28px; scroll-margin-top: 16px; }
 .glossary h3:target { background: var(--theme-foreground-faintest); border-radius: 4px; padding: 2px 6px; margin-left: -6px; }
+
+/* Page controls docked in the left sidebar under the active page: the topic selector and the table of contents
+   (moved there by the head script in observablehq.config.js). */
+#observablehq-sidebar .sidebar-dock { margin: 2px 0 10px 0; padding-left: 0.25rem; }
+#observablehq-sidebar .dock-topic { margin: 4px 0 8px; }
+#observablehq-sidebar .dock-topic form { margin: 0; font-size: 12px; display: flex; flex-direction: column; gap: 2px; }
+#observablehq-sidebar .dock-topic label { font-weight: 600; color: var(--theme-foreground); }
+#observablehq-sidebar .dock-topic select { max-width: 100%; font-size: 12px; }
+#observablehq-sidebar .sticky-note { font-size: 11px; margin-top: 3px; line-height: 1.3; }
+#observablehq-sidebar #observablehq-toc { display: block; position: relative; top: auto; right: auto; bottom: auto; font-size: 12.5px; z-index: auto; }
+#observablehq-sidebar #observablehq-toc nav { width: auto; margin: 2px 0 0; padding: 0 0 0 0.75rem; border-left: solid 1px var(--theme-foreground-faintest); }
+#observablehq-sidebar #observablehq-toc div { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; margin-bottom: 2px; }
+#observablehq-sidebar #observablehq-toc .observablehq-secondary-link a { padding: 2px 0; line-height: 1.3; }
+#observablehq-sidebar #observablehq-toc .observablehq-secondary-link-highlight { display: none; }
+#observablehq-sidebar #observablehq-toc .observablehq-secondary-link-active a { color: var(--theme-foreground); font-weight: 600; }

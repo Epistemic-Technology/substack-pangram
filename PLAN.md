@@ -201,4 +201,8 @@ none labels. Subscriber growth is deferred until profiles can be re-fetched (abo
   Comparisons page "Vocabulary" section with a d3-cloud relative word cloud and table. First numbers: at
   677k words AI posts have 25.0k distinct words to human posts' 33.1k; AI posts overlap less pairwise (9.5%
   vs 11.5%); pooled word lists are topic-flavoured (automation, workflows vs gonna, whilst).
+- Split (2026-11-13): the Comparisons page became a sidebar section: overview (`comparisons.md`: intro, reading
+  guide, at-a-glance δ chart) plus `compare-posts`, `compare-text`, `compare-judged`, `compare-topic`,
+  `compare-publications`. The topic selector is a sticky bar on the two pages with post-level cards and is
+  remembered in localStorage across pages. Framework's per-page table of contents is on ("On this page").
 
