@@ -71,7 +71,7 @@ POST_VARS: list[dict[str, Any]] = [
     {"key": "blockquotes_per_k", "label": "Block quotes per 1,000 words", "scope": "text"},
     {"key": "emoji_per_k", "label": "Emoji per 1,000 words", "scope": "text"},
     {"key": "tells_per_k", "label": "Listed 'AI tell' words per 1,000 words", "scope": "text"},
-    {"key": "mattr", "label": "Vocabulary diversity (MATTR)", "scope": "text"},
+    {"key": "mattr", "label": "Vocabulary diversity, 100-word window (MATTR)", "scope": "text"},   # shown in the Vocabulary section; stays in the text family
     {"key": "contractions_per_k", "label": "Contractions per 1,000 words", "scope": "text"},
     {"key": "first_person_per_k", "label": "First-person pronouns per 1,000 words", "scope": "text"},
     {"key": "second_person_per_k", "label": "Second-person pronouns per 1,000 words", "scope": "text"},

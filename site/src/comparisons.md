@@ -22,8 +22,6 @@ const W = Math.min(width, 720);
 
 Three populations of scanned posts, from Substack's own labels: **fully human** (Fully Human-Written), **fully AI** (Fully AI-assisted text), and **mixed** (the four labels between). This page asks how they differ on what can be measured without reading the posts: length, engagement, punctuation, formatting, vocabulary, and, for a judged subsample, rhetorical habits. Then the same question for publications, grouped by how consistently their posts are flagged. A fourth, grey group is carried alongside: posts whose writer turned detection off, which have no label.
 
-Two cautions apply throughout. The label is Pangram's judgement, not ground truth, and the populations differ in topic and audience as well as authorship, so a difference is a correlation with the label, not an effect of AI. And for the text features there is a ${term("circularity")}: the detector may be reacting to the very feature being measured. The <a href="./methods">Methods</a> page describes the data; every statistical term here links to the <a href="./glossary">Statistical glossary</a>, and hovering one shows a short definition.
-
 ```js
 display(statRow([
   ["Fully human posts", c.post_level.counts.human.toLocaleString(), `${c.post_level.text_counts.human.toLocaleString()} with full English text`],

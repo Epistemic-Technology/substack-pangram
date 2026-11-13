@@ -45,10 +45,10 @@ display(facet
 Measured by script on ${c.definitions.text_scope.toLowerCase()} Rates are per thousand words. The feature list was fixed before any comparison was run.
 
 ```js
-for (const v of byScope("text")) { const el = card(v); if (el) display(el); }
+for (const v of byScope("text").filter((v) => v.key !== "mattr")) { const el = card(v); if (el) display(el); }
 ```
 
-<div class="caption">For the rarer punctuation and formatting features most posts score zero, and the groups differ as much in whether the feature appears at all as in how often. MATTR is the moving-average type-token ratio over 100-word windows: the share of distinct words, standardised so that it does not fall with length. The listed "AI tell" words are a fixed vocabulary of terms widely reported as over-used by language models; the per-term counts are in the released data.</div>
+<div class="caption">For the rarer punctuation and formatting features most posts score zero, and the groups differ as much in whether the feature appears at all as in how often. The listed "AI tell" words are a fixed vocabulary of terms widely reported as over-used by language models; the per-term counts are in the released data. Vocabulary diversity is in the next section.</div>
 
 ## Vocabulary
 
@@ -61,13 +61,13 @@ display(statRow([
 ]));
 ```
 
-Vocabulary at two scales. Within a post, MATTR above measures variety over 100-word stretches; here it is repeated with a 300-word window, and beside it the share of each post's words that fall among its own group's 2,000 commonest words, which says how much a post draws on the group's shared stock. Across a group, the questions are how large the vocabulary is at equal corpus size, how much posts overlap with one another, and which words mark each side. All exploratory.
+Vocabulary at two scales. Within a post, MATTR (the moving-average type-token ratio) is the share of distinct words in a sliding window, averaged over every window position, so it does not fall with length the way a plain distinct-word count does. The first card uses a 100-word window and is one of the pre-registered text features; the second repeats it with a 300-word window, which asks about variety over a longer stretch and is exploratory. The third is the share of each post's words that fall among its own group's 2,000 commonest, which says how much a post draws on the group's shared stock. Across a group, the questions are how large the vocabulary is at equal corpus size, how much posts overlap with one another, and which words mark each side.
 
 ```js
-for (const v of byScope("vocab")) { const el = card(v); if (el) display(el); }
+for (const v of byScope("text").filter((v) => v.key === "mattr").concat(byScope("vocab"))) { const el = card(v); if (el) display(el); }
 ```
 
-<div class="caption">Both are computed from cleaned tokens: lower-cased runs of letters, apostrophes allowed, from the plain text of the body. MATTR-300 has no value for posts under 300 words. A low coverage share means the post reaches outside its group's common vocabulary more often.</div>
+<div class="caption">The 100-word MATTR is computed by the feature script on whitespace tokens; the 300-word MATTR and the coverage share use cleaned tokens, lower-cased runs of letters with apostrophes allowed, from the plain text of the body, so the two MATTR values are not on exactly the same footing. MATTR-300 has no value for posts under 300 words. A low coverage share means the post reaches outside its group's common vocabulary more often.</div>
 
 ### Vocabulary size at equal corpus size
 
@@ -80,7 +80,7 @@ display(vb ? rarefactionChart(vb.rarefaction, GROUPS, PL, {width: W}) : html`<p 
 ### How much posts share with one another
 
 ```js
-display(vb ? overlapTable(vb.jaccard, GROUPS, PL) : html``);
+display(vb ? overlapTable(vb.jaccard, GROUPS, PL) : html`<p class="caption">Not enough posts in this topic.</p>`);
 ```
 
 <div class="caption">For every pair of posts in a group, the Jaccard overlap of the vocabularies of their first 300 words (shared words divided by all words either uses), averaged over all pairs. Higher means posts in the group draw on more of the same words. The interval bootstraps each post's mean overlap, a rough guide since pairs are not independent.</div>
