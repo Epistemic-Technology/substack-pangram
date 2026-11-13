@@ -145,7 +145,10 @@ export function histogramPlot(block, groups, labels, {width = 640, weighted = fa
   const zeroBar = h.zero_bar ?? h.log;
   const anyZeros = zeroBar && groups.some((g) => (useW ? h.weighted[g]?.zeros : h.zeros[g]) > 0);
   const binW = edges[1] - edges[0];
-  const zeroBin = anyZeros ? (h.log ? {x1: edges[0] / ratio, x2: edges[0]} : {x1: edges[0] - binW, x2: edges[0]}) : null;
+  // Integer counts with one-unit bins are centred on their integer, with the zero bar at 0 on the same axis.
+  const unit = !h.log && h.integer && edges.every((e, i) => i === 0 || e - edges[i - 1] === 1);
+  const off = unit ? 0.5 : 0;
+  const zeroBin = anyZeros ? (h.log ? {x1: edges[0] / ratio, x2: edges[0]} : {x1: edges[0] - binW - off, x2: edges[0] - off}) : null;
   const zeroMid = zeroBin ? (h.log ? Math.sqrt(zeroBin.x1 * zeroBin.x2) : (zeroBin.x1 + zeroBin.x2) / 2) : null;
   const rows = [], meds = [];
   for (const g of groups) {
@@ -153,7 +156,7 @@ export function histogramPlot(block, groups, labels, {width = 640, weighted = fa
     const n = counts.reduce((a, b) => a + b, 0) + (h.zeros[g] ?? 0);
     if (!n) continue;
     const shares = useW && h.weighted[g] ? h.weighted[g].shares : counts.map((c) => c / n);
-    counts.forEach((c, i) => rows.push({group: labels[g], g, x1: edges[i], x2: edges[i + 1], share: shares[i], count: c, last: i === nb - 1, overflow: h.overflow[g] ?? 0}));
+    counts.forEach((c, i) => rows.push({group: labels[g], g, x1: edges[i] - off, x2: edges[i + 1] - off, value: edges[i], share: shares[i], count: c, last: i === nb - 1, overflow: h.overflow[g] ?? 0}));
     if (zeroBin) rows.push({group: labels[g], g, ...zeroBin, share: useW && h.weighted[g] ? h.weighted[g].zeros : (h.zeros[g] ?? 0) / n, count: h.zeros[g] ?? 0, zero: true});
     const s = block.summary?.[g];
     const m = useW && s?.weighted_median != null ? s.weighted_median : s?.median;
@@ -162,7 +165,7 @@ export function histogramPlot(block, groups, labels, {width = 640, weighted = fa
   if (!rows.length) return html`<p class="caption">No data yet.</p>`;
   const domain = groups.map((g) => labels[g]);
   const range = groups.map((g) => GROUP_COLORS[g]);
-  const lo = zeroBin ? zeroBin.x1 : edges[0], hi = edges[nb];
+  const lo = zeroBin ? zeroBin.x1 : edges[0] - off, hi = edges[nb] - off;
   // The y axis follows the binned values; a zero bar taller than that is clamped (drawn translucent) and its
   // true share goes into the facet label, so a feature most posts lack still shows the shape among the rest.
   const yMax = Math.max(1e-6, ...rows.filter((d) => !d.zero).map((d) => d.share)) * 1.1;
@@ -176,7 +179,8 @@ export function histogramPlot(block, groups, labels, {width = 640, weighted = fa
     for (let e = Math.ceil(Math.log10(edges[0])); 10 ** e <= hi; e++) for (const m of (Math.log10(hi / edges[0]) < 2.5 ? [1, 2, 5] : [1])) if (10 ** e * m >= edges[0] && 10 ** e * m <= hi) ticks.push(10 ** e * m);
     x = {type: "log", domain: [lo, hi], label: block.label, ticks, tickFormat: d3format, grid: true};
   } else {
-    x = {domain: [lo, hi], label: block.label, grid: true, ticks: d3ticks(edges[0], hi, 8).filter((t) => t >= edges[0])};
+    const step = unit ? Math.max(1, Math.ceil(nb / 10)) : null;
+    x = {domain: [lo, hi], label: block.label, grid: true, ticks: unit ? Array.from({length: Math.floor(edges[nb - 1] / step) + 1}, (_, i) => i * step) : d3ticks(edges[0], hi, 8).filter((t) => t >= edges[0]), tickFormat: unit ? "d" : undefined};
   }
   const fv = (v) => h.integer ? Math.round(v).toLocaleString() : fmt(v);
   // Median labels sit to the right of the rule unless the rule is in the right third, where the facet label lives.
@@ -184,7 +188,7 @@ export function histogramPlot(block, groups, labels, {width = 640, weighted = fa
   const right = (v) => frac(v) > 0.66;
   const medLabel = (d) => `median ${h.integer && Number.isInteger(d.median) ? d.median.toLocaleString() : h.integer ? d.median.toFixed(1) : fmt(d.median)}`;
   const shareOf = (d) => d.trueShare ?? d.share;
-  const fmtRange = (d) => d.zero ? "exactly 0" : d.last && d.overflow ? `${fv(d.x1)} and above` : h.integer ? (d.x2 - d.x1 <= 1 ? fv(d.x1) : `${fv(d.x1)} – ${fv(d.x2 - 1)}`) : `${fv(d.x1)} – ${fv(d.x2)}`;
+  const fmtRange = (d) => d.zero ? "exactly 0" : d.last && d.overflow ? `${fv(d.value ?? d.x1)} and above` : h.integer ? (d.x2 - d.x1 <= 1 ? fv(d.value ?? d.x1) : `${fv(d.x1)} – ${fv(d.x2 - 1)}`) : `${fv(d.x1)} – ${fv(d.x2)}`;
   // Plot leaves the first tick of a log axis unlabelled, so the zero bin's label is drawn as a text mark under the last facet.
   const zeroLabel = zeroBin ? [Plot.text([{x: zeroMid, group: domain[domain.length - 1]}], {x: "x", fy: "group", frameAnchor: "bottom", dy: 16, text: () => "0", fontSize: 10, fill: "currentColor"})] : [];
   return Plot.plot({
