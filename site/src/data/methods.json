@@ -1021,9 +1021,17 @@
 "id": 86,
 "stage": "detect",
 "started_at": "2026-11-12T22:27:54+00:00",
-"finished_at": null,
-"status": "running",
-"counts": {}
+"finished_at": "2026-11-13T22:37:39+00:00",
+"status": "ok",
+"counts": {
+"cookie_check_ok": 1,
+"detect_requests": 13467,
+"detect_success": 12175,
+"detect_error": 1061,
+"detect_disabled": 184,
+"detect_http_404": 46,
+"detect_cooldowns": 1
+}
 },
 {
 "id": 87,
@@ -1326,19 +1334,27 @@
 "id": 121,
 "stage": "export",
 "started_at": "2026-11-13T19:34:56+00:00",
+"finished_at": "2026-11-13T19:42:26+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 122,
+"stage": "export",
+"started_at": "2026-11-13T22:48:34+00:00",
 "finished_at": null,
 "status": "running",
 "counts": {}
 }
 ],
 "requests": {
-"200": 106869,
-"404": 19529,
+"200": 108614,
+"404": 19543,
 "451": 1361,
 "0": 15,
 "400": 4095,
 "403": 12,
 "429": 1
 },
-"request_total": 131882
+"request_total": 133641
 }
