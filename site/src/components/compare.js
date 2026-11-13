@@ -2,6 +2,7 @@
 import * as Plot from "npm:@observablehq/plot";
 import {html} from "npm:htl";
 import {term} from "./glossary.js";
+import {ticks as d3ticks} from "npm:d3-array";
 
 export const GROUP_COLORS = {
   human: "var(--band-fully-human)", mixed: "var(--band-partially-ai)", ai: "var(--band-fully-ai)",
@@ -162,12 +163,13 @@ export function strataSummary(blocks, labels, {width = 640} = {}) {
     width, height: 24 + 20 * rows.length, marginLeft: 290, marginRight: 20,
     x: {label: `Cliff's δ, ${labels.human} vs ${labels.ai} →`, domain: [-1, 1], grid: true},
     y: {label: null, domain: rows.map((r) => r.label)},
-    color: {domain: ["Overall", "Within topic"], range: ["var(--theme-foreground-faint)", "var(--theme-foreground)"], legend: true},
+    color: {domain: ["Overall", "Within topic"], range: ["var(--theme-foreground-faintest)", "var(--theme-foreground)"], legend: true},
     marks: [
       Plot.ruleX([0]),
-      Plot.ruleY(rows, {x1: "lo", x2: "hi", y: "label", stroke: "var(--theme-foreground)", strokeWidth: 1.5}),
       Plot.link(rows, {x1: "overall", x2: "adjusted", y: "label", stroke: "var(--theme-foreground-faintest)"}),
-      Plot.dot(long, {x: "delta", y: "label", fill: "kind", r: 4, title: (d) => `${d.label}\n${d.kind}: δ = ${fmt(d.delta)}`})
+      Plot.ruleY(rows, {x1: "lo", x2: "hi", y: "label", stroke: "var(--theme-foreground-faint)", strokeWidth: 1}),
+      Plot.dot(long.filter((d) => d.kind === "Overall"), {x: "delta", y: "label", fill: "var(--theme-background)", stroke: "var(--theme-foreground-faint)", strokeWidth: 1.5, r: 4, title: (d) => `${d.label}\n${d.kind}: δ = ${fmt(d.delta)}`}),
+      Plot.dot(long.filter((d) => d.kind === "Within topic"), {x: "delta", y: "label", fill: "var(--theme-foreground)", r: 4, title: (d) => `${d.label}\n${d.kind}: δ = ${fmt(d.delta)}`})
     ]
   });
 }
@@ -185,8 +187,9 @@ export function forestPlot(blk, {width = 520} = {}) {
     marks: [
       Plot.ruleX([0]),
       pooled == null ? null : Plot.ruleX([pooled], {stroke: "var(--band-fully-ai)", strokeDasharray: "4 3"}),
-      Plot.ruleY(rows, {x1: "lo", x2: "hi", y: "stratum", stroke: "var(--theme-foreground-faint)", strokeWidth: 1.5}),
-      Plot.dot(rows, {x: "delta", y: "stratum", fill: (d) => d.lo > 0 || d.hi < 0 ? "var(--theme-foreground)" : "var(--theme-foreground-faint)", r: 3.5, title: (d) => `${d.stratum}\nδ = ${fmt(d.delta)} (${fmt(d.lo)} to ${fmt(d.hi)})\n${d.n_a} human, ${d.n_b} AI posts`}),
+      Plot.ruleY(rows, {x1: "lo", x2: "hi", y: "stratum", stroke: "var(--theme-foreground-faintest)", strokeWidth: 1.5}),
+      Plot.dot(rows, {x: "delta", y: "stratum", r: 3.5, fill: "var(--theme-foreground)",
+        title: (d) => `${d.stratum}\nδ = ${fmt(d.delta)} (${fmt(d.lo)} to ${fmt(d.hi)})\n${d.n_a} human, ${d.n_b} AI posts`}),
       Plot.text(rows, {x: 1, y: "stratum", text: (d) => `${d.n_a}/${d.n_b}`, textAnchor: "start", dx: 6, fill: "var(--theme-foreground-muted)", fontSize: 10})
     ]
   })}</div>`;
@@ -201,8 +204,11 @@ export function histogramPlot(block, groups, labels, {width = 640, weighted = fa
   if (!h) return html`<p class="caption">No data yet.</p>`;
   const edges = h.edges, nb = edges.length - 1, ratio = edges[1] / edges[0];
   const useW = weighted && h.weighted;
-  const anyZeros = h.log && groups.some((g) => (useW ? h.weighted[g]?.zeros : h.zeros[g]) > 0);
-  const zeroBin = anyZeros ? {x1: edges[0] / ratio, x2: edges[0]} : null;
+  const zeroBar = h.zero_bar ?? h.log;
+  const anyZeros = zeroBar && groups.some((g) => (useW ? h.weighted[g]?.zeros : h.zeros[g]) > 0);
+  const binW = edges[1] - edges[0];
+  const zeroBin = anyZeros ? (h.log ? {x1: edges[0] / ratio, x2: edges[0]} : {x1: edges[0] - binW, x2: edges[0]}) : null;
+  const zeroMid = zeroBin ? (h.log ? Math.sqrt(zeroBin.x1 * zeroBin.x2) : (zeroBin.x1 + zeroBin.x2) / 2) : null;
   const rows = [], meds = [];
   for (const g of groups) {
     const counts = h.counts[g] ?? [];
@@ -213,38 +219,48 @@ export function histogramPlot(block, groups, labels, {width = 640, weighted = fa
     if (zeroBin) rows.push({group: labels[g], g, ...zeroBin, share: useW && h.weighted[g] ? h.weighted[g].zeros : (h.zeros[g] ?? 0) / n, count: h.zeros[g] ?? 0, zero: true});
     const s = block.summary?.[g];
     const m = useW && s?.weighted_median != null ? s.weighted_median : s?.median;
-    if (m != null) meds.push({group: labels[g], g, median: m, x: h.log && m <= 0 ? Math.sqrt(zeroBin ? zeroBin.x1 * zeroBin.x2 : edges[0]) : Math.min(m, h.clip)});
+    if (m != null) meds.push({group: labels[g], g, median: m, x: zeroBar && m <= 0 ? (zeroMid ?? edges[0]) : Math.min(m, h.clip)});
   }
   if (!rows.length) return html`<p class="caption">No data yet.</p>`;
   const domain = groups.map((g) => labels[g]);
   const range = groups.map((g) => GROUP_COLORS[g]);
   const lo = zeroBin ? zeroBin.x1 : edges[0], hi = edges[nb];
+  // The y axis follows the binned values; a zero bar taller than that is clamped (drawn translucent) and its
+  // true share goes into the facet label, so a feature most posts lack still shows the shape among the rest.
+  const yMax = Math.max(1e-6, ...rows.filter((d) => !d.zero).map((d) => d.share)) * 1.1;
+  for (const d of rows) if (d.zero && d.share > yMax) { d.trueShare = d.share; d.share = yMax; d.clamped = true; }
+  const zeroShare = {};
+  for (const d of rows) if (d.zero) zeroShare[d.group] = d.trueShare ?? d.share;
+  const facetLabel = (g) => zeroShare[g] != null ? `${g} · ${(100 * zeroShare[g]).toFixed(0)}% none` : g;
   let x;
   if (h.log) {
     const ticks = [];
     for (let e = Math.ceil(Math.log10(edges[0])); 10 ** e <= hi; e++) for (const m of (Math.log10(hi / edges[0]) < 2.5 ? [1, 2, 5] : [1])) if (10 ** e * m >= edges[0] && 10 ** e * m <= hi) ticks.push(10 ** e * m);
     x = {type: "log", domain: [lo, hi], label: block.label, ticks, tickFormat: d3format, grid: true};
   } else {
-    x = {domain: [lo, hi], label: block.label, grid: true};
+    x = {domain: [lo, hi], label: block.label, grid: true, ticks: d3ticks(edges[0], hi, 8).filter((t) => t >= edges[0])};
   }
   const fv = (v) => h.integer ? Math.round(v).toLocaleString() : fmt(v);
   // Median labels sit to the right of the rule unless the rule is in the right third, where the facet label lives.
   const frac = (v) => h.log ? Math.log(v / lo) / Math.log(hi / lo) : (v - lo) / (hi - lo);
   const right = (v) => frac(v) > 0.66;
+  const medLabel = (d) => `median ${h.integer && Number.isInteger(d.median) ? d.median.toLocaleString() : h.integer ? d.median.toFixed(1) : fmt(d.median)}`;
+  const shareOf = (d) => d.trueShare ?? d.share;
   const fmtRange = (d) => d.zero ? "exactly 0" : d.last && d.overflow ? `${fv(d.x1)} and above` : h.integer ? (d.x2 - d.x1 <= 1 ? fv(d.x1) : `${fv(d.x1)} – ${fv(d.x2 - 1)}`) : `${fv(d.x1)} – ${fv(d.x2)}`;
   // Plot leaves the first tick of a log axis unlabelled, so the zero bin's label is drawn as a text mark under the last facet.
-  const zeroLabel = zeroBin ? [Plot.text([{x: Math.sqrt(zeroBin.x1 * zeroBin.x2), group: domain[domain.length - 1]}], {x: "x", fy: "group", frameAnchor: "bottom", dy: 16, text: () => "0", fontSize: 10, fill: "currentColor"})] : [];
+  const zeroLabel = zeroBin ? [Plot.text([{x: zeroMid, group: domain[domain.length - 1]}], {x: "x", fy: "group", frameAnchor: "bottom", dy: 16, text: () => "0", fontSize: 10, fill: "currentColor"})] : [];
   return Plot.plot({
     width, height: 30 + facetHeight * domain.length + 30, marginLeft: 44, marginRight: 70, marginBottom: 34,
-    x, y: {label: useW ? "Weighted share ↑" : "Share of group ↑", tickFormat: ".0%", grid: true, nice: true},
+    x, y: {label: useW ? "Weighted share ↑" : "Share of group ↑", tickFormat: ".0%", grid: true, domain: [0, yMax]},
     fy: {domain, label: null, axis: null, padding: 0.12},
     color: {domain, range},
     marks: [
-      Plot.rectY(rows, {x1: "x1", x2: "x2", y: "share", fy: "group", fill: "group", inset: 1, rx: 2,
-        title: (d) => `${d.group}\n${fmtRange(d)}: ${(100 * d.share).toFixed(1)}% (${d.count.toLocaleString()} posts${d.last && d.overflow ? `, ${d.overflow} above ${fmt(d.x2)}` : ""})`}),
+      Plot.rectY(rows, {x1: "x1", x2: "x2", y: "share", fy: "group", fill: "group", inset: 1, rx: 2, fillOpacity: (d) => (d.last && d.overflow) || d.clamped ? 0.45 : 1,
+        title: (d) => `${d.group}\n${fmtRange(d)}: ${(100 * shareOf(d)).toFixed(1)}% (${d.count.toLocaleString()} posts${d.last && d.overflow ? `, ${d.overflow} above ${fmt(d.x2)}` : ""}${d.clamped ? "; bar cut to fit" : ""})`}),
       Plot.ruleX(meds, {x: "x", fy: "group", stroke: "var(--theme-foreground)", strokeWidth: 1.5}),
-      Plot.text(meds, {x: "x", fy: "group", frameAnchor: "top", dy: 2, dx: (d) => right(d.x) ? -4 : 4, textAnchor: (d) => right(d.x) ? "end" : "start", text: (d) => `median ${h.integer && Number.isInteger(d.median) ? d.median.toLocaleString() : h.integer ? d.median.toFixed(1) : fmt(d.median)}`, fill: "var(--theme-foreground)", fontSize: 11}),
-      Plot.text(domain.map((d) => ({group: d})), {fy: "group", frameAnchor: "top-right", dy: 2, text: "group", fill: "var(--theme-foreground-muted)", fontSize: 11}),
+      Plot.text(meds.filter((d) => !right(d.x)), {x: "x", fy: "group", frameAnchor: "top", dy: 2, dx: 4, textAnchor: "start", text: medLabel, fill: "var(--theme-foreground)", fontSize: 11}),
+      Plot.text(meds.filter((d) => right(d.x)), {x: "x", fy: "group", frameAnchor: "top", dy: 2, dx: -4, textAnchor: "end", text: medLabel, fill: "var(--theme-foreground)", fontSize: 11}),
+      Plot.text(domain.map((d) => ({group: d})), {fy: "group", frameAnchor: "top-right", dy: 2, text: (d) => facetLabel(d.group), fill: "var(--theme-foreground-muted)", fontSize: 11}),
       Plot.ruleY([0]),
       ...zeroLabel
     ]

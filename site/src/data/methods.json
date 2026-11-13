@@ -1222,19 +1222,27 @@
 "id": 108,
 "stage": "export",
 "started_at": "2026-11-13T15:25:01+00:00",
+"finished_at": "2026-11-13T15:31:49+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 109,
+"stage": "export",
+"started_at": "2026-11-13T16:14:14+00:00",
 "finished_at": null,
 "status": "running",
 "counts": {}
 }
 ],
 "requests": {
-"200": 104466,
-"404": 19520,
+"200": 104940,
+"404": 19523,
 "451": 1361,
 "0": 15,
 "400": 4095,
 "403": 12,
 "429": 1
 },
-"request_total": 129470
+"request_total": 129947
 }

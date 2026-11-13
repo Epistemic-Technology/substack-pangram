@@ -31,7 +31,7 @@ The plot on the main Comparisons page. For every share of posts from 0% to 100%,
 
 <h3 id="histogram">Histogram</h3>
 
-The plot on the histograms page. Values are counted into bins along the axis and each bin's bar shows how many posts fell in it. Here bar height is the share of the group rather than the raw count, so a group of 1,370 posts and one of 2,600 read on the same vertical scale. The bins are shared across groups, so bars line up. A bar at the far left labelled 0 holds the posts that score exactly zero, and the right-most bin absorbs everything above the 99th percentile of all posts together so that one extreme post does not flatten the rest.
+The plot on the histograms page. Values are counted into bins along the axis and each bin's bar shows how many posts fell in it. Here bar height is the share of the group rather than the raw count, so a group of 1,370 posts and one of 2,600 read on the same vertical scale. The bins are shared across groups, so bars line up. A bar at the far left labelled 0 holds the posts that score exactly zero, so the first real bin is not swamped by them. The axis stops at the 95th percentile of all posts together for rates and the 99th for counts, and the translucent right-most bar absorbs everything beyond, so that one extreme post does not flatten the rest; its tooltip gives the count.
 
 <h3 id="log_axis">Logarithmic axis</h3>
 

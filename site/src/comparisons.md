@@ -105,14 +105,14 @@ display(categoryShareChart(t.categories, {width: Math.min(width, 640), minPosts:
 display(strataSummary(c.post_level.variables, PL, {width}));
 ```
 
-<div class="caption">For every post-level variable, the overall human-versus-AI δ (grey) beside the within-topic δ (black): Cliff's δ computed only over pairs of posts whose publications share a category, each category weighted by its number of pairs. Bars are 95% bootstrap intervals for the within-topic figure. Where the two dots sit close together, topic mix does not explain the effect. Exploratory, outside the correction family.</div>
+<div class="caption">For every post-level variable, the overall human-versus-AI δ (hollow ring) beside the within-topic δ (black dot): Cliff's δ computed only over pairs of posts whose publications share a category, each category weighted by its number of pairs. Bars are 95% bootstrap intervals for the within-topic figure. Where the two dots sit close together, topic mix does not explain the effect. Exploratory, outside the correction family.</div>
 
 ```js
 for (const v of primaries) display(forestPlot(v, {width: Math.min(width, 560)}));
 for (const v of c.post_level.variables.filter((x) => ["first_person_per_k", "title_words", "mattr", "exclamation_per_k"].includes(x.key))) display(forestPlot(v, {width: Math.min(width, 560)}));
 ```
 
-<div class="caption">Per-category δ for the primary variables and the four largest text effects, for categories with at least ${t.strata_min} human and ${t.strata_min} AI posts. The dashed line is the pooled within-topic δ; counts are human/AI posts. A dark point has an interval that excludes zero.</div>
+<div class="caption">Per-category δ for the primary variables and the four largest text effects, for categories with at least ${t.strata_min} human and ${t.strata_min} AI posts. The dashed line is the pooled within-topic δ; bars are 95% bootstrap intervals; counts are human/AI posts.</div>
 
 ## Judged features
 

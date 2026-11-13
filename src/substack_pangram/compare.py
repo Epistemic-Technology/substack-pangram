@@ -185,14 +185,17 @@ def per_stratum(by_stratum: dict[str, tuple[np.ndarray, np.ndarray]], rng: np.ra
     return out
 
 
-HIST_BINS = 24
+HIST_BINS = 24            # log-spaced bins for count variables
+HIST_BINS_LINEAR = 40     # finer bins for rates and ratios on a linear axis
+HIST_CLIP_LINEAR = 0.95   # linear variables stop at the pooled 95th percentile (counts keep the 99th)
 
 
 def _histogram(arrays: dict[str, np.ndarray], log: bool, warr: dict[str, np.ndarray] | None = None, bins: int = HIST_BINS, clip_q: float = 0.99,
-               edges: list[float] | None = None, pool: list[str] | None = None) -> dict[str, Any] | None:
-    """Shared-bin histogram across groups. Values above the pooled 99th percentile are lumped into the last bin
-    (reported as ``overflow``) so a few extreme posts do not flatten the rest. For log variables the bins are
-    log-spaced over the positive values and zeros are counted separately, since they cannot sit on a log axis.
+               edges: list[float] | None = None, pool: list[str] | None = None, zero_bar_hint: bool = False) -> dict[str, Any] | None:
+    """Shared-bin histogram across groups. Values above a pooled upper quantile (the 99th for counts on a log
+    axis, the 95th for rates on a linear one) are lumped into the last bin, reported as ``overflow``, so a few
+    extreme posts do not flatten the rest. Zeros get a bar of their own whenever they are at least 1% of the
+    pooled values (always on a log axis, where zero has no place), so the first bin holds small positives only.
     ``edges`` reuses bins from another histogram (a facet on the same axes as the whole); ``pool`` names the
     groups whose values choose the bins (the labelled populations, not the extra groups)."""
     pooled_groups = pool or list(arrays)
@@ -202,15 +205,20 @@ def _histogram(arrays: dict[str, np.ndarray], log: bool, warr: dict[str, np.ndar
         integer = bool(np.all(np.equal(np.mod(edges, 1), 0))) and bool(np.all(np.equal(np.mod(pooled, 1), 0))) if pooled.size else True
         hi = float(edges[-1])
         bins = len(edges) - 1
-        out: dict[str, Any] = {"edges": [float(e) for e in edges], "log": log, "integer": integer, "clip": hi, "counts": {}, "zeros": {}, "overflow": {}}
+        zero_bar = log or bool(zero_bar_hint)
+        out: dict[str, Any] = {"edges": [float(e) for e in edges], "log": log, "integer": integer, "zero_bar": zero_bar, "clip": hi, "counts": {}, "zeros": {}, "overflow": {}}
         if warr:
             out["weighted"] = {}
-        _hist_fill(out, arrays, edges, log, hi, bins, warr)
+        _hist_fill(out, arrays, edges, zero_bar, hi, bins, warr)
         return out
     if pooled.size < 10:
         return None
+    if not log:
+        clip_q = HIST_CLIP_LINEAR
+        bins = HIST_BINS_LINEAR
     hi = float(np.quantile(pooled, clip_q))
     integer = bool(np.all(np.equal(np.mod(pooled, 1), 0)))
+    zero_bar = log or bool((pooled <= 0).mean() >= 0.01)
     if log:
         pos = pooled[pooled > 0]
         if pos.size < 10:
@@ -223,39 +231,48 @@ def _histogram(arrays: dict[str, np.ndarray], log: bool, warr: dict[str, np.ndar
             edges = np.unique(np.ceil(edges))
             hi = float(edges[-1])
     else:
-        lo = float(pooled.min())
-        if hi <= lo:
+        body_all = pooled[pooled > 0] if zero_bar else pooled
+        lo = 0.0 if zero_bar else float(pooled.min())
+        if body_all.size < 10 or hi <= lo:
             return None
-        edges = np.linspace(lo, hi, bins + 1)
+        hi = max(hi, float(np.quantile(body_all, 0.5)))   # never clip below the positive median
+        if integer and hi - lo <= bins:
+            edges = np.arange(math.floor(lo), math.ceil(hi) + 1, dtype=float)   # one unit per bin
+        elif integer:
+            edges = np.unique(np.round(np.linspace(lo, hi, bins + 1)))
+        else:
+            edges = np.linspace(lo, hi, bins + 1)
+        hi = float(edges[-1])
     bins = len(edges) - 1
-    out = {"edges": [float(e) for e in edges], "log": log, "integer": integer, "clip": hi, "counts": {}, "zeros": {}, "overflow": {}}
+    out = {"edges": [float(e) for e in edges], "log": log, "integer": integer, "zero_bar": zero_bar, "clip": hi, "counts": {}, "zeros": {}, "overflow": {}}
     if warr:
         out["weighted"] = {}
-    _hist_fill(out, arrays, edges, log, hi, bins, warr)
+    _hist_fill(out, arrays, edges, zero_bar, hi, bins, warr)
     return out
 
 
-def _hist_fill(out: dict[str, Any], arrays: dict[str, np.ndarray], edges: np.ndarray, log: bool, hi: float, bins: int, warr: dict[str, np.ndarray] | None) -> None:
+def _hist_fill(out: dict[str, Any], arrays: dict[str, np.ndarray], edges: np.ndarray, zero_bar: bool, hi: float, bins: int, warr: dict[str, np.ndarray] | None) -> None:
     for g, a in arrays.items():
         if not a.size:
             out["counts"][g] = [0] * bins
             out["zeros"][g] = 0
             out["overflow"][g] = 0
             continue
-        body = a[a > 0] if log else a
-        out["zeros"][g] = int((a <= 0).sum()) if log else 0
+        body = a[a > 0] if zero_bar else a
+        out["zeros"][g] = int((a <= 0).sum()) if zero_bar else 0
         out["overflow"][g] = int((body > hi).sum())
         clipped = np.minimum(body, hi)
         out["counts"][g] = [int(c) for c in np.histogram(clipped, bins=edges)[0]]
         if warr and warr.get(g) is not None and warr[g].size == a.size:
-            w = warr[g][a > 0] if log else warr[g]
+            w = warr[g][a > 0] if zero_bar else warr[g]
             wc = np.histogram(clipped, bins=edges, weights=w)[0]
             tot = float(warr[g].sum()) or 1.0
-            out["weighted"][g] = {"shares": [float(c) / tot for c in wc], "zeros": float(warr[g][a <= 0].sum()) / tot if log else 0.0}
+            out["weighted"][g] = {"shares": [float(c) / tot for c in wc], "zeros": float(warr[g][a <= 0].sum()) / tot if zero_bar else 0.0}
 
 
 def numeric_block(values: dict[str, list[float]], groups: list[str], rng: np.random.Generator, weights: dict[str, list[float]] | None = None, log: bool = False,
-                  extra_groups: list[str] | None = None, edges: list[float] | None = None, b_delta: int = B_DELTA, exploratory: bool = False) -> dict[str, Any]:
+                  extra_groups: list[str] | None = None, edges: list[float] | None = None, b_delta: int = B_DELTA, exploratory: bool = False,
+                  zero_bar: bool = False) -> dict[str, Any]:
     """Summaries and tests for one variable. ``groups`` are compared pairwise (and gated by Kruskal-Wallis);
     ``extra_groups`` get a summary, a histogram row and uncorrected comparisons against each group, but no place
     in the test family. ``exploratory`` marks every pairwise result as such (facets, out-of-family repeats)."""
@@ -266,7 +283,7 @@ def numeric_block(values: dict[str, list[float]], groups: list[str], rng: np.ran
     out: dict[str, Any] = {
         "summary": {g: _median_ci(arrays[g], rng, warr.get(g) if weights else None) for g in all_groups},
         "quantiles": {g: _quantiles(arrays[g]) for g in all_groups},
-        "histogram": _histogram(arrays, log, warr or None, edges=edges, pool=groups),
+        "histogram": _histogram(arrays, log, warr or None, edges=edges, pool=groups, zero_bar_hint=zero_bar),
     }
     present = [g for g in groups if arrays[g].size >= 3]
     if len(present) >= 3:
@@ -570,7 +587,8 @@ def _build(ctx: Ctx) -> dict[str, Any]:
         blk["by_category"] = {}
         for cat in big_cats:
             cv = {g: [d[v["key"]] for d in rows if d["category"] == cat and d["population"] == g] for g in POPS + EXTRA_GROUPS}
-            cb = numeric_block(cv, POPS, rng, log=bool(v.get("log")), extra_groups=EXTRA_GROUPS, edges=edges, b_delta=B_DELTA_CAT, exploratory=True)
+            cb = numeric_block(cv, POPS, rng, log=bool(v.get("log")), extra_groups=EXTRA_GROUPS, edges=edges, b_delta=B_DELTA_CAT, exploratory=True,
+                               zero_bar=bool(blk["histogram"] and blk["histogram"].get("zero_bar")))
             cb.pop("quantiles", None)
             blk["by_category"][cat] = cb
         # Holding topic fixed: human vs AI within each publication category (exploratory, outside the family).

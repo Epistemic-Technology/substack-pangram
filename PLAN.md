@@ -175,8 +175,9 @@ none labels. Subscriber growth is deferred until profiles can be re-fetched (abo
   Business/Technology/Finance are majority fully-AI posts; Literature/Art/Humor under 11%. Sentence-level
   features keep their effect within topic; formatting features roughly halve; word count vanishes.
 - Histograms page (added 2026-11-13): `site/src/comparisons-histograms.md` repeats every numeric test as
-  per-group histograms on shared bins from the export (`compare.py _histogram`: 24 bins, log-spaced for log
-  variables with zeros as a separate bar, pooled 99th percentile as the last bin; integer bins for counts). The
+  per-group histograms on shared bins from the export (`compare.py _histogram`: counts on a log axis with 24
+  log-spaced integer bins to the pooled 99th percentile; rates on a linear axis with 40 bins to the pooled 95th
+  percentile; zeros as a separate bar whenever they are 1%+ of values; the overflow bar drawn translucent). The
   quantile-curve page is kept as is.
 - Public posts only (2026-11-13): population restricted to `audience = everyone` (scope.py `in_population`).
   664 paywalled/subscriber-only posts since the cutoff are listed as out of scope; the Paywall comparison was
