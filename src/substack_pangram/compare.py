@@ -47,9 +47,9 @@ PRIMARY = {("wordcount", "post"), ("reactions", "post"), ("rate_after", "publica
 
 POST_VARS: list[dict[str, Any]] = [
     {"key": "wordcount", "label": "Word count", "scope": "all", "log": True},
-    {"key": "reactions", "label": "Reactions per post", "scope": "engagement", "log": True},
-    {"key": "comments", "label": "Comments per post", "scope": "engagement", "log": True},
-    {"key": "restacks", "label": "Restacks per post", "scope": "engagement", "log": True},
+    {"key": "reactions", "label": "Reactions per post", "scope": "engagement"},   # linear, one bin per count (2026-11-13)
+    {"key": "comments", "label": "Comments per post", "scope": "engagement"},
+    {"key": "restacks", "label": "Restacks per post", "scope": "engagement"},
     {"key": "reactions_per_k_subs", "label": "Reactions per 1,000 subscribers", "scope": "engagement_subs", "log": True},
     {"key": "mean_sentence_words", "label": "Mean sentence length (words)", "scope": "text"},
     {"key": "cv_sentence_words", "label": "Sentence-length variation (CV)", "scope": "text"},
@@ -232,7 +232,7 @@ def _histogram(arrays: dict[str, np.ndarray], log: bool, warr: dict[str, np.ndar
             hi = float(edges[-1])
     else:
         body_all = pooled[pooled > 0] if zero_bar else pooled
-        lo = 0.0 if zero_bar else float(pooled.min())
+        lo = (1.0 if integer else 0.0) if zero_bar else float(pooled.min())   # integer counts: first bin starts at 1
         if body_all.size < 10 or hi <= lo:
             return None
         hi = max(hi, float(np.quantile(body_all, 0.5)))   # never clip below the positive median

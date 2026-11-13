@@ -176,7 +176,8 @@ none labels. Subscriber growth is deferred until profiles can be re-fetched (abo
   features keep their effect within topic; formatting features roughly halve; word count vanishes.
 - Histograms (added 2026-11-13, merged into the single Comparisons page the same day; the quantile-curve
   cards are gone): every numeric test drawn as per-group histograms on shared bins from the export (`compare.py _histogram`: counts on a log axis with 24
-  log-spaced integer bins to the pooled 99th percentile; rates on a linear axis with 40 bins to the pooled 95th
+  log-spaced integer bins to the pooled 99th percentile (word count, reactions per 1,000 subscribers; reactions,
+  comments and restacks moved to a linear axis with one bin per count on 2026-11-13); rates on a linear axis with 40 bins to the pooled 95th
   percentile; zeros as a separate bar whenever they are 1%+ of values, clamped to the non-zero scale with the
   share in the row label; the overflow bar drawn translucent).
 - Public posts only (2026-11-13): population restricted to `audience = everyone` (scope.py `in_population`).
