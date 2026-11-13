@@ -1,21 +1,31 @@
-// Dock page-specific controls in the left sidebar, under the active page's entry. The table of contents is
-// moved there by a small script in the site head (observablehq.config.js); pages with a topic selector call
-// dock() with it so the control sits above the contents and stays in view while the page scrolls.
+// Page-specific controls in the left sidebar: a panel at the bottom of the navigation, titled with the page's
+// name, holding the topic selector (pages that have one) and the table of contents (moved there by the head
+// script in observablehq.config.js). Docking is keyed, so a re-run of a code block replaces rather than adds.
 export function dockContainer() {
-  const li = document.querySelector("#observablehq-sidebar .observablehq-link-active");
-  if (!li) return null;
-  let d = li.querySelector(":scope > .sidebar-dock");
+  const sb = document.querySelector("#observablehq-sidebar");
+  if (!sb) return null;
+  let d = sb.querySelector(":scope > .sidebar-dock");
   if (!d) {
     d = document.createElement("div");
     d.className = "sidebar-dock";
-    li.appendChild(d);
+    const title = document.createElement("div");
+    title.className = "dock-title";
+    title.textContent = `This page: ${sb.querySelector(".observablehq-link-active a")?.textContent?.trim() ?? document.title.split(" | ")[0]}`;
+    d.appendChild(title);
+    sb.appendChild(d);
   }
   return d;
 }
 
-export function dock(node, {first = true} = {}) {
+export function dock(node, {key = "control"} = {}) {
   const d = dockContainer();
-  if (!d) return node;   // no sidebar (narrow layouts before the drawer exists): leave the node in the page
-  if (first) d.prepend(node); else d.appendChild(node);
+  if (!d) return node;   // no sidebar: leave the node in the page
+  node.dataset.dockKey = key;
+  const old = d.querySelector(`[data-dock-key="${key}"]`);
+  if (old) old.replaceWith(node);
+  else {
+    const toc = d.querySelector("#observablehq-toc");
+    if (toc) d.insertBefore(node, toc); else d.appendChild(node);
+  }
   return null;
 }

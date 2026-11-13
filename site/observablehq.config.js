@@ -17,7 +17,7 @@ export default {
     {name: "Methods", path: "/methods"},
     {name: "Statistical glossary", path: "/glossary"}
   ],
-  head: '<script type="module">addEventListener("DOMContentLoaded", () => { const toc = document.querySelector("#observablehq-toc"); const li = document.querySelector("#observablehq-sidebar .observablehq-link-active"); if (!toc || !li) return; let d = li.querySelector(":scope > .sidebar-dock"); if (!d) { d = document.createElement("div"); d.className = "sidebar-dock"; li.appendChild(d); } d.appendChild(toc); });</script><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%23eb6834%22/></svg>">',
+  head: '<script type="module">addEventListener("DOMContentLoaded", () => { const toc = document.querySelector("#observablehq-toc"); const sb = document.querySelector("#observablehq-sidebar"); if (!toc || !sb) return; let d = sb.querySelector(":scope > .sidebar-dock"); if (!d) { d = document.createElement("div"); d.className = "sidebar-dock"; const t = document.createElement("div"); t.className = "dock-title"; t.textContent = "This page: " + (sb.querySelector(".observablehq-link-active a")?.textContent?.trim() ?? document.title.split(" | ")[0]); d.appendChild(t); sb.appendChild(d); } d.appendChild(toc); });</script><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%23eb6834%22/></svg>">',
   root: "src",
   theme: ["air", "near-midnight"],
   toc: {label: "On this page", show: true},
