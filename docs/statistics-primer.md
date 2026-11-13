@@ -198,6 +198,20 @@ and pairwise tests are recomputed on that category's posts, with fewer bootstrap
 status "exploratory": each is a repeat of an already-asked question on a subset, and across 28 categories and
 30 variables there are far too many to correct. Facets are for looking, not for testing.
 
+## 9e. Vocabulary at two scales
+
+MATTR (section 2 of the Methods page) measures variety within 100-word stretches. Three further measures ask
+about vocabulary at larger scales, all exploratory and all on cleaned tokens (lower-cased runs of letters).
+
+Within a post: MATTR over a 300-word window, and the coverage share, the share of a post's words among its own
+group's 2,000 commonest. Across a group: a rarefaction curve (posts drawn in random order, distinct words
+against words drawn, averaged over 20 orders, read at the smallest group's total so that groups of different
+size compare at equal size); the mean pairwise Jaccard overlap of post vocabularies on each post's first 300
+words; and, for fully human against fully AI, the words with the largest smoothed log2 ratio of rates per
+million, subject to a floor of 1% of the two groups' posts so that rare words do not dominate. The last is
+drawn as a word cloud, which is a ranking made visual, not a test; the table beneath it carries the numbers.
+Topic drives much of the pooled word list, so it is also computed within each large category.
+
 ## 10. Many tests at once: the multiple-comparisons problem and Benjamini-Hochberg
 
 If you run twenty tests on data where nothing is going on, you expect one of them to come out

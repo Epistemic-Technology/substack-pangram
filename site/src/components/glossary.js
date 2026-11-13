@@ -33,6 +33,10 @@ export const TERMS = {
   auc: {name: "AUC", short: "Area under the ROC curve: the probability that the model scores a random AI post above a random human post. 0.5 is coin-flipping; 1 is perfect separation."},
   cross_validation: {name: "Cross-validation", short: "Fit the model on four-fifths of the posts and score the remaining fifth, five times over, so every post is scored by a model that never saw it."},
   standardised: {name: "Standardised", short: "Each feature shifted and scaled to mean 0 and spread 1, so coefficients can be compared across features measured in different units."},
+  rarefaction: {name: "Rarefaction curve", short: "Distinct words plotted against words drawn, with posts added in random order. It compares vocabulary size between groups of different size by reading both at the same number of words."},
+  jaccard: {name: "Jaccard overlap", short: "Shared words divided by all words either post uses, for a pair of posts; averaged over every pair in a group it says how much the group's posts draw on the same words."},
+  coverage: {name: "Coverage share", short: "The share of a post's words that are among its group's 2,000 commonest words. High means the post stays within the group's shared stock."},
+  relative_frequency: {name: "log2 rate ratio", short: "How many times commoner a word is in one group than the other, on a log2 scale: +1 is twice as common in human posts, −3 is eight times as common in AI posts. Counts are smoothed by 0.5 so an absent word does not give infinity."},
   circularity: {name: "Circularity", short: "Pangram's label and our text features both come from the text. A feature that differs by label may be one the detector itself reacts to, so it describes the label, not authorship."}
 };
 

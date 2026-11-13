@@ -195,3 +195,10 @@ none labels. Subscriber growth is deferred until profiles can be re-fetched (abo
 - Glossary (2026-11-13): `site/src/glossary.md` ("Statistical glossary") with anchored entries;
   `components/glossary.js` `term(key, label)` renders dotted links with a hover definition, used in result
   tables and page prose.
+- Vocabulary (2026-11-13): `vocab.py` computes at export time, from the stored bodies, MATTR-300 and the
+  coverage share (post-level variables, scope `vocab`), rarefaction curves, pairwise Jaccard overlap and the
+  human-vs-AI relative word lists (floor 1% of posts; 2% within a topic), overall and per large category;
+  Comparisons page "Vocabulary" section with a d3-cloud relative word cloud and table. First numbers: at
+  677k words AI posts have 25.0k distinct words to human posts' 33.1k; AI posts overlap less pairwise (9.5%
+  vs 11.5%); pooled word lists are topic-flavoured (automation, workflows vs gonna, whilst).
+

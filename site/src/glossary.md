@@ -147,6 +147,24 @@ A model scored on the posts it was fitted to looks better than it is. So the lab
 
 Area under the ROC curve: the probability that the model scores a random AI post above a random human post. 0.5 is coin-flipping, 1 is perfect separation. It summarises how well the surface features separate the two labelled groups at all.
 
+## Vocabulary
+
+<h3 id="rarefaction">Rarefaction curve</h3>
+
+The number of distinct words in a body of text grows with its size, quickly at first and then ever more slowly, so two groups of different size cannot be compared on their raw vocabulary counts. A rarefaction curve draws posts from a group in random order and plots the distinct words seen so far against the words read so far, averaged over many random orders. Two groups can then be read at the same number of words. A lower curve is a smaller working vocabulary: the same amount of text, fewer different words. The curves stop at the smallest group's total, since beyond it there is nothing to compare.
+
+<h3 id="jaccard">Jaccard overlap</h3>
+
+For two posts, the words they share divided by the words either uses: 0 if they have no word in common, 1 if their vocabularies are identical. Averaged over every pair of posts in a group it measures how much the group's posts draw on the same words. It is computed on each post's first 300 words so that longer posts do not overlap more just by being longer. The interval reported bootstraps each post's mean overlap with the others, which treats the pairs as independent when they are not; read it as a rough guide.
+
+<h3 id="coverage">Coverage share</h3>
+
+The share of a post's words that are among its own group's 2,000 commonest words. A high share means the post stays within the group's shared stock; a low one means it reaches outside it. Each group's list is computed from that group's posts, so the measure asks how tightly each group's posts cluster around their own common vocabulary.
+
+<h3 id="relative_frequency">log2 rate ratio</h3>
+
+For a word, its rate per million words in one group divided by its rate in the other, on a log2 scale: +1 means twice as common in human posts, −3 means eight times as common in AI posts. Each count has 0.5 added before the ratio so that a word absent from one group gives a large but finite value. Because the ratio is unstable for rare words, only words found in at least 1% of the two groups' posts (2% within a single topic) are ranked, and the word cloud shows the 60 largest ratios on each side.
+
 ## Cautions
 
 <h3 id="circularity">Circularity</h3>

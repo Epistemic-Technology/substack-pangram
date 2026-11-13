@@ -6,7 +6,7 @@ title: Comparisons
 
 ```js
 import {statRow, pct} from "./components/charts.js";
-import {histogramCard, categoricalCard, deltaSummary, agreementTable, categoryShareChart, strataSummary, facetBlock, looksLikeCard, badge, fmt, fmtP} from "./components/compare.js";
+import {histogramCard, categoricalCard, deltaSummary, agreementTable, categoryShareChart, strataSummary, facetBlock, looksLikeCard, rarefactionChart, overlapTable, wordCloud, badge, fmt, fmtP} from "./components/compare.js";
 import {term} from "./components/glossary.js";
 const c = await FileAttachment("./data/comparisons.json").json();
 const POPS = ["human", "mixed", "ai"];
@@ -82,6 +82,58 @@ for (const v of byScope("text")) card(v);
 ```
 
 <div class="caption">For the rarer punctuation and formatting features most posts score zero, and the groups differ as much in whether the feature appears at all as in how often. MATTR is the moving-average type-token ratio over 100-word windows: the share of distinct words, standardised so that it does not fall with length. The listed "AI tell" words are a fixed vocabulary of terms widely reported as over-used by language models; the per-term counts are in the released data.</div>
+
+## Vocabulary
+
+```js
+const vb = facet ? c.vocab.by_category?.[facet] : c.vocab;
+display(statRow([
+  ["Posts with tokens", c.vocab.posts.toLocaleString(), `${(c.vocab.tokens / 1e6).toFixed(1)} million words`],
+  ["Distinct words", c.vocab.vocabulary_size.toLocaleString(), "across every group"],
+  ["Scope", facet ?? "All topics", facet ? "word lists need 2% of the topic's posts" : "word lists need 1% of posts"]
+]));
+```
+
+Vocabulary at two scales. Within a post, MATTR above measures variety over 100-word stretches; here it is repeated with a 300-word window, and beside it the share of each post's words that fall among its own group's 2,000 commonest words, which says how much a post draws on the group's shared stock. Across a group, the questions are how large the vocabulary is at equal corpus size, how much posts overlap with one another, and which words mark each side. All exploratory.
+
+```js
+for (const v of byScope("vocab")) card(v);
+```
+
+<div class="caption">Both are computed from cleaned tokens: lower-cased runs of letters, apostrophes allowed, from the plain text of the body. MATTR-300 has no value for posts under 300 words. A low coverage share means the post reaches outside its group's common vocabulary more often.</div>
+
+### Vocabulary size at equal corpus size
+
+```js
+display(vb ? rarefactionChart(vb.rarefaction, GROUPS, PL, {width: W}) : html`<p class="caption">Not enough posts in this topic.</p>`);
+```
+
+<div class="caption">A ${term("rarefaction")} curve: posts are drawn in random order and the number of distinct words seen is plotted against the number of words drawn, averaged over ${20} orders with the band showing their spread. Groups of different size are compared where the curves end, at the smallest group's total. A lower curve is a smaller working vocabulary: the same amount of text, fewer different words.</div>
+
+### How much posts share with one another
+
+```js
+display(vb ? overlapTable(vb.jaccard, GROUPS, PL) : html``);
+```
+
+<div class="caption">For every pair of posts in a group, the Jaccard overlap of the vocabularies of their first 300 words (shared words divided by all words either uses), averaged over all pairs. Higher means posts in the group draw on more of the same words. The interval bootstraps each post's mean overlap, a rough guide since pairs are not independent.</div>
+
+### Words that mark a side
+
+```js
+display(vb?.clouds ? wordCloud(vb.clouds, {width: W}) : html`<p class="caption">Not enough posts in this topic.</p>`);
+```
+
+```js
+if (vb?.clouds) display(Inputs.table(vb.clouds.a_words.map((d) => ({...d, side: "human"})).concat(vb.clouds.b_words.map((d) => ({...d, side: "AI"}))), {
+  columns: ["word", "side", "log2_ratio", "rate_a", "rate_b", "share_a", "share_b"],
+  header: {word: "Word", side: "Favours", log2_ratio: "log2 ratio (human / AI)", rate_a: "Per million, human", rate_b: "Per million, AI", share_a: "Share of human posts", share_b: "Share of AI posts"},
+  format: {log2_ratio: (x) => x.toFixed(2), rate_a: (x) => x.toFixed(0), rate_b: (x) => x.toFixed(0), share_a: (x) => `${(100 * x).toFixed(0)}%`, share_b: (x) => `${(100 * x).toFixed(0)}%`},
+  sort: "log2_ratio", reverse: true, rows: 12
+}));
+```
+
+<div class="caption">Green words are much commoner in fully human posts, red words in fully AI posts; size is the magnitude of the ${term("relative_frequency", "log2 ratio")} of rates per million words. Only words found in at least ${vb?.clouds?.min_docs ?? "–"} of the two groups' posts qualify, which keeps out words that are merely rare; ${(vb?.clouds?.candidates ?? 0).toLocaleString()} words passed. Hover a word for its rates and how many posts use it. Topic drives much of this list when all topics are pooled: choose a topic above to see the words that separate the two groups within it.</div>
 
 ## Does a post look like AI? One score from all the text features
 

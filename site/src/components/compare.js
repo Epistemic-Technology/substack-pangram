@@ -1,9 +1,11 @@
 // Charts and tables for the Comparisons page (histogram cards, category charts, judge tables). Data shape: see
 // src/substack_pangram/compare.py.
 import * as Plot from "npm:@observablehq/plot";
-import {html} from "npm:htl";
+import {html, svg} from "npm:htl";
 import {term} from "./glossary.js";
 import {ticks as d3ticks} from "npm:d3-array";
+import {scaleSqrt} from "npm:d3-scale";
+import cloud from "npm:d3-cloud@1.2.7";
 
 export const GROUP_COLORS = {
   human: "var(--band-fully-human)", mixed: "var(--band-partially-ai)", ai: "var(--band-fully-ai)",
@@ -251,4 +253,62 @@ export function histogramCard(block, groups, labels, opts = {}) {
       <div>${resultTable(block, groups, labels, opts)}</div>
     </div>
   </div>`;
+}
+
+// ---- Vocabulary (data shape: src/substack_pangram/vocab.py)
+
+// Distinct words against words drawn, one line per group with its 95% band over random post orders. The x axis
+// is logarithmic because the checkpoints are geometric; every group stops at the smallest group's total.
+export function rarefactionChart(raref, groups, labels, {width = 640, height = 300} = {}) {
+  const pts = raref?.checkpoints ?? [];
+  const rows = [], bands = [];
+  for (const g of groups) {
+    const c = raref?.curves?.[g];
+    if (!c) continue;
+    pts.forEach((x, i) => { rows.push({group: labels[g], g, x, y: c.mean[i]}); bands.push({group: labels[g], g, x, lo: c.lo[i], hi: c.hi[i]}); });
+  }
+  if (!rows.length) return html`<p class="caption">Not enough posts for a curve yet.</p>`;
+  const domain = groups.filter((g) => raref.curves[g]).map((g) => labels[g]);
+  const range = groups.filter((g) => raref.curves[g]).map((g) => GROUP_COLORS[g]);
+  return Plot.plot({
+    width, height, marginLeft: 54, marginRight: 110,
+    x: {type: "log", label: "Words drawn →", tickFormat: "~s", grid: true},
+    y: {label: "Distinct words ↑", tickFormat: "~s", grid: true},
+    color: {domain, range, legend: true},
+    marks: [
+      Plot.areaY(bands, {x: "x", y1: "lo", y2: "hi", fill: "group", fillOpacity: 0.15}),
+      Plot.lineY(rows, {x: "x", y: "y", stroke: "group", strokeWidth: 2}),
+      Plot.text(rows.filter((d, i, a) => d.x === pts[pts.length - 1]), {x: "x", y: "y", text: (d) => `${d.group} ${Math.round(d.y).toLocaleString()}`, textAnchor: "start", dx: 6, fill: "group", fontSize: 11}),
+      Plot.tip(rows, Plot.pointer({x: "x", y: "y", stroke: "group", title: (d) => `${d.group}\n${d.x.toLocaleString()} words drawn: ${Math.round(d.y).toLocaleString()} distinct`}))
+    ]
+  });
+}
+
+// Mean pairwise overlap of post vocabularies per group, with its rough interval.
+export function overlapTable(jac, groups, labels) {
+  const rows = groups.filter((g) => jac?.[g]?.mean != null);
+  if (!rows.length) return html`<p class="caption">Not enough posts yet.</p>`;
+  return html`<table class="results">
+    <thead><tr><th>Group</th><th>Posts</th><th>Mean overlap (${term("jaccard", "Jaccard")})</th><th>95% interval</th></tr></thead>
+    <tbody>${rows.map((g) => html`<tr><td><span class="swatch" style="background:${GROUP_COLORS[g]}"></span>${labels[g]}</td><td>${jac[g].n.toLocaleString()}</td><td>${(100 * jac[g].mean).toFixed(2)}%</td><td class="muted">${(100 * jac[g].ci[0]).toFixed(2)}–${(100 * jac[g].ci[1]).toFixed(2)}%</td></tr>`)}</tbody>
+  </table>`;
+}
+
+// Relative word cloud: words that are much commoner in fully human posts (green) or fully AI posts (red),
+// sized by the magnitude of the log2 rate ratio. Laid out with d3-cloud; the table under it is the accessible
+// view with the exact rates.
+export function wordCloud(clouds, {width = 640, height = 380, perSide = 60} = {}) {
+  if (!clouds?.a_words?.length) return html`<p class="caption">No words pass the frequency floor yet.</p>`;
+  const words = clouds.a_words.slice(0, perSide).map((d) => ({...d, side: "human"})).concat(clouds.b_words.slice(0, perSide).map((d) => ({...d, side: "ai"})));
+  const mags = words.map((d) => Math.abs(d.log2_ratio));
+  const size = scaleSqrt().domain([Math.min(...mags), Math.max(...mags)]).range([11, Math.max(28, width / 14)]);
+  let placed = [];
+  cloud().size([width, height]).words(words.map((d) => ({...d, text: d.word, size: size(Math.abs(d.log2_ratio))})))
+    .padding(2).rotate(0).font("sans-serif").fontSize((d) => d.size).random(() => 0.5).on("end", (out) => { placed = out; }).start();
+  const tip = (d) => `${d.word}\n${d.side === "human" ? "human" : "AI"} posts use it ${Math.pow(2, Math.abs(d.log2_ratio)).toFixed(1)}× as often\n${d.rate_a.toFixed(0)} vs ${d.rate_b.toFixed(0)} per million words (human vs AI)\nin ${(100 * d.share_a).toFixed(0)}% of human posts, ${(100 * d.share_b).toFixed(0)}% of AI posts`;
+  return html`<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" style="max-width:100%;height:auto;font-family:sans-serif">
+    <g transform="translate(${width / 2},${height / 2})">
+      ${placed.map((d) => svg`<text x="${d.x}" y="${d.y}" font-size="${d.size}" text-anchor="middle" fill="${d.side === "human" ? GROUP_COLORS.human : GROUP_COLORS.ai}"><title>${tip(d)}</title>${d.text}</text>`)}
+    </g>
+  </svg>`;
 }

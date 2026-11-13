@@ -19,6 +19,7 @@ import numpy as np
 from scipy import stats
 
 from .context import Ctx
+from . import vocab as vocab_mod
 from .judge import QUESTIONS, agreement as judge_agreement, population_of
 from .scope import band
 
@@ -76,6 +77,9 @@ POST_VARS: list[dict[str, Any]] = [
     {"key": "second_person_per_k", "label": "Second-person pronouns per 1,000 words", "scope": "text"},
     {"key": "conj_start_per_k", "label": "Sentences starting And/But/So per 1,000 words", "scope": "text"},
     {"key": "title_words", "label": "Title length (words)", "scope": "titles"},
+    # Vocabulary (computed at export time from the bodies; see vocab.py). Exploratory additions of 2026-11-13.
+    {"key": "mattr_300", "label": "Vocabulary diversity, 300-word window (MATTR)", "scope": "vocab"},
+    {"key": "top_share", "label": "Share of words among the group's 2,000 commonest", "scope": "vocab"},
 ]
 POST_CATS: list[dict[str, Any]] = [
     {"key": "title_colon", "label": "Title contains a colon", "scope": "titles", "cats": ["no", "yes"]},
@@ -363,7 +367,7 @@ def _post_rows(ctx: Ctx, version: str) -> list[dict[str, Any]]:
                COALESCE(NULLIF(p.language, ''), NULLIF(u.language, ''), 'en') AS language,
                u.profile_subscriber_count AS subscribers,
                d.type AS d_type, d.header, d.fraction_ai, d.fraction_ai_assisted, d.fraction_human,
-               b.fetched_at AS body_fetched_at, b.truncated, b.reaction_count AS b_reactions, b.comment_count AS b_comments, b.restack_count AS b_restacks, b.body_words,
+               b.fetched_at AS body_fetched_at, b.truncated, b.raw_ref AS body_raw_ref, b.reaction_count AS b_reactions, b.comment_count AS b_comments, b.restack_count AS b_restacks, b.body_words,
                k.category_name AS category, k.confidence AS category_confidence,
                f.*
         FROM posts p JOIN frame fr ON fr.post_id=p.substack_post_id
@@ -401,7 +405,7 @@ def _post_rows(ctx: Ctx, version: str) -> list[dict[str, Any]]:
 
 def _in_scope(d: dict[str, Any], scope: str) -> bool:
     return {"all": True, "engagement": d["engagement_ok"], "engagement_subs": d["engagement_ok"] and bool(d["subscribers"]),
-            "text": d["has_text"], "titles": d["english"]}[scope]
+            "text": d["has_text"], "titles": d["english"], "vocab": d["has_text"]}[scope]
 
 
 def _pub_rows(ctx: Ctx) -> list[dict[str, Any]]:
@@ -572,6 +576,7 @@ def _build(ctx: Ctx) -> dict[str, Any]:
     labelled = [d for d in posts if d["population"] in POPS]
     cat_counts = Counter(d["category"] for d in labelled if d["category"])
     big_cats = sorted(c for c, n in cat_counts.items() if n >= CATEGORY_MIN_POSTS)
+    vocab = vocab_mod.attach(ctx, posts, POPS + EXTRA_GROUPS, big_cats, rng)   # sets mattr_300 and top_share per post
     post_vars = []
     for v in POST_VARS:
         rows = [d for d in posts if _in_scope(d, v["scope"]) and d.get(v["key"]) is not None]
@@ -580,7 +585,7 @@ def _build(ctx: Ctx) -> dict[str, Any]:
         blk.update({k: v[k] for k in v})
         blk["primary"] = (v["key"], "post") in PRIMARY
         for pw in blk["pairwise"]:
-            if "p" in pw and not blk["primary"]:
+            if "p" in pw and not blk["primary"] and v["scope"] != "vocab":   # vocabulary variables were added after the first results: exploratory
                 family.append((pw, v["key"]))
         # Facets: the same variable within each large publication category, on the same bins (exploratory).
         edges = blk["histogram"]["edges"] if blk.get("histogram") else None
@@ -712,6 +717,10 @@ def _build(ctx: Ctx) -> dict[str, Any]:
         blk["p_adj"] = a
     def finalize(blocks: list[dict[str, Any]]) -> None:
         for blk in blocks:
+            if blk.get("scope") == "vocab":
+                for pw in blk["pairwise"]:
+                    pw["status"] = "exploratory" if "p" in pw else "untested"
+                continue
             if "pairwise" in blk:
                 for pw in blk["pairwise"]:
                     pw["status"] = status_of(pw.get("p"), pw.get("p_adj"), blk["primary"], pw.get("delta_ci"))
@@ -738,6 +747,7 @@ def _build(ctx: Ctx) -> dict[str, Any]:
                        "extra_groups": EXTRA_GROUPS, "categories": big_cats, "category_min_posts": CATEGORY_MIN_POSTS,
                        "variables": post_vars, "categorical": post_cats},
         "looks_like": looks_like(posts, rng),
+        "vocab": vocab,
         "topic": topic,
         "judged": {"counts": judge_n, "variables": judged,
                    "agreement": {q: {k: v for k, v in a.items() if k != "confusion"} for q, a in agree.items()},
