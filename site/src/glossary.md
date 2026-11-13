@@ -163,7 +163,7 @@ The share of a post's words that are among its own group's 2,000 commonest words
 
 <h3 id="relative_frequency">log2 rate ratio</h3>
 
-For a word, its rate per million words in one group divided by its rate in the other, on a log2 scale: +1 means twice as common in human posts, −3 means eight times as common in AI posts. Each count has 0.5 added before the ratio so that a word absent from one group gives a large but finite value. Because the ratio is unstable for rare words, only words found in at least 1% of the two groups' posts (2% within a single topic) are ranked, and the word cloud shows the 60 largest ratios on each side.
+For a word, its rate per million words in one group divided by its rate in the other, on a log2 scale: +1 means twice as common in human posts, −3 means eight times as common in AI posts. Each count has 0.5 added before the ratio so that a word absent from one group gives a large but finite value. Because the ratio is unstable for rare words, only words found in at least 1% of the two groups' posts (2% within a single topic) are ranked, and the word cloud shows the 60 largest ratios on each side. The topic-adjusted version computes the ratio within each large category and pools the results, weighting each category by the harmonic mean of the two groups' word totals there; it is to the raw ratio what the stratified Cliff's δ is to the overall one.
 
 ## Cautions
 

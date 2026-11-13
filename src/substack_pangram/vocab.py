@@ -145,6 +145,41 @@ def relative_words(counts_a: Counter, docs_a: Counter, n_a: int, tok_a: int, cou
             "candidates": len(out), "n_a": n_a, "n_b": n_b, "tokens_a": tok_a, "tokens_b": tok_b}
 
 
+def _group_stats(ds: list[dict[str, Any]], tokens: dict[int, list[str]]) -> tuple[Counter, Counter, int, int]:
+    cnt, docs, tok = Counter(), Counter(), 0
+    for d in ds:
+        toks = tokens[int(d["substack_post_id"])]
+        cnt.update(toks)
+        docs.update(set(toks))
+        tok += len(toks)
+    return cnt, docs, len(ds), tok
+
+
+def relative_words_stratified(cat_stats: dict[str, dict[str, tuple[Counter, Counter, int, int]]], docs_a: Counter, docs_b: Counter, n_a: int, n_b: int,
+                              tok_a: int, tok_b: int, min_docs: int, k: int = CLOUD_WORDS) -> dict[str, Any]:
+    """The same ranking with topic held fixed: each word's smoothed log2 ratio is computed within every large
+    category and pooled, weighting categories by the harmonic mean of the two groups' word totals there (so a
+    category with 400k human words and 20k AI words counts about as much as one with 40k of each). A word that is
+    'AI-like' only because AI posts are more often about business scores near zero here."""
+    weights = {c: (s["human"][3] * s["ai"][3]) / max(s["human"][3] + s["ai"][3], 1) for c, s in cat_stats.items()}
+    wsum = sum(weights.values())
+    out = []
+    for w in set(docs_a) | set(docs_b):
+        da, db = docs_a.get(w, 0), docs_b.get(w, 0)
+        if da + db < min_docs:
+            continue
+        acc = 0.0
+        for c, s in cat_stats.items():
+            (ca, _, _, ta), (cb, _, _, tb) = s["human"], s["ai"]
+            acc += weights[c] * math.log2(((ca.get(w, 0) + 0.5) / ta) / ((cb.get(w, 0) + 0.5) / tb))
+        out.append({"word": w, "log2_ratio": acc / wsum, "rate_a": 1e6 * sum(s["human"][0].get(w, 0) for s in cat_stats.values()) / max(sum(s["human"][3] for s in cat_stats.values()), 1),
+                    "rate_b": 1e6 * sum(s["ai"][0].get(w, 0) for s in cat_stats.values()) / max(sum(s["ai"][3] for s in cat_stats.values()), 1),
+                    "docs_a": da, "docs_b": db, "share_a": da / n_a, "share_b": db / n_b})
+    out.sort(key=lambda d: d["log2_ratio"])
+    return {"a_words": sorted(out[-k:], key=lambda d: -d["log2_ratio"]), "b_words": out[:k], "min_docs": min_docs, "candidates": len(out),
+            "n_a": n_a, "n_b": n_b, "tokens_a": tok_a, "tokens_b": tok_b, "adjusted": True, "categories": len(cat_stats)}
+
+
 def attach(ctx: Ctx, posts: list[dict[str, Any]], groups: list[str], big_cats: list[str], rng: np.random.Generator) -> dict[str, Any]:
     """Set the per-post vocabulary variables on `posts` and return the group-level block."""
     tokens = load_tokens(ctx, posts)
@@ -179,28 +214,29 @@ def attach(ctx: Ctx, posts: list[dict[str, Any]], groups: list[str], big_cats: l
                for g, ds in ds_by_g.items()}
         blk: dict[str, Any] = {"rarefaction": rare, "jaccard": jac}
         if ds_by_g.get("human") and ds_by_g.get("ai"):
-            stats = {}
-            for g in ("human", "ai"):
-                cnt, docs, tok = Counter(), Counter(), 0
-                for d in ds_by_g[g]:
-                    toks = tokens[int(d["substack_post_id"])]
-                    cnt.update(toks)
-                    docs.update(set(toks))
-                    tok += len(toks)
-                stats[g] = (cnt, docs, len(ds_by_g[g]), tok)
+            stats = {g: _group_stats(ds_by_g[g], tokens) for g in ("human", "ai")}
             (ca, da, na, ta), (cb, db, nb, tb) = stats["human"], stats["ai"]
             blk["clouds"] = relative_words(ca, da, na, ta, cb, db, nb, tb, min_docs)
+            blk["_stats"] = stats
         return blk
     n_ha = len(by_group.get("human", [])) + len(by_group.get("ai", []))
-    out = group_block(by_group, max(CLOUD_MIN_DOCS, round(CLOUD_MIN_DOC_SHARE * n_ha)))
+    min_docs_all = max(CLOUD_MIN_DOCS, round(CLOUD_MIN_DOC_SHARE * n_ha))
+    out = group_block(by_group, min_docs_all)
+    all_stats = out.pop("_stats", None)
     out["by_category"] = {}
+    cat_stats: dict[str, dict[str, tuple[Counter, Counter, int, int]]] = {}
     for cat in big_cats:
         ds_by_g = {g: [d for d in ds if d.get("category") == cat] for g, ds in by_group.items()}
         ds_by_g = {g: ds for g, ds in ds_by_g.items() if len(ds) >= 10}
         if not ds_by_g.get("human") or not ds_by_g.get("ai"):
             continue
         n = len(ds_by_g["human"]) + len(ds_by_g["ai"])
-        out["by_category"][cat] = group_block(ds_by_g, max(CLOUD_MIN_DOCS, round(0.02 * n)))
+        blk = group_block(ds_by_g, max(CLOUD_MIN_DOCS, round(0.02 * n)))
+        cat_stats[cat] = blk.pop("_stats")
+        out["by_category"][cat] = blk
+    if all_stats and cat_stats:
+        (_, da, na, ta), (_, db, nb, tb) = all_stats["human"], all_stats["ai"]
+        out["clouds_adjusted"] = relative_words_stratified(cat_stats, da, db, na, nb, ta, tb, min_docs_all)
     out.update({"vocabulary_size": V, "posts": len(tokens), "tokens": int(sum(len(t) for t in tokens.values())),
                 "counts": {g: len(ds) for g, ds in by_group.items()},
                 "note": "Tokens are lower-cased runs of letters with an optional internal apostrophe, from the plain text of the body, English posts of 200+ words only. "

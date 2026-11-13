@@ -121,11 +121,16 @@ display(vb ? overlapTable(vb.jaccard, GROUPS, PL) : html``);
 ### Words that mark a side
 
 ```js
-display(vb?.clouds ? wordCloud(vb.clouds, {width: W}) : html`<p class="caption">Not enough posts in this topic.</p>`);
+const cloudMode = facet ? "Within this topic" : view(Inputs.radio(["Adjusted for topic", "Raw"], {label: "Word list", value: "Adjusted for topic"}));
 ```
 
 ```js
-if (vb?.clouds) display(Inputs.table(vb.clouds.a_words.map((d) => ({...d, side: "human"})).concat(vb.clouds.b_words.map((d) => ({...d, side: "AI"}))), {
+const cl = facet ? vb?.clouds : (cloudMode === "Raw" ? c.vocab.clouds : (c.vocab.clouds_adjusted ?? c.vocab.clouds));
+display(cl ? wordCloud(cl, {width: W}) : html`<p class="caption">Not enough posts in this topic.</p>`);
+```
+
+```js
+if (cl) display(Inputs.table(cl.a_words.map((d) => ({...d, side: "human"})).concat(cl.b_words.map((d) => ({...d, side: "AI"}))), {
   columns: ["word", "side", "log2_ratio", "rate_a", "rate_b", "share_a", "share_b"],
   header: {word: "Word", side: "Favours", log2_ratio: "log2 ratio (human / AI)", rate_a: "Per million, human", rate_b: "Per million, AI", share_a: "Share of human posts", share_b: "Share of AI posts"},
   format: {log2_ratio: (x) => x.toFixed(2), rate_a: (x) => x.toFixed(0), rate_b: (x) => x.toFixed(0), share_a: (x) => `${(100 * x).toFixed(0)}%`, share_b: (x) => `${(100 * x).toFixed(0)}%`},
@@ -133,7 +138,7 @@ if (vb?.clouds) display(Inputs.table(vb.clouds.a_words.map((d) => ({...d, side: 
 }));
 ```
 
-<div class="caption">Green words are much commoner in fully human posts, red words in fully AI posts; size is the magnitude of the ${term("relative_frequency", "log2 ratio")} of rates per million words. Only words found in at least ${vb?.clouds?.min_docs ?? "–"} of the two groups' posts qualify, which keeps out words that are merely rare; ${(vb?.clouds?.candidates ?? 0).toLocaleString()} words passed. Hover a word for its rates and how many posts use it. Topic drives much of this list when all topics are pooled: choose a topic above to see the words that separate the two groups within it.</div>
+<div class="caption">Green words are much commoner in fully human posts, red words in fully AI posts; size is the magnitude of the ${term("relative_frequency", "log2 ratio")} of rates per million words. Only words found in at least ${cl?.min_docs ?? "–"} of the two groups' posts qualify, which keeps out words that are merely rare; ${(cl?.candidates ?? 0).toLocaleString()} words passed. Hover a word for its rates and how many posts use it. ${cl?.adjusted ? html`<b>Adjusted for topic:</b> each word's ratio is computed within each of the ${cl.categories} large categories and pooled, weighting categories by how much text both groups have there, so a word that is "AI-like" only because AI posts are more often about business scores near zero. Switch to Raw to see the pooled list, where business and technology vocabulary dominates the AI side.` : facet ? "Within one topic the raw ratio already holds topic fixed." : "The raw pooled list: topic drives much of it, since AI posts are more often about business and technology."} Personal names (Sarah, Jason, Mr) are a genuine human marker, not an artefact: each appears in dozens of posts from as many different publications, almost none of them AI-labelled.</div>
 
 ## Does a post look like AI? One score from all the text features
 
