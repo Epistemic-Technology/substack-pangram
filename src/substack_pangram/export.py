@@ -117,6 +117,38 @@ def _classifier_report(ctx: Ctx, pop: list[dict]) -> dict:
     }
 
 
+# List prices in dollars per million tokens (input, output), as of 2026-11-14. Dollar amounts are never logged, only
+# token counts per call, so cost is reconstructed here; an unlisted model gets no estimate. Jev's rate is the flat
+# per-token rate noted in settings.yaml, assumed to apply to input and output alike.
+MODEL_PRICES = {"claude-opus-5-5": (4.0, 20.0), "claude-opus-5": (5.0, 25.0), "jev-": (0.042, 0.042)}
+_USAGE_TASKS = [
+    ("Category classifier, sampled publications", "classifications", "kind = 'sample'"),
+    ("Category classifier, blind checks", "classifications", "kind = 'check'"),
+    ("Reference judge", "judgements", "judge = 'claude'"),
+    ("Second judge, subsample and extension", "judgements", "judge = 'jev'"),
+]
+
+
+def _price(model: str | None) -> tuple[float, float] | None:
+    return next((v for k, v in MODEL_PRICES.items() if model and (model == k or (k.endswith("-") and model.startswith(k)))), None)
+
+
+def _model_usage(ctx: Ctx) -> dict:
+    """Calls, tokens and estimated list-price cost per task and model, from the token counts stored with each call.
+    Each table keeps the latest call per item, so a refreshed call replaces the one it repeats."""
+    rows = []
+    for task, table, where in _USAGE_TASKS:
+        for r in ctx.conn.execute(
+                f"SELECT model, COUNT(*) n, COALESCE(SUM(input_tokens), 0) i, COALESCE(SUM(output_tokens), 0) o FROM {table} "
+                f"WHERE {where} AND model IS NOT NULL GROUP BY model ORDER BY n DESC"):
+            price = _price(r["model"])
+            rows.append({"task": task, "model": r["model"], "calls": int(r["n"]), "input_tokens": int(r["i"]), "output_tokens": int(r["o"]),
+                         "price_in": price[0] if price else None, "price_out": price[1] if price else None,
+                         "cost": (r["i"] * price[0] + r["o"] * price[1]) / 1e6 if price else None})
+    return {"prices_as_of": "2026-11-14", "rows": rows, "calls": sum(r["calls"] for r in rows),
+            "cost": sum(r["cost"] or 0 for r in rows), "unpriced": sorted({r["model"] for r in rows if r["cost"] is None})}
+
+
 def export(ctx: Ctx, out_dir: Path | None = None) -> dict:
     out_dir = out_dir or PROJECT_ROOT / "site" / "src" / "data"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -279,6 +311,7 @@ def export(ctx: Ctx, out_dir: Path | None = None) -> dict:
         "runs": runs,
         "requests": dict(Counter(r[0] for r in ctx.conn.execute("SELECT status FROM fetch_log"))),
         "request_total": ctx.conn.execute("SELECT COUNT(*) FROM fetch_log").fetchone()[0],
+        "model_usage": _model_usage(ctx),
     }
     from .compare import build as build_comparisons
     # posts.json and publications.json (per-post and per-publication records with titles, names and links) were

@@ -1,4 +1,4 @@
-// Shared helpers: stat tiles, band colours and labels, and the Plot charts the pages reuse.
+// Shared helpers: stat tiles, band colors and labels, and the Plot charts the pages reuse.
 import * as Plot from "npm:@observablehq/plot";
 import {html} from "npm:htl";
 

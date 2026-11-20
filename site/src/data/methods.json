@@ -1342,6 +1342,14 @@
 "id": 122,
 "stage": "export",
 "started_at": "2026-11-13T22:48:34+00:00",
+"finished_at": "2026-11-13T22:56:14+00:00",
+"status": "ok",
+"counts": {}
+},
+{
+"id": 123,
+"stage": "export",
+"started_at": "2026-11-14T14:58:47+00:00",
 "finished_at": null,
 "status": "running",
 "counts": {}
@@ -1356,5 +1364,63 @@
 "403": 12,
 "429": 1
 },
-"request_total": 133641
+"request_total": 133641,
+"model_usage": {
+"prices_as_of": "2026-11-14",
+"rows": [
+{
+"task": "Category classifier, sampled publications",
+"model": "claude-opus-5-5",
+"calls": 7022,
+"input_tokens": 6842993,
+"output_tokens": 615899,
+"price_in": 4.0,
+"price_out": 20.0,
+"cost": 39.689952
+},
+{
+"task": "Category classifier, blind checks",
+"model": "claude-opus-5-5",
+"calls": 330,
+"input_tokens": 406120,
+"output_tokens": 28163,
+"price_in": 4.0,
+"price_out": 20.0,
+"cost": 2.18774
+},
+{
+"task": "Reference judge",
+"model": "claude-opus-5-5",
+"calls": 899,
+"input_tokens": 2094726,
+"output_tokens": 428909,
+"price_in": 4.0,
+"price_out": 20.0,
+"cost": 16.957084
+},
+{
+"task": "Reference judge",
+"model": "claude-opus-5",
+"calls": 1,
+"input_tokens": 8682,
+"output_tokens": 178,
+"price_in": 5.0,
+"price_out": 25.0,
+"cost": 0.04786
+},
+{
+"task": "Second judge, subsample and extension",
+"model": "jev-1.13.0",
+"calls": 4197,
+"input_tokens": 12943303,
+"output_tokens": 1456627,
+"price_in": 0.042,
+"price_out": 0.042,
+"cost": 0.6047970600000001
+}
+],
+"calls": 12449,
+"cost": 59.487433059999994,
+"unpriced": []
+}
 }

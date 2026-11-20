@@ -20,7 +20,7 @@ The values one quarter and three quarters of the way up the sorted list. The ran
 
 <h3 id="histogram">Histogram</h3>
 
-The plot on every comparison card. Values are counted into bins along the axis and each bin's bar shows how many posts fell in it. Here bar height is the share of the group rather than the raw count, so a group of 1,370 posts and one of 2,600 read on the same vertical scale. The bins are shared across groups, so bars line up. A bar at the far left labelled 0 holds the posts that score exactly zero, so the first real bin is not swamped by them. The axis stops at the 95th percentile of all posts together for rates and the 99th for counts, and the translucent right-most bar absorbs everything beyond, so that one extreme post does not flatten the rest; its tooltip gives the count.
+The plot on every comparison card. Values are counted into bins along the axis and each bin's bar shows how many posts fell in it. Here bar height is the share of the group rather than the raw count, so a group of 1,370 posts and one of 2,600 read on the same vertical scale. The bins are shared across groups, so bars line up. A bar at the far left labeled 0 holds the posts that score exactly zero, so the first real bin is not swamped by them. The axis stops at the 95th percentile of all posts together for rates and the 99th for counts, and the translucent right-most bar absorbs everything beyond, so that one extreme post does not flatten the rest; its tooltip gives the count.
 
 <h3 id="log_axis">Logarithmic axis</h3>
 
@@ -78,7 +78,7 @@ The same information as Cliff's δ in plainer words: the probability that a rand
 
 <h3 id="stratified_delta">Stratified Cliff's δ</h3>
 
-Cliff's δ computed over pairs of posts whose publications share a topic, then pooled across topics with each topic weighted by its number of pairs. The groups write about different things (AI-labelled posts lean towards Business and Technology, human ones towards Literature and Culture), so part of any overall difference is topic, not authorship. The stratified value is what remains with topic held fixed. The Topic section of the Comparisons page shows the two side by side; where the stratified value is much smaller, the overall difference was largely topic mix.
+Cliff's δ computed over pairs of posts whose publications share a topic, then pooled across topics with each topic weighted by its number of pairs. The groups write about different things (AI-labeled posts lean toward Business and Technology, human ones toward Literature and Culture), so part of any overall difference is topic, not authorship. The stratified value is what remains with topic held fixed. The at-a-glance chart on the overview shows both, as a dot and a ring; where the ring is much closer to zero, the overall difference was largely topic mix.
 
 <h3 id="log_ratio">Log ratio</h3>
 
@@ -108,7 +108,7 @@ Nothing passed either bar. This is an absence of evidence at this sample size, n
 
 <h3 id="exploratory">Exploratory</h3>
 
-A comparison outside the pre-registered family, reported with no adjustment at all: the within-topic facets, the detection-off group, the extended judge questions, the resemblance score. These were added after the first results were seen, or repeat an already-asked question on a subset, so their p-values are not comparable with the family's. Read them as description with a rough sense of noise, not as tests.
+A comparison outside the pre-registered family, reported with no adjustment at all: the within-topic views, the detection-off group, the extended judge questions, the vocabulary measures, the resemblance score and the scan-label publication grouping. These were added after the first results were seen, or repeat an already-asked question on a subset, so their p-values are not comparable with the family's. Read them as description with a rough sense of noise, not as tests.
 
 ## Judges
 
@@ -126,19 +126,19 @@ Publications enter the sample through a random post, so a publication that posts
 
 <h3 id="logistic_regression">Logistic regression</h3>
 
-A model that combines all the text features into one number between 0 and 1: a weighted sum of the features, squashed into a probability. It is fitted to tell fully human from fully AI posts, and the weights (coefficients) say which features pull a post towards the AI side. Applied to the mixed and detection-off groups, it answers "which labelled group does this post resemble?" It is a resemblance score, not a detector.
+A model that combines all the text features into one number between 0 and 1: a weighted sum of the features, squashed into a probability. It is fitted to tell fully human from fully AI posts, and the weights (coefficients) say which features pull a post toward the AI side. Applied to the mixed and detection-off groups, it answers "which labeled group does this post resemble?" It is a resemblance score, not a detector.
 
-<h3 id="standardised">Standardised</h3>
+<h3 id="standardised">Standardized</h3>
 
 Before fitting, each feature is shifted to mean 0 and scaled to spread 1 (rates are log-transformed first). The coefficients then share a unit, one standard deviation of the feature, and can be compared with each other.
 
 <h3 id="cross_validation">Cross-validation</h3>
 
-A model scored on the posts it was fitted to looks better than it is. So the labelled posts are split into five parts; each part is scored by a model fitted on the other four. Every human and AI post's score comes from a model that never saw it. The unlabelled groups are scored by a model fitted on all labelled posts.
+A model scored on the posts it was fitted to looks better than it is. So the labeled posts are split into five parts; each part is scored by a model fitted on the other four. Every human and AI post's score comes from a model that never saw it. The unlabelled groups are scored by a model fitted on all labeled posts.
 
 <h3 id="auc">AUC</h3>
 
-Area under the ROC curve: the probability that the model scores a random AI post above a random human post. 0.5 is coin-flipping, 1 is perfect separation. It summarises how well the surface features separate the two labelled groups at all.
+Area under the ROC curve: the probability that the model scores a random AI post above a random human post. 0.5 is coin-flipping, 1 is perfect separation. It summarizes how well the surface features separate the two labeled groups at all.
 
 ## Vocabulary
 

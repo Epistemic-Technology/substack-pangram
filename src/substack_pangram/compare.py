@@ -726,8 +726,11 @@ def _build(ctx: Ctx) -> dict[str, Any]:
                     pw["status"] = status_of(pw.get("p"), pw.get("p_adj"), blk["primary"], pw.get("delta_ci"))
             else:
                 blk["status"] = status_of(blk.get("p"), blk.get("p_adj"), blk["primary"])
-    for blocks in (post_vars, post_cats, judged, pub_flag["variables"], pub_scan["variables"]):
+    for blocks in (post_vars, post_cats, judged, pub_flag["variables"]):
         finalize(blocks)
+    for blk in pub_scan["variables"]:   # added after the first results, never in the family: exploratory, not "borderline"
+        for pw in blk["pairwise"]:
+            pw["status"] = "exploratory" if "p" in pw else "untested"
     statuses = [pw["status"] for blk in post_vars + pub_flag["variables"] for pw in blk["pairwise"] if not blk["primary"]] + [b["status"] for b in post_cats + judged]
 
     return {

@@ -1,4 +1,4 @@
-// Charts and tables for the Comparisons page (histogram cards, category charts, judge tables). Data shape: see
+// Charts and tables for the comparison pages (histogram cards, category charts, judge tables). Data shape: see
 // src/substack_pangram/compare.py.
 import * as Plot from "npm:@observablehq/plot";
 import {html, svg} from "npm:htl";
@@ -65,13 +65,16 @@ export function categoricalCard(block, groups, labels, {width = 520} = {}) {
   </div>`;
 }
 
-// Compact overview: one row per variable, the human-vs-AI delta as a dot with its interval.
-export function deltaSummary(blocks, a, b, labels, {width = 640} = {}) {
+// Compact overview: one row per variable, the human-vs-AI delta as a dot with its interval. With
+// `stratified`, a hollow ring marks the same delta with topic held fixed (pairs within one category only).
+export function deltaSummary(blocks, a, b, labels, {width = 640, stratified = false} = {}) {
   const rows = blocks.flatMap((blk) => (blk.pairwise ?? []).filter((pw) => pw.a === a && pw.b === b && pw.delta != null)
-    .map((pw) => ({label: blk.label, delta: pw.delta, lo: pw.delta_ci?.[0], hi: pw.delta_ci?.[1], status: pw.status, primary: blk.primary})));
-  if (!rows.length) return html`<p class="caption">Nothing to summarise yet.</p>`;
+    .map((pw) => ({label: blk.label, delta: pw.delta, lo: pw.delta_ci?.[0], hi: pw.delta_ci?.[1], status: pw.status, primary: blk.primary,
+      within: stratified ? blk.stratified?.delta ?? null : null, strata: blk.stratified?.n_strata})));
+  if (!rows.length) return html`<p class="caption">Nothing to summarize yet.</p>`;
   rows.sort((x, y) => y.delta - x.delta);
   const colorOf = (s) => s === "discovery" || s === "significant" ? "var(--theme-foreground)" : s === "borderline" ? "var(--band-partially-ai)" : "var(--theme-foreground-faint)";
+  const within = rows.filter((r) => r.within != null);
   return Plot.plot({
     width, height: 24 + 20 * rows.length, marginLeft: 290, marginRight: 20,
     x: {label: `Cliff's δ, ${labels[a]} vs ${labels[b]} →`, domain: [-1, 1], grid: true},
@@ -79,7 +82,8 @@ export function deltaSummary(blocks, a, b, labels, {width = 640} = {}) {
     marks: [
       Plot.ruleX([0]),
       Plot.ruleY(rows, {x1: "lo", x2: "hi", y: "label", stroke: (d) => colorOf(d.status), strokeWidth: 1.5}),
-      Plot.dot(rows, {x: "delta", y: "label", fill: (d) => colorOf(d.status), r: 4, title: (d) => `${d.label}\nδ = ${fmt(d.delta)} (${fmt(d.lo)} to ${fmt(d.hi)})\n${STATUS_LABELS[d.status]}`})
+      Plot.dot(within, {x: "within", y: "label", stroke: "var(--band-fully-ai)", strokeWidth: 1.5, fill: "none", r: 5, title: (d) => `${d.label}\nwithin-topic δ = ${fmt(d.within)} (${d.strata} categories)`}),
+      Plot.dot(rows, {x: "delta", y: "label", fill: (d) => colorOf(d.status), r: 4, title: (d) => `${d.label}\nδ = ${fmt(d.delta)} (${fmt(d.lo)} to ${fmt(d.hi)})\n${STATUS_LABELS[d.status]}${d.within != null ? `\nwithin-topic δ = ${fmt(d.within)}` : ""}`})
     ]
   });
 }
@@ -93,45 +97,6 @@ export function agreementTable(agreement, minAgreement) {
     <tbody>${qs.map(([q, a]) => html`<tr><td>${q.replace(/_/g, " ")}</td><td>${a.n.toLocaleString()}</td><td>${(100 * a.agreement).toFixed(1)}%</td><td>${fmt(a.kappa)}</td>
       <td>${a.agreement >= minAgreement ? "yes" : html`<span class="muted">no, below ${(100 * minAgreement).toFixed(0)}%</span>`}</td></tr>`)}</tbody>
   </table>`;
-}
-
-// Share of posts labelled AI per publication category, with Wilson intervals, largest share first.
-export function categoryShareChart(cats, {width = 640, minPosts = 30, key = "share_fully_ai", ciKey = "ci_fully_ai", label = "Share of posts fully AI →"} = {}) {
-  const rows = cats.filter((c) => c.n >= minPosts).map((c) => ({...c, share: c[key], lo: c[ciKey][0], hi: c[ciKey][1]})).sort((a, b) => b.share - a.share);
-  if (!rows.length) return html`<p class="caption">No category has ${minPosts} posts yet.</p>`;
-  return Plot.plot({
-    width, height: 30 + 20 * rows.length, marginLeft: 170, marginRight: 60,
-    x: {label, domain: [0, Math.min(1, Math.max(...rows.map((r) => r.hi)) + 0.05)], tickFormat: ".0%", grid: true},
-    y: {label: null, domain: rows.map((r) => r.category)},
-    marks: [
-      Plot.ruleY(rows, {x1: "lo", x2: "hi", y: "category", stroke: "var(--theme-foreground-faint)", strokeWidth: 1.5}),
-      Plot.dot(rows, {x: "share", y: "category", fill: "var(--band-fully-ai)", r: 4, title: (d) => `${d.category}\n${(100 * d.share).toFixed(1)}% (${(100 * d.lo).toFixed(0)}–${(100 * d.hi).toFixed(0)}%)\n${d.n.toLocaleString()} posts from ${d.publications.toLocaleString()} publications`}),
-      Plot.text(rows, {x: "hi", y: "category", text: (d) => `n=${d.n.toLocaleString()}`, textAnchor: "start", dx: 6, fill: "var(--theme-foreground-muted)", fontSize: 10})
-    ]
-  });
-}
-
-// Within-topic human-vs-AI delta, one row per variable, in the same form as the category share charts.
-export function strataSummary(blocks, labels, {width = 640} = {}) {
-  const rows = [];
-  for (const blk of blocks) {
-    const st = blk.stratified;
-    if (!st || st.delta == null) continue;
-    rows.push({label: blk.label, delta: st.delta, lo: st.delta_ci[0], hi: st.delta_ci[1], strata: st.n_strata, primary: blk.primary});
-  }
-  if (!rows.length) return html`<p class="caption">Nothing to show yet.</p>`;
-  rows.sort((x, y) => y.delta - x.delta);
-  return Plot.plot({
-    width, height: 30 + 20 * rows.length, marginLeft: 290, marginRight: 60,
-    x: {label: `Within-topic Cliff's δ, ${labels.human} vs ${labels.ai} →`, domain: [-1, 1], grid: true},
-    y: {label: null, domain: rows.map((r) => r.label)},
-    marks: [
-      Plot.ruleX([0]),
-      Plot.ruleY(rows, {x1: "lo", x2: "hi", y: "label", stroke: "var(--theme-foreground-faint)", strokeWidth: 1.5}),
-      Plot.dot(rows, {x: "delta", y: "label", fill: "var(--band-fully-ai)", r: 4, title: (d) => `${d.label}\nwithin-topic δ = ${fmt(d.delta)} (${fmt(d.lo)} to ${fmt(d.hi)})\n${d.strata} categories`}),
-      Plot.text(rows, {x: "hi", y: "label", text: (d) => `${d.strata} topics`, textAnchor: "start", dx: 6, fill: "var(--theme-foreground-muted)", fontSize: 10})
-    ]
-  });
 }
 
 // Histogram, one facet per group, on shared bins from the export. Each bar is the share of that group's posts
@@ -228,7 +193,7 @@ export function looksLikeCard(ll, groups, labels, varLabels, {width = 640} = {})
   const coefs = ll.coefficients.slice(0, 12).map((d) => ({label: varLabels[d.key] ?? d.key, coef: d.coef}));
   const coefPlot = Plot.plot({
     width, height: 20 + 18 * coefs.length + 30, marginLeft: 300, marginRight: 20,
-    x: {label: "Standardised coefficient (positive = more AI-like) →", grid: true},
+    x: {label: "Standardized coefficient (positive = more AI-like) →", grid: true},
     y: {label: null, domain: coefs.map((d) => d.label)},
     marks: [Plot.ruleX([0]), Plot.barX(coefs, {x: "coef", y: "label", fill: (d) => d.coef > 0 ? GROUP_COLORS.ai : GROUP_COLORS.human, inset: 1, rx: 2, title: (d) => `${d.label}: ${fmt(d.coef, 3)}`})]
   });

@@ -4,14 +4,10 @@ export default {
   title: "AI on Substack: a survey",
   pages: [
     {name: "Overview", path: "/"},
-    {name: "Comparisons", open: true, pages: [
-      {name: "Overview", path: "/comparisons"},
-      {name: "Posts: length, engagement, titles", path: "/compare-posts"},
-      {name: "Text features", path: "/compare-text"},
-      {name: "Judged features", path: "/compare-judged"},
-      {name: "Topic", path: "/compare-topic"},
-      {name: "Publications", path: "/compare-publications"}
-    ]},
+    {name: "Posts: length, engagement, titles", path: "/compare-posts"},
+    {name: "Text features", path: "/compare-text"},
+    {name: "Judged features", path: "/compare-judged"},
+    {name: "Publications", path: "/compare-publications"},
     {name: "Methods", path: "/methods"},
     {name: "Statistical glossary", path: "/glossary"}
   ],

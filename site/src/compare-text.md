@@ -7,19 +7,18 @@ toc: true
 
 ```js
 import {statRow, pct} from "./components/charts.js";
-import {histogramCard, categoricalCard, deltaSummary, agreementTable, categoryShareChart, strataSummary, facetBlock, looksLikeCard, rarefactionChart, overlapTable, wordCloud, badge, fmt, fmtP} from "./components/compare.js";
+import {histogramCard, facetBlock, looksLikeCard, rarefactionChart, overlapTable, wordCloud} from "./components/compare.js";
 import {term} from "./components/glossary.js";
 const c = await FileAttachment("./data/comparisons.json").json();
 const POPS = ["human", "mixed", "ai"];
 const GROUPS = POPS.concat(c.post_level.extra_groups ?? []);
 const PL = c.definitions.populations;
 const byScope = (scope) => c.post_level.variables.filter((v) => v.scope === scope);
-const primaries = c.post_level.variables.filter((v) => v.primary);
 const varLabels = Object.fromEntries(c.post_level.variables.map((v) => [v.key, v.label]));
 const W = Math.min(width, 720);
 ```
 
-How to read the cards, the status badges and the four groups is explained on the <a href="./comparisons">Comparisons overview</a>; every statistical term links to the <a href="./glossary">Statistical glossary</a>.
+The groups, charts, tables and status badges are explained under <a href="./#reading-the-comparison-pages">Reading the comparison pages</a> on the overview. Dotted-underlined terms link to the <a href="./glossary">Statistical glossary</a>.
 
 ```js
 import {dock} from "./components/sidebar.js";
@@ -105,7 +104,7 @@ if (cl) display(Inputs.table(cl.a_words.map((d) => ({...d, side: "human"})).conc
 }));
 ```
 
-<div class="caption">Above, words much commoner in fully human posts; below, words much commoner in fully AI posts. Words are ordered by the ${term("relative_frequency", "log2 ratio")} of rates per million words and sized by that rank within each panel; the table gives the numbers. Only words found in at least ${cl?.min_docs ?? "–"} of the two groups' posts qualify, which keeps out words that are merely rare; ${(cl?.candidates ?? 0).toLocaleString()} words passed. Hover a word for its rates and how many posts use it. ${cl?.adjusted ? html`<b>Adjusted for topic:</b> each word's ratio is computed within each of the ${cl.categories} large categories and pooled, weighting categories by how much text both groups have there, so a word that is "AI-like" only because AI posts are more often about business scores near zero. Switch to Raw to see the pooled list, where business and technology vocabulary dominates the AI side.` : facet ? "Within one topic the raw ratio already holds topic fixed." : "The raw pooled list: topic drives much of it, since AI posts are more often about business and technology."} Personal names (Sarah, Jason, Mr) are a genuine human marker, not an artefact: each appears in dozens of posts from as many different publications, almost none of them AI-labelled.</div>
+<div class="caption">Above, words much commoner in fully human posts; below, words much commoner in fully AI posts. Words are ordered by the ${term("relative_frequency", "log2 ratio")} of rates per million words and sized by that rank within each panel; the table gives the numbers. Only words found in at least ${cl?.min_docs ?? "–"} of the two groups' posts qualify, which keeps out words that are merely rare; ${(cl?.candidates ?? 0).toLocaleString()} words passed. Hover a word for its rates and how many posts use it. ${cl?.adjusted ? html`<b>Adjusted for topic:</b> each word's ratio is computed within each of the ${cl.categories} large categories and pooled, weighting categories by how much text both groups have there, so a word that is "AI-like" only because AI posts are more often about business scores near zero. Switch to Raw to see the pooled list, where business and technology vocabulary dominates the AI side.` : facet ? "Within one topic the raw ratio already holds topic fixed." : "The raw pooled list: topic drives much of it, since AI posts are more often about business and technology."} Personal names (Sarah, Jason, Mr) are a genuine human marker, not an artifact: each appears in dozens of posts from as many different publications, almost none of them AI-labeled.</div>
 
 ## Does a post look like AI? One score from all the text features
 
@@ -113,4 +112,4 @@ if (cl) display(Inputs.table(cl.a_words.map((d) => ({...d, side: "human"})).conc
 display(looksLikeCard(c.looks_like, GROUPS, PL, varLabels, {width: W}));
 ```
 
-<div class="caption">A ${term("logistic_regression", "logistic regression")} on the ${c.looks_like.features.length} text features above (rates log-transformed, then ${term("standardised")}), trained to tell fully human from fully AI posts. Scores for those two groups are out-of-fold (${term("cross_validation", "cross-validation")}), so each post is scored by a model that never saw it; mixed and detection-off posts are scored by the model fitted on all labelled posts. The question it answers is where the detection-off group sits: a histogram shaped like the red row says those posts resemble AI posts on the surface, one like the green row says they resemble human posts. It is a resemblance score, not a detector, and the circularity caution applies: Pangram may react to these same features.</div>
+<div class="caption">A ${term("logistic_regression", "logistic regression")} on the ${c.looks_like.features.length} text features above (rates log-transformed, then ${term("standardised", "standardized")}), trained to tell fully human from fully AI posts. Scores for those two groups are out-of-fold (${term("cross_validation", "cross-validation")}), so each post is scored by a model that never saw it; mixed and detection-off posts are scored by the model fitted on all labeled posts. The question it answers is where the detection-off group sits: a histogram shaped like the red row says those posts resemble AI posts on the surface, one like the green row says they resemble human posts. It is a resemblance score, not a detector, and the circularity caution applies: Pangram may react to these same features.</div>

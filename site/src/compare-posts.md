@@ -7,7 +7,7 @@ toc: true
 
 ```js
 import {statRow, pct} from "./components/charts.js";
-import {histogramCard, categoricalCard, deltaSummary, agreementTable, categoryShareChart, strataSummary, facetBlock, looksLikeCard, rarefactionChart, overlapTable, wordCloud, badge, fmt, fmtP} from "./components/compare.js";
+import {histogramCard, categoricalCard, facetBlock} from "./components/compare.js";
 import {term} from "./components/glossary.js";
 const c = await FileAttachment("./data/comparisons.json").json();
 const POPS = ["human", "mixed", "ai"];
@@ -19,7 +19,7 @@ const varLabels = Object.fromEntries(c.post_level.variables.map((v) => [v.key, v
 const W = Math.min(width, 720);
 ```
 
-How to read the cards, the status badges and the four groups is explained on the <a href="./comparisons">Comparisons overview</a>; every statistical term links to the <a href="./glossary">Statistical glossary</a>.
+The groups, charts, tables and status badges are explained under <a href="./#reading-the-comparison-pages">Reading the comparison pages</a> on the overview. Dotted-underlined terms link to the <a href="./glossary">Statistical glossary</a>.
 
 ```js
 import {dock} from "./components/sidebar.js";
