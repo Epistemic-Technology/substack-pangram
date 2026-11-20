@@ -20,6 +20,7 @@ from scipy import stats
 
 from .context import Ctx
 from . import vocab as vocab_mod
+from .features import TELLS
 from .judge import QUESTIONS, agreement as judge_agreement, population_of
 from .scope import band
 
@@ -743,6 +744,7 @@ def _build(ctx: Ctx) -> dict[str, Any]:
             "text_scope": f"English posts with a full body of at least {TEXT_MIN_WORDS} words.",
             "engagement_scope": f"Posts at least {ENGAGEMENT_MIN_AGE_DAYS} days old when their counts were refreshed.",
             "alpha": ALPHA, "bootstrap_median": B_MEDIAN, "bootstrap_delta": B_DELTA,
+            "tell_words": TELLS,   # listed on the Methods page (#tell-words) so the site shows exactly what was counted
         },
         "post_level": {"counts": {g: sum(1 for d in posts if d["population"] == g) for g in POPS + EXTRA_GROUPS},
                        "text_counts": {g: sum(1 for d in posts if d["population"] == g and d["has_text"]) for g in POPS + EXTRA_GROUPS},

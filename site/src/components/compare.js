@@ -216,6 +216,7 @@ export function histogramCard(block, groups, labels, opts = {}) {
       <div>${histogramPlot(block, groups, labels, opts)}</div>
       <div>${resultTable(block, groups, labels, opts)}</div>
     </div>
+    ${opts.note ? html`<p class="caption">${opts.note}</p>` : ""}
   </div>`;
 }
 

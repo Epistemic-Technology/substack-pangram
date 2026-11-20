@@ -33,7 +33,8 @@ const topic = Generators.input(topicInput);
 ```js
 const facet = topic === "All topics" ? null : topic;
 const show = (v) => facet ? facetBlock(v, facet) : v;
-const card = (v) => { const b = show(v); return b ? histogramCard(b, GROUPS, PL, {width: W}) : null; };   // returns the element: display() is block-scoped, so each block displays its own
+const NOTES = {tells_per_k: html`The words and phrases counted are listed under <a href="./methods#tell-words">"AI tell" words</a> on the Methods page.`};
+const card = (v) => { const b = show(v); return b ? histogramCard(b, GROUPS, PL, {width: W, note: NOTES[v.key]}) : null; };   // returns the element: display() is block-scoped, so each block displays its own
 display(facet
   ? html`<p class="caption">Showing posts from publications the classifier put in <b>${facet}</b> (one of ${c.post_level.categories.length} categories with at least ${c.post_level.category_min_posts} scanned posts). Bins are the same as for all topics, so a facet reads against the whole. Within-topic tests are exploratory, bootstrapped with fewer resamples, and outside the correction family.</p>`
   : html`<p class="caption">Showing every public post. Pick a topic to redraw each post-level card for one publication category on the same axes.</p>`);
@@ -47,7 +48,7 @@ Measured by script on ${c.definitions.text_scope.toLowerCase()} Rates are per th
 for (const v of byScope("text").filter((v) => v.key !== "mattr")) { const el = card(v); if (el) display(el); }
 ```
 
-<div class="caption">For the rarer punctuation and formatting features most posts score zero, and the groups differ as much in whether the feature appears at all as in how often. The listed "AI tell" words are a fixed vocabulary of terms widely reported as over-used by language models; the per-term counts are in the released data. Vocabulary diversity is in the next section.</div>
+<div class="caption">For the rarer punctuation and formatting features most posts score zero, and the groups differ as much in whether the feature appears at all as in how often. The <a href="./methods#tell-words">listed "AI tell" words</a> are a fixed vocabulary of terms widely reported as over-used by language models; the per-term counts are in the released data. Vocabulary diversity is in the next section.</div>
 
 ## Vocabulary
 

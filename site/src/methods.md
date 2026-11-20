@@ -71,9 +71,15 @@ Publications are grouped twice (the <a href="./compare-publications">Publication
 
 ## Post text and features
 
-For every scanned post, and for public posts whose writer switched detection off, the full post record is fetched once. Bodies stay in a private store and are never exported; only derived measures leave it. Text comparisons cover ${cmp.definitions.text_scope.replace(/\.$/, "")}. A script computes 35 measures per post (lengths, punctuation, pronouns, formatting, a fixed list of "AI tell" words, vocabulary diversity), with rates per 1,000 words. Engagement comparisons cover ${cmp.definitions.engagement_scope.replace(/\.$/, "").replace(/^P/, "p")}.
+For every scanned post, and for public posts whose writer switched detection off, the full post record is fetched once. Bodies stay in a private store and are never exported; only derived measures leave it. Text comparisons cover ${cmp.definitions.text_scope.replace(/\.$/, "")}. A script computes 35 measures per post (lengths, punctuation, pronouns, formatting, a fixed list of <a href="#tell-words">"AI tell" words</a>, vocabulary diversity), with rates per 1,000 words. Engagement comparisons cover ${cmp.definitions.engagement_scope.replace(/\.$/, "").replace(/^P/, "p")}.
 
 The detection-off posts have no label, so they are never tested as a population. They are shown beside the three labeled groups (${cmp.definitions.population_rule}) for comparison, with uncorrected pairwise figures.
+
+<h3 id="tell-words">"AI tell" words</h3>
+
+The tell-word rate counts the ${cmp.definitions.tell_words.length} words and phrases below. They are terms widely reported as over-used in language-model prose, and the list was fixed before any post was measured. Matching ignores case and requires whole words: "delve" does not match "delved", and "seamless" does not match "seamlessly", which has its own entry. Each term is counted separately, so a phrase also counts toward any listed term inside it ("a testament to" adds one to "testament" as well). The rate is the total count per 1,000 words; the per-term counts are kept in the data.
+
+<p class="tell-list">${cmp.definitions.tell_words.map((t, i) => html`${i ? ", " : ""}<span style="white-space:nowrap">“${t}”</span>`)}</p>
 
 ## Judged features: two judges
 
